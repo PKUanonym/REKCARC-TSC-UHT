@@ -1,0 +1,727 @@
+\chap{8}{宽平稳过程}
+沿用教材第 335--336 页的归一化约定，$R$ 为协方差，$\rho=R/R(0)$，$f$ 是 $\rho$ 的傅里叶变换除以 $2\pi$，积分为 1。另记 $S=R(0)f$ 为由协方差得到的谱密度，便于使用第 8.7 节的滤波公式。连续时间频率取实轴，离散时间取 $[-\pi,\pi]$。白噪声均值为零、方差为 $\sigma_\xi^2$。
+\q{8.1}{随机电报信号}
+\record{相关 HW7，6.1 泊松奇偶性}{}
+\problem{信号 $X(t)$ 在每个时刻等概率取 $\pm1$，在 $(s,s+t]$ 内变号次数服从参数 $\mu t$ 的泊松分布。证明宽平稳，求相关系数和功率谱密度。}
+\textbf{第一步，求均值和协方差。} 对任意 $s$，有 $\E X(s)=0$ 且 $\E X(s)^2=1$。设 $\tau\ge0$，记 $N$ 为 $(s,s+\tau]$ 中的变号次数。每变号一次就乘以 $-1$，故 $X(s+\tau)=(-1)^N X(s)$，从而
+\[
+ \Cov(X(s),X(s+\tau))
+ =\E(-1)^N
+ =e^{-\mu\tau}\sum_{n=0}^\infty\frac{(-\mu\tau)^n}{n!}
+ =e^{-2\mu\tau}.
+\]
+交换两个时刻可处理负时差。均值恒定且协方差只依赖时差，故 $X$ 宽平稳。又 $R(0)=1$，故 $R(\tau)=\rho(\tau)=e^{-2\mu|\tau|}$。
+
+\textbf{第二步，作傅里叶变换。} 当 $\mu>0$ 时，$\rho$ 可积且为偶函数，正弦项在实轴上积分为零，因此
+\[
+ f(\lambda)
+ =\frac1\pi\int_0^\infty e^{-2\mu t}\cos(\lambda t)\,dt
+ =\frac1\pi\operatorname{Re}\frac1{2\mu-i\lambda}
+ =\boxed{\frac{2\mu}{\pi(4\mu^2+\lambda^2)}}.
+\]
+若 $\mu=0$，则 $\rho(\tau)=1=\int e^{i\lambda\tau}\,d\delta_0(\lambda)$，谱为零频处的单位点质量。
+\q{8.2}{取符号后的平稳性}
+\record{}{}
+\problem{设 $X(t)$ 是零均值平稳过程，相关函数为 $\rho_X$。当 $X(t)\ge0$ 时令 $Y(t)=1$，否则令 $Y(t)=-1$。证明 $Y$ 宽平稳并求 $\rho_Y$。}
+\textbf{第一步，按严格平稳解释并用联合概率表示协方差。}
+设 $X$ 严格平稳。对任意有限组时刻，平移前后的 $X$ 向量同分布，对各坐标施加同一个符号变换后仍同分布。由于 $|Y|=1$，其二阶矩有限，故也宽平稳。记
+\[
+ p=P(X(0)\ge0),\qquad q_\tau=P(X(0)\ge0,\,X(\tau)\ge0).
+\]
+由 $Y(t)=2\ind_{\{X(t)\ge0\}}-1$，得到
+\[
+ \E Y(t)=2p-1,\qquad
+ \E[Y(0)Y(\tau)]=4q_\tau-4p+1.
+\]
+扣除均值乘积可得 $R_Y(\tau)=4(q_\tau-p^2)$。当 $0<p<1$ 时，
+\[
+ \boxed{\rho_Y(\tau)=\frac{q_\tau-p^2}{p(1-p)}}.
+\]
+$p=0$ 或 $1$ 时，方差为零，归一化相关系数无定义。
+
+\textbf{第二步，检查仅有宽平稳的情形。}
+令 $A$ 等概率取 $\pm1$，令 $D$ 以概率 $1/3,2/3$ 分别取 $\sqrt2,-1/\sqrt2$，且 $A,D$ 独立。直接计算得二者均值为零、方差为 $1$。取 $X(t)=A\cos t+D\sin t$，则
+\[
+ \E[X(t)X(t+\tau)]=\cos t\cos(t+\tau)+\sin t\sin(t+\tau)=\cos\tau.
+\]
+这个过程宽平稳，但 $Y(0)$ 的均值为 $0$，$Y(\pi/2)$ 的均值为 $-1/3$，所以符号过程不一定宽平稳。
+
+\textbf{第三步，在非退化高斯情形求出显式公式。}
+将两时刻的 $X$ 除以标准差。记 $\theta=\arccos\rho_X(\tau)$，所得联合分布可写为 $(G,G\cos\theta+H\sin\theta)$，其中 $G,H$ 为独立标准正态变量。二者是向量 $(G,H)$ 在夹角为 $\theta$ 的两个方向上的投影。由于该向量的极角均匀，两个投影异号的区域由两个角宽为 $\theta$ 的扇区组成，概率为 $\theta/\pi$。每个符号均值为零、方差为 $1$，故
+\[
+ \rho_Y(\tau)=P(\text{同号})-P(\text{异号})
+ =1-\frac{2\theta}{\pi}=\boxed{\frac2\pi\arcsin\rho_X(\tau)}.
+\]
+\q{8.3}{正交增量的移动窗口}
+\record{}{}
+\problem{设 $\xi$ 为零均值正交增量过程，$\E|\xi(v)-\xi(u)|^2=v-u$（$v>u$）。证明 $X(t)=\xi(t)-\xi(t-1)$ 平稳，求 $\rho_X,R$ 和谱密度。}
+\textbf{第一步，拆开重叠的窗口。}
+$\E X(t)=\E\xi(t)-\E\xi(t-1)=0$，且 $R(0)=1$。对 $0\le\tau<1$，设公共区间的增量 $B=\xi(t)-\xi(t+\tau-1)$，左右两侧余下的增量分别为 $A=\xi(t+\tau-1)-\xi(t-1)$ 和 $C=\xi(t+\tau)-\xi(t)$。于是 $X(t)=A+B$，$X(t+\tau)=B+C$。三个增量来自不交区间，展开后只有平方项 $\E B^2=1-\tau$ 保留下来。若 $\tau\ge1$，整个窗口不交，协方差为零。交换时刻可得负时差的结果，因此
+\[
+ \boxed{R(\tau)=\rho_X(\tau)=\max(1-|\tau|,0)}.
+\]
+均值恒为零且协方差只依赖时差，故为宽平稳过程。
+
+\textbf{第二步，积分求谱。} 对 $\lambda\ne0$，利用偶性和分部积分，
+\[
+ \begin{aligned}
+ f_X(\lambda)&=\frac1\pi\int_0^1(1-t)\cos(\lambda t)\,dt\\
+ &=\frac1\pi\left[\frac{(1-t)\sin(\lambda t)}{\lambda}\right]_0^1
+   +\frac1{\pi\lambda}\int_0^1\sin(\lambda t)\,dt
+ =\boxed{\frac{1-\cos\lambda}{\pi\lambda^2}}.
+ \end{aligned}
+\]
+在 $\lambda=0$ 处代回积分可取 $f_X(0)=1/(2\pi)$。由于 $R(0)=1$，协方差谱密度也是这个函数。
+\q{8.4}{等间隔采样与频谱折叠}
+\record{}{相关 2007 期末 4(2) 线性扩散的整数采样}
+\problem{均方连续平稳过程 $X$ 的谱密度为 $f$。给定 $h>0$，证明 $X_n^h=X(nh)$ 是平稳序列并用 $f$ 表示其谱密度。}
+\textbf{第一步，写出样本序列的相关系数。}
+采样后的均值仍为常数，$\Cov(X_n^h,X_{n+k}^h)=R(kh)$ 只依赖整数滞后 $k$。方差仍为 $R(0)$，所以序列宽平稳且 $\rho_h(k)=\rho(kh)$。
+
+\textbf{第二步，把实轴上的频率折叠到一个周期内。}
+将原过程的谱表示代入，先令 $u=h\lambda$，再把实轴划分为 $[-\pi+2j\pi,\pi+2j\pi)$。各区间内令 $u=\omega+2j\pi$，于是
+\[
+ \begin{aligned}
+ \rho_h(k)&=\int_\R e^{ikh\lambda}f(\lambda)\,d\lambda
+ =\frac1h\int_\R e^{iku}f(u/h)\,du\\
+ &=\frac1h\sum_{j\in\mathbb Z}\int_{-\pi}^\pi
+    e^{ik(\omega+2j\pi)} f((\omega+2j\pi)/h)\,d\omega.
+ \end{aligned}
+\]
+因为 $k,j$ 都是整数，指数中的 $e^{2\pi ikj}$ 等于 $1$。各项的绝对积分之和为 $\int_\R f(\lambda)\,d\lambda=1$，允许交换求和与积分。与离散谱表示对照可得
+\[
+ \boxed{f_h(\omega)=\frac1h\sum_{j\in\mathbb Z}f((\omega+2j\pi)/h)},
+ \qquad -\pi\le\omega<\pi .
+\]
+右端非负且总积分为 $1$，所以也在几乎处处有限。
+\q{8.5}{离散自回归与混合模型的谱}
+\record{}{相关 2007 期末 4(2) 一阶自回归}
+\problem{求下列平稳序列的相关系数与谱密度。(1) $X_n+aX_{n-1}=\xi_n, |a|<1$。(2) $X_n+a_1X_{n-1}+a_2X_{n-2}=\xi_n$，$1+a_1z+a_2z^2$ 的根在单位圆外。(3) $X_n+aX_{n-1}=\xi_n+b\xi_{n-1}$，$|a|,|b|<1$。}
+\textbf{先建立共同的谱公式。} 记 $L X_n=X_{n-1}$。三问都可写成 $A(L)X_n=C(L)\xi_n$，分母 $A$ 在单位闭圆内无零点。因此 $G(z)=C(z)/A(z)=\sum_{j\ge0}g_jz^j$ 的展开半径大于 $1$，系数绝对可和，$X_n=\sum_{j\ge0}g_j\xi_{n-j}$ 均方收敛。把 $A(L)$ 应用于该级数即还原原方程，对任一平稳解应用绝对可和的逆滤波器 $1/A(L)$ 也得到同一表示。白噪声在不同下标时正交，所以在 $X_n$ 与 $X_{n+k}$ 的乘积中仅保留同一下标的项。对 $k\ge0$，
+\[
+ R(k)=\sigma_\xi^2\sum_{j\ge0}g_jg_{j+k},\qquad R(-k)=R(k).
+\]
+将 $|G(e^{-i\lambda})|^2$ 展开为双重级数，按指数的下标差 $k$ 合并，得到
+\[
+ S(\lambda)=\frac{\sigma_\xi^2}{2\pi}|G(e^{-i\lambda})|^2,
+ \qquad f(\lambda)=\frac{S(\lambda)}{R(0)}.
+\]
+以下均记 $z=e^{-i\lambda}$。
+
+\textbf{(1) 展开一阶逆滤波器。} 由几何级数，$G(z)=(1+az)^{-1}=\sum_{j\ge0}(-a)^jz^j$。因此
+\[
+ R(k)=\sigma_\xi^2(-a)^{|k|}\sum_{j\ge0}a^{2j}
+ =\frac{\sigma_\xi^2(-a)^{|k|}}{1-a^2}.
+\]
+取 $k=0$ 得方差，其余各项除以方差。代入共同的谱公式即得
+\[
+ \boxed{\rho(k)=(-a)^{|k|},\qquad f(\lambda)=\frac{1-a^2}{2\pi|1+az|^2}}.
+\]
+
+\textbf{(2) 先求二阶递推，再求方差。} 对 $k\ge1$，$X_{n-k}$ 只含时刻 $n-k$ 及更早的白噪声，故 $\E(\xi_n X_{n-k})=0$。方程乘以 $X_{n-k}$ 后取期望，
+\[
+ R(k)+a_1R(k-1)+a_2R(k-2)=0.
+\]
+取 $k=1$ 并用 $R(-1)=R(1)$，得 $\rho(1)=-a_1/(1+a_2)$。这里 $|a_2|<1$，因为特征根是分母根的倒数（分母降阶时补零根），故其乘积的模小于 $1$。从 $k=2$ 起用上面的递推和 $\rho(0)=1$ 即可逐项计算。特征方程 $r^2+a_1r+a_2=0$ 有两个不同根 $r_1,r_2$ 时，将 $\rho(k)=c_1r_1^k+c_2r_2^k$ 代入两个初值得
+\[
+ \rho(k)=\frac{(\rho(1)-r_2)r_1^k+(r_1-\rho(1))r_2^k}{r_1-r_2},
+ \qquad k\ge0.
+\]
+若为非零重根 $r$，则通解为 $(c_1+c_2k)r^k$，由两初值得 $[1+k(\rho(1)/r-1)]r^k$。双零根对应白噪声，$\rho(0)=1$ 且其他滞后系数为零。负下标按偶性处理。
+
+取 $k=0$ 时，$g_0=1$ 给出 $\E(\xi_nX_n)=\sigma_\xi^2$。于是
+\[
+ \begin{aligned}
+ \sigma_\xi^2 &= R(0)+a_1R(1)+a_2R(2)\\
+ &= (1-a_2^2)R(0)+a_1(1-a_2)R(1)\\
+ &= (1-a_2)\frac{(1+a_2)^2-a_1^2}{1+a_2}R(0).
+ \end{aligned}
+\]
+因此
+\[
+ R(0)=\frac{\sigma_\xi^2(1+a_2)}{(1-a_2)[(1+a_2)^2-a_1^2]},
+ \qquad
+ \boxed{f(\lambda)=\frac{\sigma_\xi^2}{2\pi R(0)|1+a_1z+a_2z^2|^2}}.
+\]
+
+\textbf{(3) 将零滞后系数单独计算。} 先写
+\[
+ G(z)=1+(b-a)\frac{z}{1+az},
+ \qquad g_0=1,\qquad g_j=(b-a)(-a)^{j-1}\quad(j\ge1).
+\]
+记 $D=1+b^2-2ab$。平方求和给出 $R(0)=\sigma_\xi^2[1+(b-a)^2/(1-a^2)]=\sigma_\xi^2 D/(1-a^2)$。对 $k\ge1$，在协方差求和中把 $j=0$ 提出，
+\[
+ \begin{aligned}
+ R(k)/\sigma_\xi^2
+ &=(b-a)(-a)^{k-1}+(b-a)^2(-a)^k\sum_{j\ge1}a^{2j-2}\\
+ &=\frac{(b-a)(1-ab)}{1-a^2}(-a)^{k-1}.
+ \end{aligned}
+\]
+故 $\rho(0)=1$，并且
+\[
+ \boxed{\rho(k)=\frac{(b-a)(1-ab)}D(-a)^{|k|-1}\quad(k\ne0),
+ \qquad f(\lambda)=\frac{(1-a^2)|1+bz|^2}{2\pi D|1+az|^2}}.
+\]
+\q{8.6}{连续时间的一阶和二阶模型}
+\record{}{相关 2007 期末 4(1)(2) 一阶线性方程}
+\problem{求平稳解的 $\rho_X(\tau),f_X(\lambda)$。(1) $dX+aXdt=dB,\ a>0$。(2) $X''+a_1X'+a_2X=dB/dt$，其中 $z^2+a_1z+a_2=(z+\alpha_1)(z+\alpha_2)$，$\alpha_1,\alpha_2$ 为不同正数。}
+\textbf{(1) 用过去的布朗增量构造平稳解。}
+在区间 $[s,t]$ 上用积分因子 $e^{at}$，得到
+\[
+ X(t)=e^{-a(t-s)}X(s)+\int_s^t e^{-a(t-v)}\,dB(v).
+\]
+由平稳解的二阶矩恒定且 $a>0$，当 $s\to-\infty$ 时首项均方趋零。积分核平方可积，故积分均方收敛并给出零均值解。对 $\tau\ge0$，由布朗随机积分的等距公式，只有两个积分共有的区间 $(-\infty,t]$ 贡献协方差。因此
+\[
+ R(\tau)=\int_{-\infty}^t e^{-a(t-v)}e^{-a(t+\tau-v)}\,dv
+ =\frac{e^{-a\tau}}{2a}.
+\]
+用偶性延拓并除以 $R(0)$。谱的余弦变换为
+\[
+ \boxed{\rho(\tau)=e^{-a|\tau|},\qquad f(\lambda)=
+ \frac1\pi\operatorname{Re}\frac1{a-i\lambda}
+ =\frac{a}{\pi(a^2+\lambda^2)}}.
+\]
+
+\textbf{(2) 将两个一阶滤波器串联。}
+记 $b=\alpha_1,c=\alpha_2$。两个一阶核为 $e^{-bu}$ 和 $e^{-cu}$（$u\ge0$，负处取零），卷积为
+\[
+ g(u)=\int_0^u e^{-b(u-v)}e^{-cv}\,dv
+ =\frac{e^{-bu}-e^{-cu}}{c-b}\quad(u\ge0).
+\]
+该核平方可积，故 $X(t)=\int_{-\infty}^t g(t-v)\,dB(v)$ 有限二阶矩、均值为零，并在随机积分意义下满足方程。两根均对应衰减指数，齐次解的任一有限二阶矩初值贡献随起点移向 $-\infty$ 而趋零。令 $s=|\tau|$，用等距公式并展开两个核的乘积，
+\[
+ \begin{aligned}
+ R(\tau)&=\int_0^\infty g(u)g(u+s)\,du\\
+ &=\frac1{(c-b)^2}\left[
+ e^{-bs}\left(\frac1{2b}-\frac1{b+c}\right)
+ +e^{-cs}\left(\frac1{2c}-\frac1{b+c}\right)\right]\\
+ &=\frac{ce^{-bs}-be^{-cs}}{2bc(b+c)(c-b)}.
+ \end{aligned}
+\]
+所以 $R(0)=1/[2bc(b+c)]$，$\rho(\tau)=(ce^{-bs}-be^{-cs})/(c-b)$。分别对两项作 (1) 的变换并通分，
+\[
+ f(\lambda)=\frac{bc}{\pi(c-b)}
+ \left(\frac1{b^2+\lambda^2}-\frac1{c^2+\lambda^2}\right)
+ =\boxed{\frac{bc(b+c)}{\pi(b^2+\lambda^2)(c^2+\lambda^2)}}.
+\]
+\q{8.7}{五个线性模型的格林函数}
+\record{}{相关 2007 期末 4(2) 对应一阶模型}
+\problem{求下列模型的传递表示与格林传递函数。记 $LX_n=X_{n-1}$，写成 $A(L)X_n=C(L)\xi_n$。五组 $(A(z),C(z))$ 依次为 $(1-0.6z,1)$、$(1+0.1z-0.56z^2,1)$、$(1-1.4z+0.49z^2,1)$、$(1+0.3z,1-0.4z)$、$(1-1.6z+0.63z^2,1+0.5z)$。}
+写 $G(z)=C(z)/A(z)=\sum_{k\ge0}g_kz^k$。每问把所得系数代入
+\[
+ X_n=\sum_{k=0}^\infty g_k\xi_{n-k}
+\]
+即为传递表示。因为 $A(z)G(z)=C(z)$，将 $A(L)$ 作用在此表示上便得到题给右端。各问频率响应可由各自的 $G$ 取 $z=e^{-i\lambda}$ 得到。
+
+\textbf{(1) 单根。} $G(z)=1/(1-0.6z)=\sum_{k\ge0}0.6^kz^k$，所以 $g_k=0.6^k$。
+
+\textbf{(2) 两个不同的根。} 分母为 $(1-0.7z)(1+0.8z)$。把分子 $1$ 写成这两个一次因子的线性组合，得到
+\[
+ G(z)=\frac1{1.5}\left(\frac{0.7}{1-0.7z}+\frac{0.8}{1+0.8z}\right).
+\]
+分别展开得到 $g_k=[0.7^{k+1}-(-0.8)^{k+1}]/1.5$。
+
+\textbf{(3) 重根。} 分母为 $(1-0.7z)^2$，故 $G(z)=(1-0.7z)^{-2}$。将两个几何级数相乘时，$z^k$ 的系数来自 $(j,k-j)$ 共 $k+1$ 项，每项等于 $0.7^k$。于是 $g_k=(k+1)0.7^k$。
+
+\textbf{(4) 分子与分母同阶。} 把分子写为 $(1+0.3z)-0.7z$，所以
+\[
+ G(z)=1-\frac{0.7z}{1+0.3z}=1-0.7z\sum_{j\ge0}(-0.3)^jz^j.
+\]
+这给出 $g_0=1$ 及 $g_k=-0.7(-0.3)^{k-1}$（$k\ge1$）。
+
+\textbf{(5) 一阶分子配两个不同根。} 分母为 $(1-0.9z)(1-0.7z)$，令
+\[
+ G(z)=\frac{u}{1-0.9z}+\frac{v}{1-0.7z}.
+\]
+通分后比较常数与一次项，得 $u+v=1$ 和 $-0.7u-0.9v=0.5$，故 $u=7,v=-6$。展开即得 $g_k=7(0.9)^k-6(0.7)^k$。
+
+上述各问中 $\sum_{k\ge0}g_k^2<\infty$。白噪声正交使得表示式从第 $m$ 项到第 $n$ 项的部分和的二阶矩为 $\sigma_\xi^2\sum_{k=m}^ng_k^2$，所以每个表示式都均方收敛。
+\q{8.8}{二重根模型}
+\record{}{}
+\problem{(1) 对 $X_n-2aX_{n-1}+a^2X_{n-2}=\xi_n,\ |a|<1$，证 $X_n=\sum_{k\ge0}(k+1)a^k\xi_{n-k}$。(2) 当两个滞后系数为 $-1.2,0.36$ 时，求 $\rho_X(r)$。}
+\textbf{(1) 因式分解并求逆。} 设 $L$ 为一阶滞后算子，则方程左端为 $(1-aL)^2X_n$。因 $|a|<1$，逆算子 $(1-aL)^{-1}=\sum_{j\ge0}a^jL^j$ 的系数绝对可和。对任意平稳序列 $W_n$，这个逆算子的部分和作用于 $(1-aL)W_n$ 时给出 $W_n-a^{m+1}W_{n-m-1}$，后项均方趋零。因此可对题给方程应用两次逆算子。将两级数相乘后，$L^k$ 的系数为 $\sum_{j=0}^k a^j a^{k-j}=(k+1)a^k$，故
+\[
+ \boxed{X_n=\sum_{k\ge0}(k+1)a^k\xi_{n-k}}.
+\]
+这些系数绝对可和且平方可和，因而表示式均方收敛。
+
+\textbf{(2) 确定初始相关系数并解递推。} 此时 $a=0.6$。对 $r\ge1$，$\xi_n$ 与 $X_{n-r}$ 正交，故原方程乘以 $X_{n-r}$ 取期望，再除以 $R(0)$，得
+\[
+ \rho(r)-2a\rho(r-1)+a^2\rho(r-2)=0.
+\]
+当 $r=1$ 时，$\rho(-1)=\rho(1)$，因此 $(1+a^2)\rho(1)=2a$，即 $\rho(1)=15/17$。对 $r\ge2$ 的递推有重根 $a$，通解为 $(c_0+c_1r)a^r$。由 $\rho(0)=1$ 得 $c_0=1$，由 $\rho(1)=15/17$ 得 $c_1=(15/17)/0.6-1=8/17$。负滞后用偶性，最终
+\[
+ \boxed{\rho_X(r)=(1+8|r|/17)\,0.6^{|r|}}.
+\]
+\q{8.9}{二阶自回归的多步预测}
+\record{}{相关 2007 期末 4(3) 改为一阶单步预测}
+\problem{设 $X_n-1.6X_{n-1}+0.64X_{n-2}=\xi_n$，$\xi_n$ 为方差 $\sigma^2$ 的正态白噪声。已知 $X_1,\ldots,X_k$，求 $l$ 步最佳均方预测和预测均方误差。}
+设 $a=0.8$，按本章的平稳模型，用 8.8 的表示 $X_n=\sum_{j\ge0}(j+1)a^j\xi_{n-j}$。记 $\mathcal G_k=\sigma(X_1,\ldots,X_k)$。正态白噪声联合高斯且不同下标不相关，因此未来创新独立于历史创新，也独立于 $\mathcal G_k$。条件期望是最佳均方预测，因为误差与任意平方可积的观测函数正交。
+
+\textbf{第一步，求至少有两个观测时的预测。}
+记 $m_l=\E(X_{k+l}\mid\mathcal G_k)$。当 $k\ge2$ 时，$m_0=X_k,m_{-1}=X_{k-1}$。对原方程取条件期望，未来创新项期望为零，故
+\[
+ m_l=2am_{l-1}-a^2m_{l-2}\quad(l\ge1).
+\]
+特征根 $a$ 为重根，通解为 $(A+Bl)a^l$。两个初值给出 $A=X_k$、$B=X_k-aX_{k-1}$，所以
+\[
+ \boxed{m_l=(l+1)a^lX_k-la^{l+1}X_{k-1}}.
+\]
+
+\textbf{第二步，把误差写成未来创新之和。}
+$X_{k+l}$ 的移动平均表示中，下标大于 $k$ 的创新恰是 $j=0,\ldots,l-1$ 的项。更早项的和等于 $m_l$。为验证此点，在上式的 $m_l$ 中代入 $X_k,X_{k-1}$ 的级数。对于 $\xi_{k-r}$，$r\ge0$，其系数为
+\[
+ (l+1)a^l(r+1)a^r-la^{l+1}r a^{r-1}=(l+r+1)a^{l+r},
+\]
+其中 $r=0$ 时第二项省去。这正是 $X_{k+l}$ 中该项的系数。因此由创新正交，
+\[
+ X_{k+l}-m_l=\sum_{j=0}^{l-1}(j+1)a^j\xi_{k+l-j},
+ \qquad
+ \boxed{\E[(X_{k+l}-m_l)^2]=\sigma^2\sum_{j=0}^{l-1}(j+1)^2 a^{2j}}.
+\]
+
+\textbf{第三步，补充只有一个观测时的情形。}
+由几何级数求导，$\sum_{j\ge0}(j+1)^2x^j=(1+x)/(1-x)^3$，故
+\[
+ R(0)=\sigma^2\sum_{j\ge0}(j+1)^2a^{2j}
+ =\frac{\sigma^2(1+a^2)}{(1-a^2)^3}.
+\]
+按 8.8 的递推，一阶相关系数为 $2a/(1+a^2)$。代入重根通解得到
+\[
+ \rho(l)=\left[1+l\frac{1-a^2}{1+a^2}\right]a^l.
+\]
+平稳解是高斯过程，因为其有限维向量是高斯线性组合的均方极限。由 $\Cov(X_{1+l}-\rho(l)X_1,X_1)=0$，联合高斯性使残差与 $X_1$ 独立。于是最佳预测和误差分别为
+\[
+ \boxed{m_l=\rho(l)X_1,\qquad
+ \E[(X_{1+l}-m_l)^2]=R(0)[1-\rho(l)^2]}.
+\]
+\q{8.10}{用一个或两个观测作线性预测}
+\record{}{相关 2007 期末 4(3) 单步均方预测}
+\problem{设宽平稳序列均值零、协方差 $R(r)$ 已知。(1) 用 $aX_n$ 预测 $X_{n+1}$，求最佳系数与误差均方。(2) 改用 $bX_n+cX_{n-1}$，求最佳 $b,c$。}
+记 $r_j=R(j)$，由实宽平稳性有 $\E X_iX_j=r_{i-j}=r_{j-i}$。
+
+\textbf{第一步，建立最优判据。} 写 $e=Y-\widehat Y$，其中 $\widehat Y$ 是观测变量的一个线性组合。如果 $\E(eZ_i)=0$ 对每个观测 $Z_i$ 成立，则对任意修正 $U=\sum_i d_iZ_i$，
+\[
+ \E(e-U)^2=\E e^2-2\E(eU)+\E U^2=\E e^2+\E U^2.
+\]
+因此 $\widehat Y$ 最优。反过来，若 $\widehat Y$ 最优，则 $\E(e-hZ_i)^2$ 作为 $h$ 的函数在零处取最小值，其一次项系数 $-2\E(eZ_i)$ 必须为零。
+
+\textbf{（1）用 $X_n$ 预测。} 将误差直接展开，
+\[
+ \E(X_{n+1}-aX_n)^2
+ =r_0-2ar_1+a^2r_0
+ =r_0\left(a-\frac{r_1}{r_0}\right)^2+r_0-\frac{r_1^2}{r_0}
+ \qquad (r_0>0).
+\]
+所以 $\boxed{a=r_1/r_0}$，最小误差均方为 $\boxed{r_0-r_1^2/r_0}$。若 $r_0=0$，每个 $X_j$ 都几乎必然为零，取 $a=0$ 即可，误差为零。
+
+\textbf{（2）用 $X_n,X_{n-1}$ 预测。} 分别令残差与两个观测的内积为零，得到
+\[
+ \begin{cases}
+ r_1-br_0-cr_1=0,\\
+ r_2-br_1-cr_0=0.
+ \end{cases}
+\]
+第一式乘 $r_0$ 再减第二式乘 $r_1$，得到 $(r_0^2-r_1^2)b=r_1(r_0-r_2)$。第二式乘 $r_0$ 再减第一式乘 $r_1$，得到 $(r_0^2-r_1^2)c=r_0r_2-r_1^2$。因此，若 $|r_1|<r_0$，
+\[
+ \boxed{b=\frac{r_1(r_0-r_2)}{r_0^2-r_1^2},\qquad
+ c=\frac{r_0r_2-r_1^2}{r_0^2-r_1^2}.}
+\]
+若 $|r_1|=r_0>0$，令 $s=r_1/r_0\in\{-1,1\}$。因为 $\E(X_j-sX_{j-1})^2=2r_0-2sr_1=0$，由 $X_{n+1}=sX_n$ 可知所有满足 $b+sc=s$ 的系数都达到零误差。$r_0=0$ 时可取 $b=c=0$。
+\q{8.11}{两端观测的线性内插}
+\record{}{}
+\problem{沿用 8.10，已知 $X_n,X_{n+N}$，中间 $X_{n+k}$ 丢失，$1\le k<N$。用 $aX_n+bX_{n+N}$ 作最佳线性均方估计，求 $a,b$。}
+记 $r_j=R(j)$，$e=X_{n+k}-aX_n-bX_{n+N}$。
+
+\textbf{第一步，按时间间隔写出协方差。} 两端观测的间隔为 $N$，缺失值到左端和右端的间隔分别为 $k$ 和 $N-k$。由 8.10 的误差正交判据，
+\[
+ \begin{aligned}
+ \E(eX_n)&=r_k-ar_0-br_N=0,\\
+ \E(eX_{n+N})&=r_{N-k}-ar_N-br_0=0.
+ \end{aligned}
+\]
+\textbf{第二步，消元并处理退化情形。} 第一式乘 $r_0$ 减第二式乘 $r_N$ 可消去 $b$，交换两式的作用则消去 $a$。若 $r_0^2-r_N^2>0$，
+\[
+ \boxed{a=\frac{r_0r_k-r_Nr_{N-k}}{r_0^2-r_N^2},\qquad
+ b=\frac{r_0r_{N-k}-r_Nr_k}{r_0^2-r_N^2}.}
+\]
+若 $|r_N|=r_0>0$，取 $s=r_N/r_0$，则 $\E(X_{n+N}-sX_n)^2=2(r_0-sr_N)=0$。此时估计量等于 $(a+sb)X_n$，由单变量正交方程得 $a+sb=r_k/r_0$。若 $r_0=0$，取 $a=b=0$。
+\q{8.12}{带观测白噪声的线性滤波}
+\record{}{}
+\problem{设零均值平稳序列 $X$ 的协方差 $R$ 已知，仅能观察 $Z_n=X_n+\xi_n$，其中白噪声均值零、方差 $\sigma^2$，与 $X$ 不相关。求形如 $aZ_n+bZ_{n-1}$ 的最佳线性均方估计以估计 $X_n$。}
+记 $r_j=R(j)$，并令 $d=r_0+\sigma^2$。
+
+\textbf{第一步，计算观测与目标的协方差。} 信号和噪声在任意时刻的交叉协方差都为零，白噪声在不同时间的协方差也为零。由此
+\[
+ \begin{aligned}
+ \E Z_n^2=\E Z_{n-1}^2&=r_0+\sigma^2=d, &
+ \E(Z_nZ_{n-1})&=r_1,\\
+ \E(X_nZ_n)&=r_0, &
+ \E(X_nZ_{n-1})&=r_1.
+ \end{aligned}
+\]
+\textbf{第二步，令误差与两个观测正交。} 将 $e=X_n-aZ_n-bZ_{n-1}$ 分别乘以两个观测再取期望，得
+\[
+ da+r_1b=r_0,\qquad r_1a+db=r_1.
+\]
+第一式乘 $d$ 减第二式乘 $r_1$，即可求出 $a$。第二式乘 $d$ 减第一式乘 $r_1$，其右端为 $(d-r_0)r_1=\sigma^2r_1$。故当 $d>|r_1|$ 时，
+\[
+ \boxed{a=\frac{dr_0-r_1^2}{d^2-r_1^2},\qquad
+ b=\frac{\sigma^2r_1}{d^2-r_1^2}.}
+\]
+若 $d=|r_1|$，因为 $|r_1|\le r_0$，必有 $\sigma^2=0$，此时 $Z_n=X_n$ 几乎必然成立，取 $a=1,b=0$ 即得零误差。对任一组最优系数，正交性还给出 $\E[e(aZ_n+bZ_{n-1})]=0$，故 $\E e^2=\E(eX_n)=r_0-ar_0-br_1$。
+\q{8.13}{随机谐波的各态历经性}
+\record{}{}
+\problem{设 $X(t)=A\sin t+B\cos t$，$A,B$ 均值为零、互不相关且二阶矩相同。讨论各态历经性。}
+设 $v=\E A^2=\E B^2$。由于 $\E A=\E B=\E(AB)=0$，$X(t)$ 的均值为零，且
+\[
+ R(\tau)=\E[X(t)X(t+\tau)]
+ =v[\sin t\sin(t+\tau)+\cos t\cos(t+\tau)]
+ =v\cos\tau.
+\]
+
+\textbf{第一步，求均值的时间平均。} 逐项积分得
+\[
+ \frac1T\int_0^T X(t)\,dt=\frac{A(1-\cos T)+B\sin T}{T}.
+\]
+对几乎每条样本路径，分子由 $2|A|+|B|$ 控制。利用 $\E(AB)=0$，其平方期望等于 $v[(1-\cos T)^2+\sin^2 T]/T^2\le 4v/T^2$。所以时间平均几乎处处且均方收敛到总体均值零。
+
+\textbf{第二步，求协方差的时间平均。} 用积化和差，逐项合并得
+\[
+ \begin{aligned}
+ X(t)X(t+\tau)
+ &=\frac{A^2+B^2}{2}\cos\tau
+ +\frac{B^2-A^2}{2}\cos(2t+\tau)
+ +AB\sin(2t+\tau).
+ \end{aligned}
+\]
+后两个三角函数在 $[0,T]$ 的积分都有与 $T$ 无关的界，除以 $T$ 后趋于零。因此乘积的时间平均几乎处处趋于 $\tfrac12(A^2+B^2)\cos\tau$。取 $\tau=0$，要使此极限等于 $R(0)=v$，必须有 $A^2+B^2=2v$ 几乎必然。即便要求均方收敛，由均方收敛推出依概率收敛，极限的唯一性仍给出同一必要条件。反过来，该条件使 $A,B$ 有界，振荡项时间平均的平方期望为 $O(T^{-2})$，对每个 $\tau$ 都有均方收敛。因此
+\[
+ \boxed{\text{均值总是各态历经，协方差各态历经当且仅当 }A^2+B^2=2v\text{ 几乎必然。}}
+\]
+例如，具有相同正方差的两个独立零均值正态系数满足题设，但半径的平方 $A^2+B^2$ 是随机的。若另讨论严格平稳过程在时间平移下的遍历性，严格平稳要求 $(A,B)$ 的分布旋转不变，因为 $X(0),X(\pi/2)$ 给出 $B,A$，平移这两个取值相当于旋转系数。此时固定的正半径对应均匀相位，任意时间平移不变的相位事件具有概率零或一。半径若为零，过程恒为零，也遍历。若半径随机且不恒定，半径落入某个区间就是一个概率介于零与一之间的平移不变事件。
+\q{8.14}{衰减协方差与均值各态历经}
+\record{}{}
+\problem{零均值平稳过程满足 $R(\tau)=Ae^{-a|\tau|}(1+a|\tau|)$，$A,a>0$。判断对数学期望是否各态历经。}
+\textbf{第一步，将均方误差写成差值积分。} 记 $M_T=T^{-1}\int_0^T X(t)\,dt$。由零均值有 $\E M_T=0$，故
+\[
+ \E M_T^2=\frac1{T^2}\int_0^T\int_0^T R(t-s)\,ds\,dt
+ =\frac{2}{T^2}\int_0^T(T-u)R(u)\,du.
+\]
+最后一步利用 $R$ 的偶性，只积分 $0\le s\le t\le T$ 再乘二。令 $u=t-s$ 后，对固定 $u\in[0,T]$，$t$ 的范围是 $[u,T]$，长度为 $T-u$。
+
+\textbf{第二步，计算协方差的积分上界。} 因为 $R(u)\ge0$ 且 $T-u\le T$，
+\[
+ 0\le\E M_T^2\le \frac{2A}{T}
+ \left(\int_0^\infty e^{-au}\,du+\int_0^\infty au e^{-au}\,du\right).
+\]
+第一项为 $1/a$。第二项分部积分得 $[-u e^{-au}]_0^\infty+\int_0^\infty e^{-au}\,du=1/a$。于是 $\E M_T^2\le4A/(aT)\to0$，即时间平均均方收敛到 $\E X(t)=0$，所以过程对数学期望各态历经。
+\q{8.15}{一阶线性系统的均值}
+\record{}{}
+\problem{平稳相关的两个过程满足 $Y'(t)+aY(t)=X(t)$，$a\ne0$。证明 $m_Y=m_X/a$。}
+\textbf{第一步，求均方导数的期望。} 平稳性给出 $\E Y(t)=m_Y$，与 $t$ 无关。对任何 $h\ne0$，
+\[
+ \E\!\left[\frac{Y(t+h)-Y(t)}{h}\right]
+ =\frac{m_Y-m_Y}{h}=0 .
+\]
+记 $D_h=[Y(t+h)-Y(t)]/h$，由均方导数的定义，$\E|D_h-Y'(t)|^2\to0$。又由 Cauchy--Schwarz 不等式，
+\[
+ |\E D_h-\E Y'(t)|\le \bigl(\E|D_h-Y'(t)|^2\bigr)^{1/2}\to0.
+\]
+所以 $\E Y'(t)=0$。
+
+\textbf{第二步，对系统方程取期望。} 由 $Y'(t)+aY(t)=X(t)$，有 $0+a m_Y=m_X$。因 $a\ne0$，得到 $\boxed{m_Y=m_X/a}$。
+\q{8.16}{截断指数滤波器}
+\record{}{}
+\problem{零均值平稳输入 $X$ 通过脉冲响应 $h(t)=ae^{-at}\ind_{\{0\le t\le T\}}$，$a>0$。证明输出谱密度为输入谱密度乘 $\frac{a^2}{a^2+\omega^2}(1-2e^{-aT}\cos\omega T+e^{-2aT})$。}
+\textbf{第一步，将滤波输出的协方差写成输入协方差的积分。} 卷积给出
+\[
+ Y(t)=\int_0^T ae^{-au}X(t-u)\,du.
+\]
+其均值为零。按 $R_X(\tau)=\E[X(t+\tau)X(t)]$ 记输入协方差，由平稳性，
+\[
+ R_Y(\tau)=\int_0^T\int_0^T h(u)h(v)R_X(\tau-u+v)\,du\,dv.
+\]
+写 $R_X(s)=\int_{\R}e^{i\omega s}S_X(\omega)\,d\omega$，将其代入上式。因为 $\int S_X(\omega)\,d\omega=R_X(0)<\infty$ 且 $h$ 绝对可积，可以交换积分次序。将 $e^{i\omega(\tau-u+v)}$ 拆成三项，得
+\[
+ R_Y(\tau)=\int_{\R}e^{i\omega\tau}
+ \left(\int_0^T h(u)e^{-i\omega u}\,du\right)
+ \left(\int_0^T h(v)e^{i\omega v}\,dv\right)
+ S_X(\omega)\,d\omega.
+\]
+括号内两项互为共轭，故输出谱密度为 $S_Y(\omega)=|H(i\omega)|^2 S_X(\omega)$。
+
+\textbf{第二步，计算传递函数的模平方。} 积分得到
+\[
+ H(i\omega)
+ =\int_0^T ae^{-(a+i\omega)u}\,du
+ =\frac{a(1-e^{-(a+i\omega)T})}{a+i\omega}.
+\]
+分母模平方为 $a^2+\omega^2$，而
+\[
+ |1-e^{-aT}e^{-i\omega T}|^2
+ =(1-e^{-aT}e^{-i\omega T})(1-e^{-aT}e^{i\omega T})
+ =1-2e^{-aT}\cos(\omega T)+e^{-2aT}.
+\]
+因此
+\[
+ \boxed{S_Y(\omega)=
+ \frac{a^2}{a^2+\omega^2}(1-2e^{-aT}\cos(\omega T)+e^{-2aT})S_X(\omega).}
+\]
+若题中使用由归一化相关函数定义的谱密度，记输入密度为 $f_X$。输出方差非零时，输出密度为 $|H(i\omega)|^2f_X(\omega)/\int_{\R}|H(iu)|^2f_X(u)\,du$。
+\q{8.17}{一阶自回归的两点预测}
+\record{}{相关 2007 期末 4(2)(3) 采样后的一步预测}
+\problem{平稳解满足 $X_n-aX_{n-1}=\xi_n$，$|a|<1$，$\xi$ 为白噪声。用 $X_n,X_{n-1}$ 的线性函数对 $X_{n+1}$ 作最佳均方预测。}
+记白噪声的方差为 $\sigma_\xi^2$。
+
+\textbf{第一步，证明未来的噪声与当前观测正交。} 由 $X_j=aX_{j-1}+\xi_j$ 反复代入，得到
+\[
+ X_j=\sum_{k=0}^{m-1}a^k\xi_{j-k}+a^m X_{j-m}.
+\]
+平稳性给出 $\E|a^m X_{j-m}|^2=|a|^{2m}\E X_0^2\to0$，所以 $X_j=\sum_{k\ge0}a^k\xi_{j-k}$ 在均方意义下成立。对 $j=n$ 或 $j=n-1$，每项的噪声下标 $j-k$ 都小于 $n+1$，故由白噪声的零相关性，$\E(\xi_{n+1}\xi_{j-k})=0$。均方收敛和 Cauchy--Schwarz 不等式允许把与 $\xi_{n+1}$ 的内积取到极限，因此 $\E(\xi_{n+1}X_j)=0$。
+
+\textbf{第二步，确定最优预测及其均方误差。} 由 $X_{n+1}=aX_n+\xi_{n+1}$，取 $\widehat X_{n+1}=aX_n+0X_{n-1}$，残差正是 $\xi_{n+1}$。其与两个观测均正交，由 8.10 的判据得到
+\[
+ \boxed{\widehat X_{n+1}=aX_n,\qquad \E(X_{n+1}-\widehat X_{n+1})^2=\sigma_\xi^2.}
+\]
+\q{8.18}{最佳预测的谱域方程}
+\record{}{相关 2007 期末 4(3) 线性预测特例}
+\problem{设平稳序列相关函数为 $\rho$，功率谱分布为 $F$。证 $\widehat X_n=\sum_{l=1}^p\alpha_lX_{n-l}$ 是最佳线性均方预测的充要条件是对 $k=1,\ldots,p$ 有 $\int e^{ik\lambda}(1-\sum_{l=1}^p\alpha_le^{-il\lambda})\,dF(\lambda)=0$。}
+以下用中心化的实宽平稳序列写推导。记 $R(j)=\E(X_nX_{n-j})$，并设 $R(0)>0$，所以 $\rho(j)=R(j)/R(0)$ 有定义。
+
+\textbf{第一步，写出最优的充要条件。} 设 $e=X_n-\sum_{l=1}^p\alpha_lX_{n-l}$。若预测最优，只把第 $k$ 个系数增加 $h$，新预测的误差均方为
+\[
+ \E(e-hX_{n-k})^2=\E e^2-2h\E(eX_{n-k})+h^2R(0).
+\]
+它在 $h=0$ 取到最小值，故 $\E(eX_{n-k})=0$。反过来，若这组正交关系都成立，则把任意预测改变量记作 $U=\sum_{l=1}^p d_lX_{n-l}$，有 $\E(eU)=0$，从而 $\E(e-U)^2=\E e^2+\E U^2\ge\E e^2$。
+
+\textbf{第二步，将正交条件写成谱域积分。} 由平稳性，$\E(X_nX_{n-k})=R(k)$，$\E(X_{n-l}X_{n-k})=R(k-l)$，故第 $k$ 个方程除以 $R(0)$ 后为
+\[
+ \rho(k)-\sum_{l=1}^p\alpha_l\rho(k-l)=0.
+\]
+代入谱表示 $\rho(j)=\int_{-\pi}^{\pi}e^{ij\lambda}\,dF(\lambda)$，因为 $e^{i(k-l)\lambda}=e^{ik\lambda}e^{-il\lambda}$，得到
+\[
+ \boxed{\int_{-\pi}^{\pi}e^{ik\lambda}
+ \left(1-\sum_{l=1}^p\alpha_l e^{-il\lambda}\right)dF(\lambda)=0,
+ \qquad k=1,\ldots,p.}
+\]
+代入谱表示的步骤可以反向进行，所以积分条件与正交条件等价。若序列均值为 $m\ne0$ 且 $F$ 是中心化后的谱，则上述推导对应的预测量为 $m+\sum_l\alpha_l(X_{n-l}-m)$。若使用题中无截距的形式处理非零均值序列，正交条件中应使用未中心化的二阶矩 $R(j)+m^2$，此时 $R(j)$ 表示协方差。
+\q{8.19}{线性过程与创新项构成的鞅}
+\record{相关 HW9，4.6 鞅差正交}{}
+\problem{设 $\xi_n$ 独立同分布，均值零、方差 $\sigma^2$，$X_n=\sum_{j\ge0}\alpha_j\xi_{n-j}$，$\alpha_0=1,\sum_j\alpha_j^2<\infty$。证 $U_n=\sum_{k=0}^nX_{k-1}\xi_k$ 与 $V_n=\sum_{k=0}^nX_k\xi_k-(n+1)\sigma^2$ 为关于创新历史的鞅。}
+取双边创新序列，令 $\mathcal F_n=\sigma(\xi_j:j\le n)$，并置 $U_{-1}=V_{-1}=0$。这样初始信息包含计算 $X_{-1}$ 所用的创新。
+
+\textbf{第一步，验证无穷和及可积性。} 对 $M>N$，独立性与零均值使交叉项的期望为零，故
+\[
+ \E\left|\sum_{j=N+1}^{M}\alpha_j\xi_{n-j}\right|^2
+ =\sigma^2\sum_{j=N+1}^{M}\alpha_j^2\longrightarrow0 .
+\]
+所以部分和在 $L^2$ 中收敛到 $X_n$。取几乎处处收敛的子列可见极限有 $\mathcal F_n$ 可测的版本，且 $\E X_n^2=\sigma^2\sum_{j\ge0}\alpha_j^2$。由柯西–施瓦茨不等式，$\E|X_j\xi_k|\le(\E X_j^2\,\E\xi_k^2)^{1/2}$，于是两个有限累加过程都可积且适应。
+
+\textbf{第二步，求两个增量的条件期望。} $\xi_n$ 独立于 $\mathcal F_{n-1}$，故 $\E(\xi_n\mid\mathcal F_{n-1})=0$，$\E(\xi_n^2\mid\mathcal F_{n-1})=\sigma^2$。由于 $X_{n-1}$ 已由过去创新决定，
+\[
+ \E(U_n-U_{n-1}\mid\mathcal F_{n-1})
+ =X_{n-1}\E(\xi_n\mid\mathcal F_{n-1})=0.
+\]
+又因 $\alpha_0=1$，令 $D_n=X_n-\xi_n=\sum_{j\ge1}\alpha_j\xi_{n-j}$，它也由过去创新决定。因此
+\[
+ \E(V_n-V_{n-1}\mid\mathcal F_{n-1})
+ =D_n\E(\xi_n\mid\mathcal F_{n-1})+\E(\xi_n^2\mid\mathcal F_{n-1})-\sigma^2=0.
+\]
+两式分别加回已知的 $U_{n-1}$、$V_{n-1}$，即得鞅条件。
+\q{8.20}{条件均匀转移的均值各态历经}
+\record{}{}
+\problem{设 $X_0$ 的密度按原书写作 $2x\ind_{\{x\ge0\}}$，给定 $X_0,\ldots,X_n$，$X_{n+1}$ 在 $(1-X_n,1]$ 上均匀。证明序列平稳且满足期望各态历经定理。}
+题给密度在正半轴上的积分发散。按转移所对应的状态空间 $[0,1]$，以下采用 $p(x)=2x\ind_{\{0<x<1\}}$，其积分为 $1$。
+
+\textbf{第一步，验证初始分布在一步转移下不变。} 记 $\mathcal F_n=\sigma(X_0,\ldots,X_n)$。给定 $X_n=x>0$，下一状态的条件密度为 $\ind_{\{1-x<y\le1\}}/x$。对 $0<y<1$，若 $X_n$ 具有密度 $p$，则
+\[
+ p_{n+1}(y)=\int_0^1 2x\,\frac{\ind_{\{x>1-y\}}}{x}\,dx
+ =\int_{1-y}^1 2\,dx=2y .
+\]
+端点的概率为零。每个时刻的边际分布因而相同，且题给条件律只依赖当前状态和固定的转移核。任意连续有限段的联合分布都由同一个边际分布和逐步应用同一个核得到，故序列严格平稳。
+
+\textbf{第二步，计算协方差。} 由边际密度得
+\[
+ \mu=\E X_n=\int_0^1 2x^2\,dx=\frac23,\qquad
+ \E X_n^2=\int_0^1 2x^3\,dx=\frac12,\qquad
+ \V X_n=\frac1{18}.
+\]
+条件均匀区间的中点为 $1-X_n/2$，所以令 $W_n=X_n-\mu$ 后，$\E(W_{n+1}\mid\mathcal F_n)=-W_n/2$。反复用塔式法则得 $\E(W_{n+k}\mid\mathcal F_n)=(-1/2)^kW_n$。把 $W_n$ 提到条件期望外，得
+\[
+ R(k)=\E W_nW_{n+k}=(-1/2)^k/18,\qquad k\ge0.
+\]
+负滞后的协方差由对称性给出。
+
+\textbf{第三步，验证样本均值收敛。} 写 $\bar X_N=N^{-1}\sum_{n=0}^{N-1}X_n$。对每个滞后 $k$，二重求和中共有 $N-|k|$ 对指标相差 $k$，于是
+\[
+ \E(\bar X_N-\mu)^2
+ =\frac{1}{N^2}\sum_{|k|<N}(N-|k|)R(k)
+ \le\frac{1}{18N}\left(1+2\sum_{k=1}^\infty 2^{-k}\right)
+ =\frac1{6N}.
+\]
+这给出期望的均方各态历经性。还可令 $D_{n+1}=W_{n+1}+W_n/2$，它是有界鞅差。由 4.21 的鞅差强大数定律，$N^{-1}\sum_{n=0}^{N-1}D_{n+1}\to0$ 几乎必然。该平均等于 $(3/2)(\bar X_N-\mu)+(W_N-W_0)/N$，故 $\bar X_N\to\mu$ 也几乎必然成立。
+\q{8.21}{二进制移位与小数部分}
+\record{}{}
+\problem{令 $X_0=Z\sim U[0,1)$，$X_{n+1}=2X_n$（$X_n<1/2$）或 $2X_n-1$（其余情形）。(1) 证明序列平稳。(2) 若 $Z=0.Z_0Z_1\cdots$ 为二进制展开，证 $X_n=0.Z_nZ_{n+1}\cdots$。(3) 证明 $n^{-1}\sum_{k=1}^{n-1}\{2^kZ\}\to1/2$ 几乎必然，花括号表示小数部分。}
+记 $T(x)=\{2x\}$，则 $X_n=T^n(Z)$。
+
+\textbf{(1) 验证均匀分布在移位下保持不变。} 对 Borel 集 $A\subset[0,1)$，两段线性分支的原像分别为 $A/2$ 与 $(1+A)/2$，它们分别处于 $[0,1/2)$ 与 $[1/2,1)$。以 $|A|$ 表示长度，则
+\[
+ P(T(Z)\in A)=|T^{-1}(A)|=\tfrac12|A|+\tfrac12|A|=P(Z\in A).
+\]
+迭代得 $T^h(Z)$ 与 $Z$ 同分布。由于 $(X_{n_1+h},\ldots,X_{n_m+h})$ 是将同一组映射 $T^{n_1},\ldots,T^{n_m}$ 施于 $T^h(Z)$ 所得，共同平移各下标保持联合分布。
+
+\textbf{(2) 写出移位后的二进制展开。} 对有限二进制小数选用末尾补零的表示。由 $Z=\sum_{j\ge0}2^{-j-1}Z_j$，
+\[
+ 2Z=Z_0+\sum_{j\ge1}2^{-j}Z_j.
+\]
+所选表示的尾数不会全为 $1$，因此后一个和小于 $1$，正是取小数部分留下的量。每应用一次 $T$ 就去掉最前面一位，故 $X_n=\sum_{j\ge0}2^{-j-1}Z_{n+j}=0.Z_nZ_{n+1}\cdots$。
+
+\textbf{(3) 将时间平均化为二进制位的平均。} 任意指定开头的 $m$ 位得到长度 $2^{-m}$ 的半开区间。因此每个指定串的概率均为 $2^{-m}$，各位是独立同分布的 Bernoulli$(1/2)$ 随机变量。取使强大数定律成立的样本点，删去任意固定个首位都不影响限值，于是对每个固定的 $j\ge0$，
+\[
+ \frac1N\sum_{k=0}^{N-1}Z_{k+j}\longrightarrow\frac12 .
+\]
+保留 $X_k$ 的前 $m$ 位时，每项余尾都不超过 $2^{-m}$，故
+\[
+ \left|\frac1N\sum_{k=0}^{N-1}X_k-
+ \sum_{j=0}^{m-1}2^{-j-1}\frac1N\sum_{k=0}^{N-1}Z_{k+j}\right|\le 2^{-m}.
+\]
+右式所减的有限和随 $N$ 趋于 $(1-2^{-m})/2$。令 $m\to\infty$ 得 $N^{-1}\sum_{k=0}^{N-1}X_k\to1/2$。又 $X_k=\{2^kZ\}$，删去首项只减去 $Z/N$，故题设极限成立。
+\q{8.22}{等相关序列的共同分量}
+\record{}{}
+\problem{零均值平稳序列 $\eta_n$ 满足 $R(0)=1$，$R(r)=\rho$（$r\ne0,0<\rho<1$）。证明可表示为 $\eta_n=X+\xi_n$，其中 $X,\xi_1,\xi_2,\ldots$ 两两不相关，均值均零，方差分别为 $\rho,1-\rho$。}
+\textbf{第一步，用样本均值构造共同分量。} 令 $A_n=n^{-1}\sum_{i=1}^n\eta_i$。在计算 $\E(A_nA_m)$ 的 $nm$ 个乘积中，恰有 $\min(n,m)$ 个同下标项，其期望为 $1$，其余各项期望为 $\rho$。所以
+\[
+ \E(A_nA_m)
+ =\frac{\min(n,m)+(nm-\min(n,m))\rho}{nm}
+ =\rho+\frac{1-\rho}{\max(n,m)}.
+\]
+将 $m=n$ 的情形用于两个平方项，再减去两倍交叉项，有
+\[
+ \E(A_n-A_m)^2=(1-\rho)|1/n-1/m|\to0 .
+\]
+由 $L^2$ 完备性，存在 $X$ 使得 $A_n\to X$ 于 $L^2$。
+
+\textbf{第二步，求极限的矩及与原序列的内积。} 由柯西–施瓦茨不等式，$L^2$ 收敛保证期望及与任意固定二阶随机变量的内积收敛。再由 $L^2$ 范数的连续性，
+\[
+ \E X=\lim_n\E A_n=0,\qquad \E X^2=\lim_n\E A_n^2=\rho.
+\]
+对固定 $j$，当 $n\ge j$ 时，$\E(A_n\eta_j)=n^{-1}[1+(n-1)\rho]$，故 $\E(X\eta_j)=\rho$。
+
+\textbf{第三步，验证剩余分量两两不相关。} 定义 $\xi_j=\eta_j-X$，则 $\E\xi_j=0$，且
+\[
+ \E(X\xi_j)=\E(X\eta_j)-\E X^2=0,\qquad
+ \E(\xi_i\xi_j)=\E(\eta_i\eta_j)-\rho-\rho+\rho
+ =(1-\rho)\ind_{\{i=j\}}.
+\]
+因此 $\V X=\rho$，$\V\xi_j=1-\rho$，题中各分量两两不相关。
+\q{8.23}{雷达回波的互相关}
+\record{}{}
+\problem{发射信号为 $X(t)$，均值 $m_X$、协方差 $R_X$。接收信号 $Y(t)=aX(t-b)+\xi(t)$，$a\ll1$，$b$ 是往返时间，噪声均值零、协方差 $R_\xi$，与 $X$ 平稳相关，互协方差 $R_{X\xi}$ 已知。求 $R_{XY}(\tau)$。}
+\textbf{第一步，写出中心化的接收信号。} 按教材第 8.7 节约定，将第二个过程取在 $t+\tau$。由发射信号的均值恒为 $m_X$、噪声均值为零，
+\[
+ \E Y(t+\tau)=am_X,\qquad
+ Y(t+\tau)-am_X=a[X(t+\tau-b)-m_X]+\xi(t+\tau).
+\]
+
+\textbf{第二步，乘以中心化的发射信号并取期望。} 展开得到
+\[
+\begin{aligned}
+ R_{XY}(\tau)
+ &=\E[(X(t)-m_X)(Y(t+\tau)-am_X)]\\
+ &=a\,\E[(X(t)-m_X)(X(t+\tau-b)-m_X)]
+   +\E[(X(t)-m_X)\xi(t+\tau)]\\
+ &=aR_X(\tau-b)+R_{X\xi}(\tau).
+\end{aligned}
+\]
+第一项的时差是 $(t+\tau-b)-t=\tau-b$，第二项的时差是 $\tau$。若采用未中心化的定义 $\E[X(t)Y(t+\tau)]$，则在上式加上均值乘积 $am_X^2$。
+\q{8.24}{独立均匀相位}
+\record{}{}
+\problem{设 $\xi(t)=X\cos(\eta t+\theta)$，$\theta\sim U[0,2\pi]$，$X>0$ 与 $\theta$ 独立，$\E X^2<\infty$，$\eta>0$ 固定。证明宽平稳。}
+\textbf{第一步，验证二阶可积和恒定均值。} 由 $|\xi(t)|\le X$ 知 $\E\xi(t)^2\le\E X^2<\infty$，也有 $\E X<\infty$。利用独立性和 $\theta$ 的均匀密度，
+\[
+ \E\xi(t)=\frac{\E X}{2\pi}\int_0^{2\pi}\cos(\eta t+u)\,du
+ =\frac{\E X}{2\pi}[\sin(\eta t+u)]_0^{2\pi}=0.
+\]
+
+\textbf{第二步，计算两时刻的协方差。} 均值已为零，且独立性允许把 $\E X^2$ 从相位平均中提出。由余弦积化和差，
+\[
+\begin{aligned}
+ \Cov(\xi(s),\xi(t))
+ &=\frac{\E X^2}{4\pi}\int_0^{2\pi}
+ \big[\cos(\eta(t-s))+\cos(\eta(t+s)+2u)\big]\,du\\
+ &=\frac{\E X^2}{2}\cos(\eta(t-s)).
+\end{aligned}
+\]
+含 $2u$ 的项积分为零，因为它的原函数在 $0$ 和 $2\pi$ 取同值。协方差只依赖时差，故过程宽平稳。
+\q{8.25}{随机频率与相位单位}
+\record{}{}
+\problem{设 $Z(t)=\sigma\cos(tX+Y)$，$\sigma>0$，$X$ 在 $[0,1/2]$ 上有密度 $f_X$，$Y\sim U[-1/2,1/2]$ 独立于 $X$。(1) 题目要求证明宽平稳。(2) 求功率谱密度。}
+\textbf{(1) 检查原式的均值。} 先给定 $X=x$，由 $Y$ 在长度为 $1$ 的区间上均匀，
+\[
+ \E[Z(t)\mid X=x]=\sigma[\sin(tx+y)]_{-1/2}^{1/2}
+ =2\sigma\sin(1/2)\cos(tx).
+\]
+因此 $\E Z(0)=2\sigma\sin(1/2)$。由于 $X$ 有密度，$P(0<X\le 1/2)=1$，故对 $0<t<2\pi$ 有 $0<tX<\pi$ 几乎必然，从而 $\E\cos(tX)<1$。均值随时间变化，原式不宽平稳。
+
+\textbf{(2) 按原式无法求宽平稳谱。} 上述均值计算已排除原式满足宽平稳谱的前提。若题中 $X,Y$ 的单位是周，改用 $\widetilde Z(t)=\sigma\cos(2\pi(tX+Y))$，可求得相应的谱。给定 $X=x$，对 $Y$ 积分恰覆盖一个整周，故均值为零。将两时刻的余弦积化和差后，含 $4\pi Y$ 的项积分为零，剩下 $\frac{\sigma^2}{2}\cos(2\pi x\tau)$。再对 $X$ 平均，得到只依赖于时差的协方差
+\[
+ R_{\widetilde Z}(\tau)=\frac{\sigma^2}{2}\int_0^{1/2}\cos(2\pi x\tau)f_X(x)\,dx .
+\]
+采用 $R_{\widetilde Z}(\tau)=\int_{\R}e^{i\lambda\tau}S_{\widetilde Z}(\lambda)\,d\lambda$ 的约定。将余弦拆为两个复指数，在两项中分别作代换 $\lambda=2\pi x$ 与 $\lambda=-2\pi x$，得到
+\[
+ S_{\widetilde Z}(\lambda)=
+ \frac{\sigma^2}{8\pi} f_X\!\left(\frac{|\lambda|}{2\pi}\right),
+ \qquad |\lambda|\le\pi,
+\]
+区间外为零。除以 $R_{\widetilde Z}(0)=\sigma^2/2$ 得归一化谱密度。若只将原式的相位改成 $2\pi Y$，则余弦核改为 $\cos(x\tau)$，在两个指数项中用 $\lambda=\pm x$ 即得谱密度 $\frac{\sigma^2}{4}f_X(|\lambda|)$（$|\lambda|\le1/2$，区间外为零）。
+\q{8.26}{三类指数型协方差的功率谱}
+\record{}{}
+\problem{求以下三个宽平稳过程的功率谱密度，$\alpha,\sigma,\beta>0$。(1) $R(\tau)=\sigma^2e^{-\alpha|\tau|}(1+|\tau|)$。(2) $R(\tau)=\sigma^2e^{-\alpha|\tau|}\cos(\beta\tau)$。(3) $R(\tau)=e^{-\alpha|\tau|}(1+\alpha|\tau|+(\alpha\tau)^2/3)$。}
+采用 $R(\tau)=\int_{\R}e^{i\lambda\tau}S(\lambda)\,d\lambda$ 的约定，先求基础函数 $e^{-\alpha|\tau|}$ 的谱。记 $D=\alpha^2+\lambda^2$，根据偶性，
+\[
+ L_\alpha(\lambda)=\frac{1}{2\pi}\int_{\R}e^{-\alpha|\tau|}e^{-i\lambda\tau}\,d\tau
+ =\frac1\pi\Re\int_0^\infty e^{-(\alpha+i\lambda)\tau}\,d\tau
+ =\frac1\pi\Re\frac1{\alpha+i\lambda}=\frac{\alpha}{\pi D}.
+\]
+在固定的 $\alpha>0$ 附近，积分中的前两阶导数可用 $|\tau|^j e^{-\alpha|\tau|/2}$（$j=1,2$）控制。故可在积分号下对 $\alpha$ 求导，乘 $|\tau|$ 对应 $-\partial_\alpha$，乘 $\tau^2$ 对应 $\partial_\alpha^2$。
+
+\textbf{(1) 指数乘一次式。} 计算
+\[
+ \partial_\alpha L_\alpha
+ =\frac{D-2\alpha^2}{\pi D^2}
+ =\frac{\lambda^2-\alpha^2}{\pi D^2}.
+\]
+代入并通分得
+\[
+ S_1(\lambda)=\sigma^2(L_\alpha-\partial_\alpha L_\alpha)
+ =\frac{\sigma^2[\alpha^2(\alpha+1)+(\alpha-1)\lambda^2]}{\pi D^2}.
+\]
+当 $0<\alpha<1$，分子随 $\lambda^2$ 增大会变负，违反协方差谱非负性。对 $\alpha\ge1$，上式为非负、可积函数，其逆变换为题给函数，故该条件也足以使题给函数为协方差。
+
+\textbf{(2) 指数乘余弦。} 把 $\cos(\beta\tau)$ 写成 $(e^{i\beta\tau}+e^{-i\beta\tau})/2$。两项分别与变换核合并为 $e^{-i(\lambda-\beta)\tau}$ 和 $e^{-i(\lambda+\beta)\tau}$，从而
+\[
+ S_2(\lambda)=\frac{\sigma^2}{2}[L_\alpha(\lambda-\beta)+L_\alpha(\lambda+\beta)]
+ =\frac{\sigma^2\alpha}{2\pi}
+ \left[\frac1{\alpha^2+(\lambda-\beta)^2}+\frac1{\alpha^2+(\lambda+\beta)^2}\right].
+\]
+
+\textbf{(3) 指数乘二次式。} 再对第一问的导数求导，
+\[
+ \partial_\alpha^2L_\alpha
+ =\frac{-2\alpha D-4\alpha(\lambda^2-\alpha^2)}{\pi D^3}
+ =\frac{2\alpha(\alpha^2-3\lambda^2)}{\pi D^3}.
+\]
+将三项写成同分母，
+\[
+\begin{aligned}
+ S_3(\lambda)
+ &=L_\alpha-\alpha\partial_\alpha L_\alpha
+     +\frac{\alpha^2}{3}\partial_\alpha^2L_\alpha\\
+ &=\frac{\alpha D^2+\alpha(\alpha^2-\lambda^2)D+
+              (2\alpha^3/3)(\alpha^2-3\lambda^2)}{\pi D^3}
+ =\frac{8\alpha^5}{3\pi D^3}.
+\end{aligned}
+\]
+前两问的 $R(0)=\sigma^2$，故对应的归一化谱密度分别为 $S_1/\sigma^2$、$S_2/\sigma^2$。第三问的 $R(0)=1$，归一化谱密度即 $S_3$。
