@@ -13,7 +13,11 @@
 \newcommand{\R}{\mathbb R}\newcommand{\F}{\mathcal F}
 \newcommand{\paper}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}\markright{应用随机过程\quad #1}}
 \newcounter{question}
-\newcommand{\q}[3]{\par\vskip 0pt plus 9\baselineskip\penalty-100\vskip 0pt plus -9\baselineskip\vskip 9\baselineskip\penalty9999\vskip -9\baselineskip\vskip 0pt\relax\stepcounter{question}\subsection*{\color{sea}#1\quad #2}\pdfbookmark[2]{#1 #2}{q\thequestion}{\color{ink}\textbf{题干}\quad #3\par}\nobreak\textbf{解答}\quad\ignorespaces}
+\newcommand{\q}[3]{\par\vskip 0pt plus 9\baselineskip\penalty-100\vskip 0pt plus -9\baselineskip\vskip 9\baselineskip\penalty9999\vskip -9\baselineskip\vskip 0pt\relax\stepcounter{question}%
+  % 书签随标题换页，跳转位置在题号上方。
+  \subsection*{\raisebox{\baselineskip}[0pt][0pt]{\pdfbookmark[2]{#1 #2}{q\thequestion}}%
+    \color{sea}#1\quad #2}%
+  {\color{ink}\textbf{题干}\quad #3\par}\nobreak\textbf{解答}\quad\ignorespaces}
 \newcommand{\refq}[1]{\par{\small\color{note}\textbf{关联练习}\quad #1\par}}
 \newcommand{\remark}[1]{{\color{note}#1}}
 \pagestyle{myheadings}\markright{应用随机过程\quad 历年试题解答}
@@ -213,7 +217,7 @@ $p_{11}(t)=\lambda/c+(\mu/c)e^{-ct}$。再用每行和为 1，得到
 \refq{5.1、5.21、7.7、7.9、7.12、7.13}
 \paper{2020 年小测 1\quad 11 月 10 日}
 \q{1}{对称结构与不变分布}{四状态时齐链的转移矩阵为 $P=\frac1{12}\begin{pmatrix}3&3&3&3\\4&0&4&4\\4&4&0&4\\3&3&3&3\end{pmatrix}$，求不变分布。}
-把不变分布写作行向量 $pi$，则 $pi=pi P$ 且 $sum_{i=1}^4pi_i=1$。因为 $P$ 的第 1、4 列相同，乘积 $pi P$ 的第 1、4 个分量相等，故设 $pi_1=pi_4=a$。再写出第 2、3 个分量的平衡方程
+把不变分布写作行向量 $\pi$，则 $\pi=\pi P$ 且 $\sum_{i=1}^4\pi_i=1$。因为 $P$ 的第 1、4 列相同，乘积 $\pi P$ 的第 1、4 个分量相等，故设 $\pi_1=\pi_4=a$。再写出第 2、3 个分量的平衡方程
 \[
  \pi_2=\frac{a}{2}+\frac{\pi_3}{3},\qquad
  \pi_3=\frac{a}{2}+\frac{\pi_2}{3}.
