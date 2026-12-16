@@ -3,211 +3,548 @@
 \q{7.1}{依概率收敛与均方收敛}
 \record{}{}
 \problem{在 $[0,1]$ 上取 Borel 域及均匀概率，令 $X_n(\omega)=\sqrt n\,\ind_{\{0\le\omega\le1/n\}}$，$n\ge1$。(1) 对 $\varepsilon>0$ 求 $P(X_n\ge\varepsilon)$ 并证 $X_n\xrightarrow{P}0$。(2) 均方极限是否存在？说明理由。}
-(1) 当 $\varepsilon>0$ 时，$P(X_n\ge\varepsilon)=\ind_{\{\sqrt n\ge\varepsilon\}}/n\to0$，故依概率趋于零。实际上对 $\omega>0$ 最终 $X_n(\omega)=0$。
+\textbf{(1) 确定事件并计算概率。} 当 $\sqrt n<\varepsilon$ 时，$X_n$ 的两个可能取值 $0$ 和 $\sqrt n$ 都小于 $\varepsilon$。当 $\sqrt n\ge\varepsilon$ 时，所求事件恰为区间 $[0,1/n]$，由均匀概率等于区间长度，
+\[
+ P(X_n\ge\varepsilon)=
+ \begin{cases}0,&\sqrt n<\varepsilon,\\1/n,&\sqrt n\ge\varepsilon.\end{cases}
+\]
+对每个固定的 $\varepsilon>0$，有 $P(|X_n|>\varepsilon)\le P(X_n\ge\varepsilon)\to0$，因此 $X_n\xrightarrow{P}0$。
 
-(2) 若有均方极限，由切比雪夫不等式它也必为概率极限，故只能几乎处处为零。但 $\E X_n^2=nP([0,1/n])=1$ 恒成立，与均方趋零矛盾。
+\textbf{(2) 先确定可能的极限，再检验二阶矩。} 若 $X_n$ 均方趋于 $W$，则
+\[
+ P(|X_n-W|>\varepsilon)\le\frac{\E|X_n-W|^2}{\varepsilon^2}\longrightarrow0.
+\]
+依概率极限几乎处处唯一，因此 $W=0$ 几乎处处。但平方取值为 $n$ 或 $0$，故 $\E|X_n|^2=n\cdot(1/n)=1$，与均方趋零矛盾。因而均方极限不存在。
+
 \q{7.2}{泊松过程的均方连续性}
 \record{相关 HW5，2.3(4) 随机连续}{}
 \problem{设 $N(t)$ 为参数 $\lambda$ 的时齐泊松过程。问每个 $t\ge0$ 处是否均方连续，并证明。}
-对 $t,t+h\ge0$，增量的绝对值服从参数 $\lambda|h|$ 的泊松分布。由方差加均值平方得 $\E|N(t+h)-N(t)|^2=\lambda|h|+\lambda^2h^2\to0$，故各时刻均方连续，零点取右极限。
+\textbf{第一步，识别增量的分布。} 对 $t,t+h\ge0$，计数过程单调，故
+\[
+ D_h=|N(t+h)-N(t)|=N(\max(t,t+h))-N(\min(t,t+h)).
+\]
+这是长度为 $|h|$ 的区间上的计数，所以 $D_h\sim\mathrm{Pois}(\lambda|h|)$。
+
+\textbf{第二步，计算均方距离。} 泊松变量的均值和方差均等于其参数，于是
+\[
+ \E|N(t+h)-N(t)|^2=\V D_h+(\E D_h)^2
+ =\lambda|h|+\lambda^2h^2\longrightarrow0.
+\]
+因此过程在每个 $t\ge0$ 处均方连续，在 $t=0$ 取右极限。
+
 \q{7.3}{随机直线及其两个积分}
 \record{相关 HW12，5.5 积分协方差}{}
 \problem{设 $(X,Y)$ 是均值均零、方差 $\sigma_1^2,\sigma_2^2$、相关系数 $\rho$ 的二维正态向量。令 $X(t)=X+tY,\ Y(t)=\int_0^t X(u)du,\ Z(t)=\int_0^t X^2(u)du$。对 $0\le s\le t$，(1) 求 $X(t)$ 的均值、协方差函数。(2) 求 $Y(t),Z(t)$ 各自的均值、协方差函数。(3) 证明 $X(t)$ 在 $t\ge0$ 均方连续、均方可导。(4) 求 $Y(t),Z(t)$ 的均方导数。}
-为区分原变量与过程，令 $A=X,D=Y$，记 $a=\sigma_1^2,b=\rho\sigma_1\sigma_2,c=\sigma_2^2$。
-(1) $X(t)=A+tD$，故均值为零，协方差 $K(s,t)=a+b(s+t)+cst$。
+记原来的随机变量为 $A=X,D=Y$，置 $a=\E A^2=\sigma_1^2$、$b=\E AD=\rho\sigma_1\sigma_2$、$c=\E D^2=\sigma_2^2$。
 
-(2) 直接积分得
+\textbf{(1) 展开 $X$ 的协方差。} $X(t)=A+tD$，所以 $\E X(t)=0$，且
 \[
- Y(t)=tA+t^2D/2,\qquad Z(t)=tA^2+t^2AD+t^3D^2/3.
+ \Cov(X(s),X(t))=\E[A^2+(s+t)AD+stD^2]=a+b(s+t)+cst.
 \]
-因此 $\E Y(t)=0,\ \E Z(t)=ta+t^2b+t^3c/3$，且
-$\Cov(Y(s),Y(t))=ast+bst(s+t)/2+cs^2t^2/4$。
-令 $v(t)=(t,t^2,t^3/3)^\top$，由中心高斯四阶矩配对公式，
-\[
- \Cov(Z(s),Z(t))=v(s)^\top
- \begin{pmatrix}2a^2&2ab&2b^2\\2ab&ac+b^2&2bc\\2b^2&2bc&2c^2\end{pmatrix}v(t).
-\]
-矩阵是 $(A^2,AD,D^2)$ 的协方差矩阵，例如 $\E A^2D^2=ac+2b^2$，扣除 $(\E AD)^2$ 得中间项。
 
-(3) $\|X(t+h)-X(t)\|_2=|h|\sqrt c\to0$，且差商恒为 $D$，故均方连续、均方可导。
-(4) 以上各随机系数均二阶可积（正态四阶矩有限），故有限项多项式可逐项均方求导，$Y'(t)=A+tD=X(t)$，$Z'(t)=(A+tD)^2=X(t)^2$。
+\textbf{(2) 先积分，再按随机系数计算均值和协方差。} 逐项积分得
+\[
+ Y(t)=tA+\tfrac12t^2D,\qquad Z(t)=tA^2+t^2AD+\tfrac13t^3D^2.
+\]
+于是 $\E Y(t)=0$、$\E Z(t)=ta+t^2b+t^3c/3$，且
+\[
+ \Cov(Y(s),Y(t))=st\left[a+\tfrac12(s+t)b+\tfrac14stc\right].
+\]
+计算 $Z$ 时需要四阶矩。中心高斯变量的四阶矩等于三种两两配对所得乘积之和，所以
+\[
+ \E A^4=3a^2,\quad \E A^3D=3ab,\quad \E A^2D^2=ac+2b^2,
+ \quad \E AD^3=3bc,\quad \E D^4=3c^2.
+\]
+例如 $A,A,D,D$ 的配对有一种把两个 $A$ 配在一起，另两种把每个 $A$ 与 $D$ 配对。减去对应均值乘积后，$(A^2,AD,D^2)$ 的协方差矩阵为
+\[
+ M=\begin{pmatrix}
+ 2a^2&2ab&2b^2\\
+ 2ab&ac+b^2&2bc\\
+ 2b^2&2bc&2c^2
+ \end{pmatrix}.
+\]
+因此，记 $v(t)=(t,t^2,t^3/3)^\top$，有 $\Cov(Z(s),Z(t))=v(s)^\top Mv(t)$。
+
+\textbf{(3) 计算 $X$ 的均方增量和差商。} $X(t+h)-X(t)=hD$，其均方范数为 $|h|\sqrt c\to0$。对每个非零的 $h$，差商恰为 $D$，故均方导数为 $D$。在 $t=0$ 取右极限。
+
+\textbf{(4) 展开 $Y,Z$ 的差商。} 由上面的多项式表示，
+\[
+ \frac{Y(t+h)-Y(t)}h=A+(t+h/2)D,\quad
+ \frac{Z(t+h)-Z(t)}h=A^2+(2t+h)AD+(t^2+th+h^2/3)D^2.
+\]
+相应的余项分别为 $hD/2$ 和 $hAD+(th+h^2/3)D^2$。由第二问的四阶矩，$AD$ 和 $D^2$ 均属于 $L^2$，故两个余项均在 $L^2$ 中趋零。于是 $Y'(t)=X(t)$，$Z'(t)=X(t)^2$。
+
 \q{7.4}{布朗运动的均方连续与路径不可导}
 \record{}{}
 \problem{(1) 证明标准布朗运动均方连续。(2) 证明几乎所有轨道在任意 $t>0$ 都没有有限导数。}
-(1) $\E|B_{t+h}-B_t|^2=|h|\to0$。
+\textbf{(1) 直接计算均方增量。} 当 $t+h\ge0$，$B_{t+h}-B_t$ 是均值为零、方差为 $|h|$ 的高斯变量。因此
+\[
+ \E|B_{t+h}-B_t|^2=|h|\longrightarrow0.
+\]
 
-(2) 证明同一概率为 1 的事件上处处无有限导数。固定正整数 $L,m$。若某 $t\in[0,L]$ 处有有限导数，则对某个 $m$，所有充分近的 $u$ 满足 $|B_u-B_t|\le m|u-t|$。取网格 $1/n$，令 $j=\lfloor nt\rfloor$，从 $j/n$ 起连续三个网格增量的绝对值必都不超过 $6m/n$（$n$ 充分大）。
+\textbf{(2) 把有限导数转化为三个相邻增量同时很小。} 若一条路径在某个 $t\in[0,L]$ 有有限导数，则存在正整数 $m$ 和半径 $r>0$，使得 $|B_u-B_t|\le m|u-t|$ 对所有满足 $|u-t|<r$ 的 $u\ge0$ 成立。取 $j=\lfloor nt\rfloor$。网格点 $(j+i)/n$（$i=0,1,2,3$）与 $t$ 的距离至多为 $3/n$。当 $3/n<r$ 时，通过 $B_t$ 利用三角不等式，三个相邻增量的绝对值均至多为 $6m/n$。
 
-单个增量满足此界的概率为 $P(|G|\le6m/\sqrt n)\le12m/\sqrt{2\pi n}$，$G\sim N(0,1)$。固定起点三段独立，对至多 $Ln+1$ 个起点取并，存在这样三段的概率至多 $(Ln+1)(12m/\sqrt{2\pi n})^3\to0$。故所有充分大的 $n$ 都存在这样三段的事件概率为零。再对 $L,m$ 取可数并即得结论。
+固定 $L,m$，记 $E_n$ 为存在某个 $0\le j\le Ln$ 使上述三个增量均满足此界的事件。单段增量除以 $1/\sqrt n$ 服从标准正态分布，故单段概率至多为
+\[
+ P\bigl(|G|\le6m/\sqrt n\bigr)\le\frac{12m}{\sqrt{2\pi n}},\qquad G\sim N(0,1).
+\]
+固定 $j$ 时三个增量独立，再对起点使用并集上界，
+\[
+ P(E_n)\le(Ln+1)\left(\frac{12m}{\sqrt{2\pi n}}\right)^3\longrightarrow0.
+\]
+对任意 $N$，$\bigcap_{n\ge N}E_n$ 包含于每个 $E_n$（$n\ge N$），所以概率为零。再对 $N,L,m$ 取可数并，仍是零概率事件。任何在某个 $t>0$ 具有有限导数的路径都落入此并集，因此几乎所有路径在所有 $t>0$ 均无有限导数。
+
 \q{7.5}{正态变量与几何变量的线性组合}
 \record{相关 HW2，1.25 离散与正态卷积}{}
 \problem{独立的 $X\sim N(u,\sigma^2)$ 和 $Y$ 满足 $P(Y=k)=(1-p)^{k-1}p$，$0<p<1,k\ge1$。设 $X(t)=X+e^{-t}Y,\ Y(t)=\int_0^t X(v)dv$。(1) 求 $t>0$ 时 $X(t)$ 的密度。(2)(3) 对 $0\le s\le t$ 分别求两个过程的均值及协方差函数。}
-记 $X\sim N(u,\sigma^2)$，$P(Y=k)=p(1-p)^{k-1}$，二者独立。令 $q=1-p$。
-(1) 给定 $Y=k$，$X(t)$ 是平移后的正态变量，故
+记原变量为 $A=X,D=Y$，置 $q=1-p$。
+
+\textbf{(1) 按 $D$ 的取值分解分布。} 给定 $D=k$，由独立性，$A$ 的分布仍为 $N(u,\sigma^2)$，故 $X(t)=A+e^{-t}D$ 的条件密度为 $p_{\sigma^2}(x-u-ke^{-t})$。将条件密度按各事件 $\{D=k\}$ 的概率加权，得
 \[
  f_{X(t)}(x)=\sum_{k=1}^\infty pq^{k-1}p_{\sigma^2}(x-u-ke^{-t}).
 \]
-(2) 由几何分布得 $\E Y=1/p,\ \V Y=q/p^2$。于是
-$\E X(t)=u+e^{-t}/p$，$\Cov(X(s),X(t))=\sigma^2+e^{-s-t}q/p^2$。
+各项非负，因此可以逐项积分来验证任意 Borel 集上的概率。
 
-(3) 积分得 $Y(t)=tX+(1-e^{-t})Y$，故
+\textbf{(2) 计算几何变量的矩，再展开协方差。} 由几何级数求导，
 \[
- \E Y(t)=tu+(1-e^{-t})/p,\quad
- \Cov(Y(s),Y(t))=st\sigma^2+(1-e^{-s})(1-e^{-t})q/p^2 .
+ \E D=p\sum_{k\ge1} kq^{k-1}=\frac1p,\qquad
+ \E[D(D-1)]=p\sum_{k\ge2} k(k-1)q^{k-1}=\frac{2q}{p^2}.
 \]
+因此 $\V D=2q/p^2+1/p-1/p^2=q/p^2$。期望的线性性给出 $\E X(t)=u+e^{-t}/p$。将两个时刻的 $X$ 展开为 $A,D$ 的线性组合，由 $\Cov(A,D)=0$，得到
+\[
+ \Cov(X(s),X(t))=\V A+e^{-(s+t)}\V D=\sigma^2+e^{-(s+t)}q/p^2.
+\]
+
+\textbf{(3) 先对时间积分。} 由 $\int_0^t e^{-v}dv=1-e^{-t}$，有 $Y(t)=tA+(1-e^{-t})D$。代入矩并利用两项的交叉协方差为零，得
+\[
+ \E Y(t)=tu+\frac{1-e^{-t}}p,\qquad
+ \Cov(Y(s),Y(t))=st\sigma^2+(1-e^{-s})(1-e^{-t})\frac q{p^2}.
+\]
+
 \q{7.6}{均方求导与期望、协方差}
 \record{}{}
 \problem{设 $X(t)$ 均方可导，$\E X(t)=0,\ R(s,t)=\E[X(s)X(t)]$。证明 (1) $\E X'(t)=(\E X(t))'$，(2) $\E[X(t)X'(t)]=\partial_s R(s,t)|_{s=t}$。}
-令 $D_h=(X(t+h)-X(t))/h$，$D_h\to X'(t)$ 于 $L^2$。由柯西不等式
+令 $D_h=[X(t+h)-X(t)]/h$。由均方可导的定义，$\|D_h-X'(t)\|_2\to0$。
+
+\textbf{(1) 将期望与差商极限交换。} 对 $D_h-X'(t)$ 与常数 $1$ 使用柯西--施瓦茨不等式，得 $|\E D_h-\E X'(t)|\le\|D_h-X'(t)\|_2\to0$。另一方面，期望的线性性给出
 \[
- |\E(D_h-X'(t))|\le\|D_h-X'(t)\|_2,\quad
- |\E[X(t)(D_h-X'(t))]|\le\|X(t)\|_2\|D_h-X'(t)\|_2.
+ \E D_h=\frac{\E X(t+h)-\E X(t)}{h}.
 \]
-两右端都趋零。第一式给出 $\E X'(t)=(\E X(t))'=0$，第二式由 $\E[X(t)D_h]=(R(t+h,t)-R(t,t))/h$ 得 $\E[X(t)X'(t)]=\partial_sR(s,t)|_{s=t}$。
+因而均值函数的导数等于 $\E X'(t)$。本题均值恒为零，故 $\E X'(t)=0$。
+
+\textbf{(2) 固定协方差的第二个时刻。} 由 $X(t)\in L^2$，有
+\[
+ \big|\E[X(t)D_h]-\E[X(t)X'(t)]\big|
+ \le\|X(t)\|_2\|D_h-X'(t)\|_2\longrightarrow0.
+\]
+而 $\E[X(t)D_h]=[R(t+h,t)-R(t,t)]/h$，这是固定第二个变量并对第一个变量取差商。因此
+\[
+ \left.\partial_s R(s,t)\right|_{s=t}=\E[X(t)X'(t)].
+\]
+
 \q{7.7}{布朗增量的平方和、绝对和与取样点}
 \record{相关 HW11，5.22 对应 (6)}{部分 2019 期末 5(2)（卷面网格写作最小值）、2020 期末六(1) 均考 (1)}
 \problem{标准布朗运动从零出发，$0=t_0<\cdots<t_n=t$，记 $B_k=B(t_k),\Delta t_k=t_k-t_{k-1},\delta_n=\max_k\Delta t_k,\Delta B_k=B_k-B_{k-1}$，已知 $\E B_t^4=3t^2$。令 $\delta_n\to0$，证明 (1)(2) $\sum(\Delta B_k)^2$ 均方及几乎处处趋于 $t$，(3) $\sum|\Delta B_k|$ 几乎处处趋于无穷，(4)(5) $\sum B_{k-1}\Delta B_k,\sum B_k\Delta B_k$ 均方趋于 $(B_t^2-t)/2,(B_t^2+t)/2$（右侧 $B_t=B(t)$），(6) 对 $0\le\theta\le1$，考察 $\sum B(t_{k-1}+\theta\Delta t_k)\Delta B_k$，题给极限为 $[B(t)^2+t(1-2\theta)]/2$。}
-按标准布朗运动取 $B(0)=0$。原文若读作 $B(t)=0$ 对所有正时刻成立，则与 $\V B(t)=t$ 矛盾。令 $h_k=t_k-t_{k-1},D_k=B_{t_k}-B_{t_{k-1}},Q_n=\sum D_k^2$，$\delta_n=\max h_k$。
+设 $t>0$，记 $h_k=\Delta t_k$、$D_k=\Delta B_k$、$Q_n=\sum_{k=1}^n D_k^2$。
 
-(1) 由独立性及 $\E D_k^4=3h_k^2$，$\E Q_n=t$ 且 $\E(Q_n-t)^2=2\sum h_k^2\le2t\delta_n\to0$。
-
-(2) 仅有网格趋零不足以推出几乎处处收敛。第 5.21 题已给出按每块保留或删除中点构造的确定性分割反例，并证明 $\E(Q_n-t)^4\le60t^2\delta_n^2$。因此若 $\sum_n\delta_n^2<\infty$，特别是等分或二分时，由 Borel--Cantelli 引理得到题中结论。
-
-(3) 这一问对任意网格趋零的分割都成立。先取二分分割，由 (2) 平方和趋于 $t>0$，而连续路径在紧区间一致连续，最大绝对增量趋零。因 $\sum|D_k|\ge Q_n/\max|D_k|$，二分绝对和趋于无穷。对这样的路径及任意 $K>0$，固定一个绝对和超过 $2K$ 的有限二分分割。在任意足够细的新分割中用邻近节点依次逼近这些有限分点，连续性保证所得子分割绝对和超过 $K$，三角不等式保证新分割的总绝对和更大。故极限为无穷。
-
-(4)(5) 分别展开相邻平方差，得
+\textbf{(1) 计算平方和的均值和方差。} 各 $D_k$ 相互独立且 $D_k\sim N(0,h_k)$，故 $\E D_k^2=h_k$，$\V(D_k^2)=3h_k^2-h_k^2=2h_k^2$。于是
 \[
- \sum B_{t_{k-1}}D_k=(B_t^2-Q_n)/2,\qquad
- \sum B_{t_k}D_k=(B_t^2+Q_n)/2.
+ \E Q_n=\sum_k h_k=t,\qquad
+ \E(Q_n-t)^2=2\sum_k h_k^2\le2\delta_n\sum_k h_k=2t\delta_n\longrightarrow0.
 \]
-由 (1) 均方极限分别为 $(B_t^2-t)/2$ 和 $(B_t^2+t)/2$。
 
-(6) 记 $A_k=B_{t_{k-1}+\theta h_k}-B_{t_{k-1}}$。取样和比左端和多 $\sum A_kD_k$，其均值为 $\theta t$，方差为 $(\theta+\theta^2)\sum h_k^2\to0$，因为 $D_k-A_k$ 与 $A_k$ 独立。故均方极限为
-$\big[B_t^2+(2\theta-1)t\big]/2$。题中 $1-2\theta$ 的符号应倒转，代入 $\theta=0,1$ 即能与 (4)(5) 核对。
+\textbf{(2) 说明几乎处处收敛所需的条件。} 由标准正态偶次矩 $\E G^{2r}=(2r-1)\E G^{2r-2}$，$\E(G^2-1)^4=105-60+18-4+1=60$。设 $U_k=D_k^2-h_k$，则 $\E U_k^4=60h_k^4$，$\E U_k^2=2h_k^2$。展开四次方时，凡有某个索引只出现一次的项，其期望因独立性和零均值而消失，故
+\[
+ \E(Q_n-t)^4=60\sum_k h_k^4+24\sum_{i<j}h_i^2h_j^2
+ \le60\Big(\sum_k h_k^2\Big)^2\le60t^2\delta_n^2.
+\]
+若 $\sum_n\delta_n^2<\infty$，则对任意正整数 $m$，$\sum_n P(|Q_n-t|>1/m)<\infty$。由 Borel--Cantelli 引理再对 $m$ 取交，得到 $Q_n\to t$ 几乎处处。等分和二分序列均满足此条件。
+
+只有网格趋零时，几乎处处收敛的断言一般不成立。第 5.21 题的确定性分割反例是在每个等分层级枚举所有保留或删除各区间中点的选择。每一层分割的网格不超过该层的等分间距。若一块的两个半段增量为 $U,V$，合并相对保留中点使平方和增加 $2UV$。该层的枚举中，最大平方和通过在每块选取增量 $2UV$ 的正部获得。若等分间距为 $h$，则 $U,V$ 独立、均服从 $N(0,h/2)$。由对称性，$\E(2UV)_+=\E|UV|=h/\pi$，且 $\V((2UV)_+)\le4\E U^2\E V^2=h^2$。各块独立，因此正部总和的期望为 $t/\pi$、方差至多为 $th$。沿二分层级，$h=t/2^j$，由切比雪夫不等式和 Borel--Cantelli 引理，正部总和几乎处处趋于 $t/\pi$。全保留中点时是下一层二分分割，平方和几乎处处趋于 $t$，故各层最大平方和几乎处处趋于 $t+t/\pi$。枚举序列因此不能几乎处处趋于 $t$。
+
+\textbf{(3) 从二分分割推广至任意细分割。} 在路径连续且二分平方和趋于 $t$ 的概率一事件上，由一致连续性，二分分割的最大绝对增量 $m_n$ 趋零。对充分大的 $n$，有 $Q_n>0$，此时
+\[
+ \sum_k|D_k|\ge Q_n/m_n\longrightarrow\infty.
+\]
+给定 $K>0$，固定一个绝对和大于 $2K$ 的有限二分分割。从任意新的充分细分割中，为每个固定分点选一个相距至多为新网格长度的节点。网格充分小时这些节点依次严格递增，由连续性，其绝对和大于 $K$。三角不等式保证完整新分割的绝对和至少同样大。故任意网格趋零的分割序列都有绝对和趋于无穷。对于 $t=0$，绝对和为零。
+
+\textbf{(4)(5) 展开相邻时刻的平方差。} 分别以左端和右端为基点，有
+\[
+ B_k^2-B_{k-1}^2=2B_{k-1}D_k+D_k^2=2B_kD_k-D_k^2.
+\]
+求和后左边为 $B_t^2$，由 $B_0=0$，
+\[
+ \sum_k B_{k-1}D_k=\tfrac12(B_t^2-Q_n),\qquad
+ \sum_k B_kD_k=\tfrac12(B_t^2+Q_n).
+\]
+因此两式分别与 $\tfrac12(B_t^2-t)$、$\tfrac12(B_t^2+t)$ 相差 $\mp(Q_n-t)/2$，由第一问知差的均方范数趋零。
+
+\textbf{(6) 将取样和写成左端和与修正项之和。} 记 $A_k=B(t_{k-1}+\theta h_k)-B_{k-1}$、$C_k=D_k-A_k$。两个增量独立，方差分别为 $\theta h_k$、$(1-\theta)h_k$，端点处允许零增量。由于 $A_kD_k=A_k^2+A_kC_k$，
+\[
+ \E(A_kD_k)=\theta h_k,\qquad
+ \V(A_kD_k)=2\theta^2h_k^2+\theta(1-\theta)h_k^2=(\theta+\theta^2)h_k^2.
+\]
+其中 $A_k^2$ 与 $A_kC_k$ 的协方差为零，因为 $C_k$ 独立于 $A_k$ 且均值为零。各区间的修正项独立，所以其和均值为 $\theta t$，方差至多为 $(\theta+\theta^2)t\delta_n\to0$。将该和加到左端和，得到均方极限
+\[
+ \boxed{\tfrac12\big[B_t^2+(2\theta-1)t\big]}.
+\]
+代入 $\theta=0$ 和 $\theta=1$ 分别恢复第 (4) 和第 (5) 问，题给 $1-2\theta$ 需改为 $2\theta-1$。
+
 \q{7.8}{指数协方差的平稳过程}
 \record{}{}
 \problem{设实轴上平稳过程 $X$ 满足 $\E X(t)=0,R(\tau)=e^{-2|\tau|}$。(1)(2) 题目要求证明各 $t\ge0$ 处均方连续、各 $t>0$ 处均方可导。(3) 令 $Y(t)=\int_0^t X(s)ds$，求均值及协方差函数。}
-(1) 由平稳性，$\E|X(t+h)-X(t)|^2=2(1-e^{-2|h|})\to0$，故均方连续。
-(2) 差商的均方范数平方 $2(1-e^{-2|h|})/h^2\sim4/|h|\to\infty$。均方收敛必有范数有界，故题中要求证明的均方可导性不成立。
-
-(3) 给定 $0\le s\le t$，$\E Y(t)=0$。先在 $u$ 处将内层积分分段，得
+\textbf{(1) 展开增量的平方。} 平稳性给出 $\E X(t+h)^2=\E X(t)^2=R(0)=1$，且 $\E X(t+h)X(t)=R(h)$，故
 \[
-\begin{aligned}
- \Cov(Y(s),Y(t))&=\int_0^s\int_0^t e^{-2|u-v|}\,dv\,du\\
- &=\int_0^s[1-(e^{-2u}+e^{-2(t-u)})/2]\,du\\
- &=s-\tfrac14(1-e^{-2s})(1+e^{-2(t-s)}).
-\end{aligned}
+ \E|X(t+h)-X(t)|^2=2-2R(h)=2(1-e^{-2|h|})\longrightarrow0.
 \]
-交换时刻用对称性。
+于是过程均方连续。
+
+\textbf{(2) 检验差商的均方范数。} 由 $1-e^{-x}\sim x$（$x\downarrow0$），
+\[
+ \E\left|\frac{X(t+h)-X(t)}h\right|^2=\frac{2(1-e^{-2|h|})}{h^2}\sim\frac4{|h|}\longrightarrow\infty.
+\]
+若差商均方趋于某个 $W\in L^2$，其范数由三角不等式至多为 $\|W\|_2+\|(X(t+h)-X(t))/h-W\|_2$，应在 $h$ 充分小时有界。因此题目所述的均方可导性不成立。
+
+\textbf{(3) 积分协方差核。} 均方连续保证在有限区间上的均方黎曼积分存在。期望和 $L^2$ 内积均可沿均方极限传递，因此由黎曼和取极限，$\E Y(t)=0$，且
+\[
+ \Cov(Y(s),Y(t))=\int_0^s\int_0^t R(v-u)\,dv\,du.
+\]
+若 $0\le s\le t$，则内积分以 $v=u$ 为界分成两段，
+\[
+ \int_0^u e^{-2(u-v)}\,dv+\int_u^t e^{-2(v-u)}\,dv
+ =\tfrac12(1-e^{-2u})+\tfrac12(1-e^{-2(t-u)}).
+\]
+于是
+\[
+ \Cov(Y(s),Y(t))=s-\tfrac14(1-e^{-2s})-\tfrac14(e^{-2(t-s)}-e^{-2t})
+ =s-\tfrac14(1-e^{-2s})(1+e^{-2(t-s)}).
+\]
+当 $s>t$ 时交换 $s,t$ 即可。
+
 \q{7.9}{确定性被积函数的伊藤积分}
 \record{}{部分 2019 期末 5(3) 求分布；相关 2020 期末六(3) 的积分为随机被积函数}
 \problem{设 $h$ 是 $[0,\infty)$ 上的连续函数，$B_0=0$，$Y_t=\int_0^t h(s)dB_s$。(1) 证 $Y$ 为鞅。(2) 对 $t\ge0,\lambda\in\R$，证明 $\E e^{\lambda Y_t}=\exp(\lambda^2\int_0^th(s)^2ds/2)$。}
-(1) 连续的 $h$ 在每个紧区间平方可积，故 $Y_t$ 适应且由伊藤等距 $\E Y_t^2=\int_0^t h^2(u)du<\infty$。$Y_t-Y_s$ 为未来增量的确定性线性组合的均方极限，每个近似的条件均值为零。条件期望在 $L^2$ 中是压缩映射，故 $\E(Y_t\mid\mathcal F_s)=Y_s$。
+\textbf{(1) 用阶梯和验证条件均值。} 由于 $h$ 在每个有限区间上连续，左端阶梯近似在该区间上一致收敛。由伊藤等距，$Y_t$ 是相应阶梯积分的均方极限，且
+$\E Y_t^2=\int_0^t h(u)^2du<\infty$。每个近似只使用截至 $t$ 的布朗运动信息，故 $Y_t$ 适应。
 
-(2) 上述近似为中心正态变量，方差趋于 $\int_0^t h^2(u)du$。取特征函数极限即知 $Y_t$ 仍为中心正态，故对任意实数 $\lambda$，
-$\E e^{\lambda Y_t}=\exp\{\frac{\lambda^2}{2}\int_0^t h^2(u)du\}$。
+对 $0\le s<t$，把区间 $[s,t]$ 分为 $s=u_0<\cdots<u_m=t$，令
+\[
+ S_m=\sum_{j=1}^m h(u_{j-1})(B_{u_j}-B_{u_{j-1}}).
+\]
+各增量独立于 $\mathcal F_s$ 且均值为零，故 $\E(S_m\mid\mathcal F_s)=0$。分割网格趋零时 $S_m$ 均方趋于 $Y_t-Y_s$。由条件 Jensen 不等式，条件期望在 $L^2$ 中为压缩映射，故 $\E(Y_t-Y_s\mid\mathcal F_s)=0$。因 $Y_s$ 是 $\mathcal F_s$ 可测变量，得到 $\E(Y_t\mid\mathcal F_s)=Y_s$。
+
+\textbf{(2) 先确定分布，再取指数矩。} 在 $[0,t]$ 上的相应阶梯和 $S_m$ 是独立中心正态增量的确定性线性组合，其方差为
+\[
+ v_m=\sum_{j=1}^m h(u_{j-1})^2(u_j-u_{j-1})\longrightarrow v=\int_0^t h(u)^2du.
+\]
+对任意实数 $z$，
+$|\E e^{iz S_m}-\E e^{izY_t}|\le |z|\E|S_m-Y_t|\le |z|\|S_m-Y_t\|_2\to0$。因此 $Y_t$ 的特征函数为 $e^{-z^2v/2}$。当 $v>0$ 时，$Y_t\sim N(0,v)$，在正态密度的指数中配方得到
+\[
+ \E e^{\lambda Y_t}=\int_{\R}\frac{e^{-(x-\lambda v)^2/(2v)}}{\sqrt{2\pi v}}\,e^{\lambda^2v/2}\,dx=e^{\lambda^2v/2}.
+\]
+当 $v=0$ 时，由等距性 $Y_t=0$ 几乎处处，同一公式成立。
+
 \q{7.10}{连续有界变差函数的分部积分}
 \record{}{相关 2019 期末 5(4) 对平方过程分部积分}
 \problem{设 7.9 中的 $h$ 还有界变差，证明 $\int_0^t h(s)dB_s=h(t)B_t-\int_0^tB_s\,dh(s)$。}
-在分割上写 $h_j=h(t_j),B_j=B(t_j)$，逐项相消得
-$h(t)B_t=\sum h_{j-1}\Delta B_j+\sum B_j\Delta h_j$。第一和按伊藤定义均方趋于 $\int_0^t h\,dB$。第二和由 $B$ 路径连续且 $h$ 有界变差，逐路径趋于黎曼--斯蒂尔切斯积分。由依概率极限唯一性得
-$\int_0^t h(s)dB_s=h(t)B_t-\int_0^t B_s\,dh(s)$。
+\textbf{第一步，在有限分割上展开乘积。} 设 $0=t_0<\cdots<t_m=t$，记 $h_j=h(t_j)$、$B_j=B(t_j)$。加减 $h_{j-1}B_j$ 可得
+\[
+ h_jB_j-h_{j-1}B_{j-1}=h_{j-1}(B_j-B_{j-1})+B_j(h_j-h_{j-1}).
+\]
+对 $j$ 求和，利用 $B_0=0$，得到 $h(t)B_t=S_m+T_m$，其中 $S_m$、$T_m$ 分别是右侧两项的和。
+
+\textbf{第二步，分别取两个和的极限。} 当网格趋零时，$h$ 的左端阶梯近似在 $[0,t]$ 上一致趋于 $h$，由伊藤等距，$S_m$ 均方趋于 $\int_0^t h(s)dB_s$。对每条连续布朗路径，$h$ 的有界变差保证黎曼--斯蒂尔切斯积分 $\int_0^t B_s\,dh(s)$ 存在。右端和 $T_m$ 与该积分相差至多
+\[
+ \operatorname{Var}_{[0,t]}(h)\sup_{|u-v|\le\delta_m,\ u,v\in[0,t]}|B_u-B_v|,
+\]
+其中 $\operatorname{Var}_{[0,t]}(h)$ 表示总变差，$\delta_m$ 为网格长度。由路径一致连续，误差几乎处处趋零。
+
+于是 $S_m=h(t)B_t-T_m$ 也依概率趋于 $h(t)B_t-\int_0^t B_s\,dh(s)$。由依概率极限唯一性，对每个固定 $t$，几乎处处有
+\[
+ \int_0^t h(s)dB_s=h(t)B_t-\int_0^t B_s\,dh(s).
+\]
+两侧可取连续版本，因为左侧为连续伊藤积分，而右侧斯蒂尔切斯积分关于上限连续（$h$ 连续，其变差测度无原子）。先取非负有理时刻的概率一事件之交，再用连续性延拓，即可使等式对所有 $t\ge0$ 同时成立。
 \q{7.11}{时间函数的伊藤积分}
 \record{}{}
 \problem{用伊藤积分定义证明 $\int_0^t s\,dB_s=tB_t-\int_0^t B_s\,ds$。}
-直接分解 $t_jB_j-t_{j-1}B_{j-1}=t_{j-1}\Delta B_j+B_j\Delta t_j$。求和后第一项按左端点定义趋于伊藤积分，第二项是普通右端点黎曼和，故 $\int_0^t s\,dB_s=tB_t-\int_0^t B_s\,ds$。
+取分割 $0=t_0<t_1<\cdots<t_n=t$，记 $h_j=t_j-t_{j-1}$、$\Delta B_j=B_{t_j}-B_{t_{j-1}}$，分割网格大小为 $\delta=\max_j h_j$。
+
+\textbf{第一步，写出逐段恒等式。} 在左边加减 $t_{j-1}B_{t_j}$，得到
+\[
+ t_jB_{t_j}-t_{j-1}B_{t_{j-1}}
+ =t_{j-1}\Delta B_j+B_{t_j}h_j.
+\]
+对 $j$ 求和，左边相邻项抵消，给出 $t B_t=\sum_j t_{j-1}\Delta B_j+\sum_j B_{t_j}h_j$。
+
+\textbf{第二步，分别求和式的极限。} 确定性阶梯函数 $s\mapsto t_{j-1}$ 在 $[t_{j-1},t_j)$ 上与 $s$ 的差不超过 $\delta$，故其平方积分误差不超过 $t\delta^2$。按伊藤积分定义，第一和均方收敛到 $\int_0^t s\,dB_s$。由布朗路径连续性，第二和作为普通积分的右端点和几乎必然收敛到 $\int_0^t B_s\,ds$。两种收敛都推出依概率收敛，故极限唯一性给出
+\[
+ \boxed{\int_0^t s\,dB_s=tB_t-\int_0^t B_s\,ds.}
+\]
 \q{7.12}{从左端点和推导平方与立方恒等式}
 \record{}{部分 2020 期末六(2) 指明本题 (2)；相关 2007 期末 2(2) 另求二阶矩，2019 期末 5(4)、2021 期末末题(2) 为加权平方公式}
 \problem{用伊藤积分定义证明 (1) $\int_0^tB_s\,dB_s=(B_t^2-t)/2$，(2) $\int_0^tB_s^2\,dB_s=B_t^3/3-\int_0^t B_s\,ds$。}
-(1) 由 7.7(4) 和伊藤积分定义，$\int_0^t B_s\,dB_s=(B_t^2-t)/2$。
+沿用上一题的分割记号，令 $\mathcal F_s$ 为布朗运动截至 $s$ 的信息。增量 $\Delta B_j$ 独立于 $\mathcal F_{t_{j-1}}$，且服从 $N(0,h_j)$。
 
-(2) 逐段展开三次方，
+\textbf{(1) 平方公式。} 展开每一段的平方差并累加，
 \[
- B_t^3=3\sum B_{j-1}^2\Delta B_j+
- 3\sum B_{j-1}(\Delta B_j)^2+\sum(\Delta B_j)^3 .
+ B_t^2=2\sum_j B_{t_{j-1}}\Delta B_j+\sum_j(\Delta B_j)^2.
 \]
-第一和去掉系数后均方趋于 $\int_0^t B_s^2dB_s$，因 $B_s^2$ 由高斯四阶矩可知均方连续。第三和均值为零，方差 $15\sum h_j^3\to0$。中间和中以 $h_j$ 代替 $(\Delta B_j)^2$ 的误差为鞅差之和，二阶矩 $2\sum t_{j-1}h_j^2\le2t^2\delta_n\to0$，而 $\sum B_{j-1}h_j\to\int_0^t B_sds$。整理得
-$\int_0^t B_s^2dB_s=B_t^3/3-\int_0^t B_sds$。
+对 $s\in[t_{j-1},t_j)$，有 $\E[(B_s-B_{t_{j-1}})^2]=s-t_{j-1}\le\delta$，故第一和去掉系数后按定义均方收敛到 $\int_0^t B_s\,dB_s$。再由正态四阶矩 $\E[(\Delta B_j)^4]=3h_j^2$ 和独立性，
+\[
+ \E\left[\left(\sum_j(\Delta B_j)^2-t\right)^2\right]
+ =\sum_j (3h_j^2-h_j^2)=2\sum_j h_j^2\le 2t\delta.
+\]
+令 $\delta\to0$，整理即得 $\boxed{\int_0^t B_s\,dB_s=(B_t^2-t)/2}$。
+
+\textbf{(2) 立方公式。} 逐段展开三次方并相加，
+\[
+ B_t^3=3\sum_j B_{t_{j-1}}^2\Delta B_j+
+ 3\sum_j B_{t_{j-1}}(\Delta B_j)^2+\sum_j(\Delta B_j)^3.
+\]
+对 $a=t_{j-1}\le s\le t_j$，置 $D=B_s-B_a$，则 $B_s^2-B_a^2=2B_aD+D^2$。平方后利用 $D$ 独立于 $B_a$、$\E D^3=0$，
+\[
+ \E[(B_s^2-B_a^2)^2]=4a(s-a)+3(s-a)^2\le 4t\delta+3\delta^2 .
+\]
+故第一和去掉系数后均方收敛到 $\int_0^t B_s^2\,dB_s$。第三和由对称性均值为零，独立性和正态六阶矩给出其方差为 $15\sum_j h_j^3\le15t\delta^2$，所以该和均方趋于零。
+
+对于中间和，令 $M_j=B_{t_{j-1}}((\Delta B_j)^2-h_j)$。因 $\E(M_j\mid\mathcal F_{t_{j-1}})=0$，若 $i<j$ 则 $M_i$ 可从该条件期望中提出，故 $\E(M_iM_j)=0$。于是
+\[
+ \E\left[\left(\sum_j M_j\right)^2\right]
+ =\sum_j \E[B_{t_{j-1}}^2]\,\V((\Delta B_j)^2)
+ =2\sum_j t_{j-1}h_j^2\le2t^2\delta.
+\]
+因此可将 $(\Delta B_j)^2$ 换成 $h_j$ 后取极限。余下的 $\sum_j B_{t_{j-1}}h_j$ 按路径连续性收敛到 $\int_0^t B_s\,ds$。代回三次方等式，依概率取极限并整理，
+\[
+ \boxed{\int_0^t B_s^2\,dB_s=B_t^3/3-\int_0^t B_s\,ds.}
+\]
 \q{7.13}{两个伊藤过程的乘积}
 \record{}{相关 2019 期末 5(4)、2021 期末末题(2) 乘积公式应用}
 \problem{设 $dX_k=b_k(t)dt+\sigma_k(t)dB_t$，$k=1,2$，系数满足伊藤公式条件。证明 $d(X_1X_2)=X_1dX_2+X_2dX_1+dX_1dX_2$。}
-对 $f(x_1,x_2)=x_1x_2$，一阶偏导为 $x_2,x_1$，混合偏导为 1，两个纯二阶偏导均为零。两过程共用布朗运动，故 $d[X_1,X_2]_t=\sigma_1(t)\sigma_2(t)dt$。二维伊藤公式给出
+\textbf{第一步，求导并计算交叉变差。} 取 $f(x_1,x_2)=x_1x_2$。一阶偏导分别为 $f_1=x_2$ 和 $f_2=x_1$，二阶偏导满足 $f_{11}=f_{22}=0$、$f_{12}=f_{21}=1$。两个过程的漂移积分均为有限变差项，其交叉变差贡献为零。两个随机积分由同一个 $B$ 驱动，故
 \[
- d(X_1X_2)=X_2dX_1+X_1dX_2+\sigma_1\sigma_2dt.
+ [X_1,X_2]_t=\left[\int_0^\cdot\sigma_1(s)dB_s,\int_0^\cdot\sigma_2(s)dB_s\right]_t
+ =\int_0^t \sigma_1(s)\sigma_2(s)\,ds .
 \]
-末项即题中 $dX_1dX_2$，来自两个混合偏导各贡献一半。
+
+\textbf{第二步，代入二维伊藤公式。} 两个混合偏导各带系数 $1/2$，而 $[X_2,X_1]=[X_1,X_2]$，因此
+\[
+ \begin{aligned}
+ d(X_1X_2)&=X_2dX_1+X_1dX_2+\tfrac12 d[X_1,X_2]_t+\tfrac12 d[X_2,X_1]_t\\
+ &=(X_2b_1+X_1b_2+\sigma_1\sigma_2)dt\\
+ &\quad +(X_2\sigma_1+X_1\sigma_2)dB_t .
+ \end{aligned}
+\]
+由于伊藤乘法中 $(dB_t)^2=dt$、$dt\,dB_t=(dt)^2=0$，题中的 $dX_1dX_2=\sigma_1\sigma_2dt$，即上式中的交叉变差项。
 \q{7.14}{四个布朗运动函数的微分}
 \record{相关 HW12，5.9 指数过程局部矩}{相关 2020 期末七(1) 指数鞅}
 \problem{用伊藤公式求下列过程的随机微分方程。(1) $B_t^3$，(2) $\alpha+t+e^{B_t}$，(3) $e^{ut+\alpha B_t}$，(4) $e^{t/2}\cos B_t$。}
-对 $X_t=f(t,B_t)$，伊藤公式给出 $dX_t=(f_t+f_{xx}/2)dt+f_xdB_t$。分别代入得
+记 $X_t=f(t,B_t)$。由伊藤公式，$dX_t=(f_t+\tfrac12 f_{xx})(t,B_t)dt+f_x(t,B_t)dB_t$，初值为 $f(0,0)$。
+
+\textbf{(1)} 取 $f(t,x)=x^3$，有 $f_t=0$、$f_x=3x^2$、$f_{xx}=6x$。因此
 \[
-\begin{aligned}
- (1)\quad dX_t&=3B_t\,dt+3B_t^2dB_t,&X_0&=0,\\
- (2)\quad dX_t&=(1+e^{B_t}/2)dt+e^{B_t}dB_t,&X_0&=\alpha+1,\\
- (3)\quad dX_t&=(u+\alpha^2/2)X_tdt+\alpha X_t dB_t,&X_0&=1,\\
- (4)\quad dX_t&=-e^{t/2}\sin(B_t)dB_t,&X_0&=1.
-\end{aligned}
+ \boxed{dX_t=3B_t\,dt+3B_t^2\,dB_t,\qquad X_0=0.}
 \]
-第 (4) 问中时间偏导与二阶空间偏导的一半抵消。
+
+\textbf{(2)} 取 $f(t,x)=\alpha+t+e^x$，有 $f_t=1$、$f_x=f_{xx}=e^x$。因此
+\[
+ \boxed{dX_t=(1+\tfrac12 e^{B_t})dt+e^{B_t}\,dB_t,\qquad X_0=\alpha+1.}
+\]
+
+\textbf{(3)} 取 $f(t,x)=e^{ut+\alpha x}$。因 $f_t=uf$、$f_x=\alpha f$、$f_{xx}=\alpha^2f$，代入后可用 $X_t$ 表示两个系数，
+\[
+ \boxed{dX_t=(u+\tfrac12\alpha^2)X_t\,dt+\alpha X_t\,dB_t,\qquad X_0=1.}
+\]
+
+\textbf{(4)} 取 $f(t,x)=e^{t/2}\cos x$，则 $f_t=\tfrac12 e^{t/2}\cos x$、$f_x=-e^{t/2}\sin x$、$f_{xx}=-e^{t/2}\cos x$。漂移中的 $f_t$ 与 $\tfrac12 f_{xx}$ 恰好相消，所以
+\[
+ \boxed{dX_t=-e^{t/2}\sin(B_t)\,dB_t,\qquad X_0=1.}
+\]
 \q{7.15}{五个线性方程的积分因子}
 \record{}{相关 2007 期末 4(1) 改为负线性漂移}
 \problem{在 $t\ge0$ 求下列方程有初值时的特解或无初值时的通解。(1) $dX=uXdt+\sigma dB$，$u,\sigma>0$，$X_0\sim N(0,\sigma^2)$ 与 $B$ 独立。(2) $dX=-Xdt+e^{-t}dB$。(3) $dX=\gamma dt+\alpha XdB$，$\gamma,\alpha$ 为常数。(4) $dX=(m-X)dt+\sigma dB$，$m,\sigma>0$。(5) $dX=(e^{-t}+X)dt+\sigma XdB$，$\sigma>0$。}
-记 $x_0=X(0)$。对 $dX=(aX+f)dt+cX\,dB$，令 $H_t=e^{(a-c^2/2)t+cB_t}$，则 $dH=aHdt+cHdB$。取 $X=H(x_0+\int_0^t H_s^{-1}f(s)ds)$，由乘积公式，括号内为有限变差过程，故恰得原方程。加性噪声则直接用确定性积分因子。
+无指定初值时以 $x_0$ 表示任意初值，以下积分均从 $0$ 开始。确定性积分因子的交叉变差为零。遇到乘性噪声时，使用随机齐次解作为积分因子。
 
-(1) 按题中正号，$d(e^{-ut}X_t)=\sigma e^{-ut}dB_t$，故
-$X_t=e^{ut}X_0+\sigma\int_0^t e^{u(t-s)}dB_s$，其中 $X_0\sim N(0,\sigma^2)$ 独立于 $B$。
+\textbf{(1) 正线性漂移。} 乘以 $e^{-ut}$，利用乘积公式，
+\[
+ d(e^{-ut}X_t)=-ue^{-ut}X_tdt+e^{-ut}(uX_tdt+\sigma dB_t)=\sigma e^{-ut}dB_t.
+\]
+积分并乘回 $e^{ut}$，得到给定独立初值 $X_0\sim N(0,\sigma^2)$ 的特解
+\[
+ \boxed{X_t=e^{ut}X_0+\sigma\int_0^t e^{u(t-s)}dB_s.}
+\]
 
-(2) $d(e^tX_t)=dB_t$，得 $X_t=e^{-t}(x_0+B_t)$。
+\textbf{(2) 衰减漂移和衰减噪声。} 乘以 $e^t$，漂移项相消，且 $e^t e^{-t}=1$，所以 $d(e^t X_t)=dB_t$。从 $0$ 积到 $t$ 得 $e^tX_t=x_0+B_t$，即 $\boxed{X_t=e^{-t}(x_0+B_t)}$。
 
-(3) 取 $H_t=e^{\alpha B_t-\alpha^2t/2}$，得 $X_t=H_t(x_0+\gamma\int_0^t H_s^{-1}ds)$。
+\textbf{(3) 常数漂移和乘性噪声。} 先设 $H_t=e^{\alpha B_t-\alpha^2t/2}$。伊藤公式中 $-\alpha^2 H_tdt/2$ 与二阶项 $\alpha^2 H_tdt/2$ 抵消，所以 $dH_t=\alpha H_t dB_t$。再对 $H_t^{-1}$ 应用伊藤公式，得 $d(H_t^{-1})=\alpha^2H_t^{-1}dt-\alpha H_t^{-1}dB_t$。乘积的交叉变差为 $-\alpha^2X_tH_t^{-1}dt$，故
+\[
+ d(X_t/H_t)=\gamma H_t^{-1}dt .
+\]
+因 $H_0=1$，积分得到 $\boxed{X_t=H_t(x_0+\gamma\int_0^tH_s^{-1}ds)}$。
 
-(4) 对 $X_t-m$ 乘 $e^t$，得 $X_t=m+(x_0-m)e^{-t}+\sigma\int_0^t e^{-(t-s)}dB_s$。
+\textbf{(4) 向常数 $m$ 回复。} 令 $Z_t=X_t-m$，则 $dZ_t=-Z_tdt+\sigma dB_t$，且 $Z_0=x_0-m$。乘积公式给出 $d(e^t Z_t)=\sigma e^t dB_t$。积分后除以 $e^t$，再加回 $m$，
+\[
+ \boxed{X_t=m+(x_0-m)e^{-t}+\sigma\int_0^t e^{-(t-s)}dB_s.}
+\]
 
-(5) 取 $H_t=e^{(1-\sigma^2/2)t+\sigma B_t}$，得 $X_t=H_t(x_0+\int_0^t e^{-s}H_s^{-1}ds)$。
+\textbf{(5) 时变输入和乘性噪声。} 令 $H_t=e^{(1-\sigma^2/2)t+\sigma B_t}$。由伊藤公式，
+\[
+ dH_t=H_tdt+\sigma H_t dB_t,\qquad
+ d(H_t^{-1})=(\sigma^2-1)H_t^{-1}dt-\sigma H_t^{-1}dB_t .
+\]
+对 $X_tH_t^{-1}$ 应用乘积公式，随机项相消，含 $X_tH_t^{-1}dt$ 的系数为 $1+(\sigma^2-1)-\sigma^2=0$，其中 $-\sigma^2$ 来自交叉变差。只剩 $d(X_tH_t^{-1})=e^{-t}H_t^{-1}dt$，故
+\[
+ \boxed{X_t=H_t\left(x_0+\int_0^t e^{-s}H_s^{-1}ds\right).}
+\]
 \q{7.16}{平稳高斯过程的局部矩}
 \record{相关 HW12，5.9 局部矩}{}
 \problem{设 $V(t)=e^{-\alpha t}B(e^{2\alpha t})$，$\alpha>0$。给定 $V(t)$，对 $j=1,2$ 求 $\lim_{h\to0}h^{-1}\E[(V(t+h)-V(t))^j\mid V(t)]$，$t>0$。}
-本章扩散系数按向前增量 $h\downarrow0$ 计算。由布朗运动的独立增量，$V_{t+h}=e^{-\alpha h}V_t+D$，其中 $D$ 独立于 $V_t$，为均值零、方差 $1-e^{-2\alpha h}$ 的正态变量。故第一条件矩除以 $h$ 的极限为 $-\alpha V_t$。第二条件矩为 $(e^{-\alpha h}-1)^2V_t^2+1-e^{-2\alpha h}$，除以 $h$ 趋于 $2\alpha$。若按双侧极限，由平稳协方差需将指数中的 $h$ 换为 $|h|$，左右极限一般不同。
+\textbf{第一步，分离可预测部分和独立增量。} 对 $h>0$，
+\[
+ V(t+h)-V(t)=(e^{-\alpha h}-1)V(t)+D_h,\qquad
+ D_h=e^{-\alpha(t+h)}[B(e^{2\alpha(t+h)})-B(e^{2\alpha t})].
+\]
+由布朗运动的独立增量，$D_h$ 独立于 $V(t)$，均值为零，且
+\[
+ \V D_h=e^{-2\alpha(t+h)}(e^{2\alpha(t+h)}-e^{2\alpha t})=1-e^{-2\alpha h}.
+\]
+
+\textbf{第二步，求前向条件矩。} 给定 $V(t)$ 后，上面第一项成为常量。二阶矩展开后的交叉项因 $\E(D_h\mid V(t))=0$ 而消失，故
+\[
+ \begin{aligned}
+ \E[V(t+h)-V(t)\mid V(t)]&=(e^{-\alpha h}-1)V(t),\\
+ \E[(V(t+h)-V(t))^2\mid V(t)]&=(e^{-\alpha h}-1)^2V(t)^2+1-e^{-2\alpha h}.
+ \end{aligned}
+\]
+利用 $e^{-\alpha h}=1-\alpha h+o(h)$ 和 $1-e^{-2\alpha h}=2\alpha h+o(h)$，除以 $h$ 后的右极限分别为 $\boxed{-\alpha V(t)}$ 和 $\boxed{2\alpha}$。
+
+若严格按双侧极限理解，对 $h<0$，两时刻的中心联合正态向量各边际方差均为 $1$，由 $\Cov(B_a,B_b)=\min(a,b)$ 可得相关系数为 $e^{-\alpha|h|}$。正态条件公式于是给出与上面相同的两个条件矩，只需把指数中的 $h$ 换成 $|h|$。仍除以 $h$ 后，左极限为 $\alpha V(t)$ 和 $-2\alpha$，故双侧极限一般不存在。
 \q{7.17}{时变线性扩散的局部矩}
 \record{相关 HW12，5.9 局部矩}{}
 \problem{设 $dX(t)=b(t)X(t)dt+\sigma(t)dB(t)$，$b,\sigma$ 连续。给定 $X(t)$，分别求增量的一阶、二阶条件矩除以 $h$ 在 $h\to0$ 时的极限。}
-令 $K(t,s)=\exp(\int_s^t b(u)du)$。解得
-$X_{t+h}=K(t+h,t)X_t+\int_t^{t+h}K(t+h,s)\sigma(s)dB_s$。给定 $X_t$，末项均值为零，方差为 $\int_t^{t+h}K(t+h,s)^2\sigma^2(s)ds$。因 $K(t+h,t)-1=b(t)h+o(h)$，条件增量均值除以 $h$ 趋于 $b(t)X_t$。其平方除以 $h$ 趋零，方差除以 $h$ 由连续性趋于 $\sigma^2(t)$，故第二问为 $\sigma^2(t)$。
+\textbf{第一步，写出前向增量。} 令 $A(r)=\exp(-\int_0^r b(u)du)$，因此 $A'(r)=-b(r)A(r)$。由乘积公式 $d(A(r)X_r)=A(r)\sigma(r)dB_r$。从 $t$ 积到 $t+h$ 并除以 $A(t+h)$，对 $h>0$ 得
+\[
+ X_{t+h}-X_t=(K(t+h,t)-1)X_t+Z_h,
+ \qquad K(r,s)=\exp\!\left(\int_s^r b(u)du\right),
+\]
+其中 $Z_h=\int_t^{t+h}K(t+h,s)\sigma(s)dB_s$。被积函数为确定函数，故 $Z_h$ 独立于截至 $t$ 的信息，是零均值正态变量。伊藤等距给出 $\E Z_h^2=\int_t^{t+h}K(t+h,s)^2\sigma(s)^2ds$。
+
+\textbf{第二步，条件化后分别求极限。} 一阶条件矩是 $(K(t+h,t)-1)X_t$。由 $b$ 在 $t$ 连续，
+\[
+ \int_t^{t+h} b(u)du=b(t)h+o(h),\qquad K(t+h,t)-1=b(t)h+o(h),
+\]
+所以除以 $h$ 的右极限为 $\boxed{b(t)X_t}$。二阶条件矩为
+\[
+ (K(t+h,t)-1)^2X_t^2+\int_t^{t+h}K(t+h,s)^2\sigma(s)^2ds .
+\]
+第一项为 $O(h^2)X_t^2$；对 $s\in[t,t+h]$，积分指数的绝对值不超过 $h\sup_{u\in[t,t+h]}|b(u)|$，故 $K(t+h,s)$ 一致趋于 $1$。同时 $\sigma(s)^2$ 一致趋于 $\sigma(t)^2$，所以积分除以 $h$ 后趋于 $\boxed{\sigma(t)^2}$。这些是扩散过程定义中的前向局部矩。若要求双侧极限，取反例 $X_t=B_t$、$t>0$：对 $-t<h<0$，$\E[B_{t+h}\mid B_t]=(1+h/t)B_t$，条件方差为 $(t+h)(-h)/t$，故两个左极限分别为 $B_t/t$、$-1$，与右极限 $0$、$1$ 一般不同。
 \q{7.18}{从无穷远过去开始的均值回复过程}
 \record{}{相关 2007 期末 4(1)(2) 线性方程与离散采样}
 \problem{设双边布朗运动驱动二阶矩过程 $dX=-\alpha Xdt+dB$，$X(-\infty)=0,\alpha>0$。(1) 给定 $X(s)=x$，求 $X(s+t)$ 的条件密度，$s,t\ge0$。(2) 对 $0<t_1<\cdots<t_{n+1}$，给定前 $n$ 个时刻值 $x_k$，求末时刻条件密度。(3) 判断平稳性、马尔可夫性和鞅性质并证明。}
-按从 $-L$ 时刻取零初值再令 $L\to\infty$ 理解，积分因子给出 $X_t=\int_{-\infty}^t e^{-\alpha(t-u)}dB_u$。核的平方积分为 $1/(2\alpha)$，故此均方极限存在。这里 $X(-\infty)=0$ 表示构造方式，平稳解本身的方差恒正。
+先在 $-L$ 时刻取零初值。由乘积公式 $d(e^{\alpha t}X_t)=e^{\alpha t}dB_t$，得到 $X_t^{(L)}=\int_{-L}^t e^{-\alpha(t-u)}dB_u$。对 $M>L$，差的二阶矩为 $\int_{-M}^{-L}e^{-2\alpha(t-u)}du\le e^{-2\alpha(t+L)}/(2\alpha)$，故在均方意义下
+\[
+ X_t=\int_{-\infty}^t e^{-\alpha(t-u)}dB_u,
+ \qquad \E X_t^2=\int_0^\infty e^{-2\alpha v}dv=\frac1{2\alpha}.
+\]
+题中的无穷远初值按这个从过去取零初值的极限理解。
 
-(1) 分开过去与未来，$X_{s+t}=e^{-\alpha t}X_s+\int_s^{s+t}e^{-\alpha(s+t-u)}dB_u$。后项独立于过去，由伊藤等距其方差为 $v(t)=(1-e^{-2\alpha t})/(2\alpha)$，故条件密度为 $p_{v(t)}(z-e^{-\alpha t}x)$。
+\textbf{(1) 单步条件密度。} 把积分在 $s$ 处分开，
+\[
+ X_{s+t}=e^{-\alpha t}X_s+Z_{s,t},\qquad
+ Z_{s,t}=\int_s^{s+t}e^{-\alpha(s+t-u)}dB_u .
+\]
+后项由 $s$ 后的增量决定，与截至 $s$ 的信息独立。它是均值为零、方差 $v(t)=\int_0^t e^{-2\alpha r}dr=(1-e^{-2\alpha t})/(2\alpha)$ 的正态变量。因此给定 $X_s=x$，当 $t>0$ 时条件密度为
+\[
+ \boxed{p_{v(t)}(z-e^{-\alpha t}x)},\qquad
+ p_v(w)=(2\pi v)^{-1/2}e^{-w^2/(2v)}\quad(v>0).
+\]
+当 $t=0$ 时，条件分布为点质量 $\delta_x$。
 
-(2) 给定全部列出的历史，未来积分仍独立，故令 $d=t_{n+1}-t_n$，密度为 $p_{v(d)}(z-e^{-\alpha d}x_n)$。
+\textbf{(2) 给定多个过去值。} 令 $d=t_{n+1}-t_n>0$。上面的分解给出 $X_{t_{n+1}}=e^{-\alpha d}X_{t_n}+Z_{t_n,d}$。其中 $Z_{t_n,d}$ 独立于由 $X_{t_1},\ldots,X_{t_n}$ 生成的信息，故条件密度为 $\boxed{p_{v(d)}(z-e^{-\alpha d}x_n)}$。
 
-(3) 上式证明马尔可夫性。过程为中心高斯，协方差为 $e^{-\alpha|t-s|}/(2\alpha)$，故严格平稳。因 $t>0$ 时 $\E(X_{s+t}\mid\mathcal F_s)=e^{-\alpha t}X_s$ 与 $X_s$ 几乎必然不同，故不是鞅。
+\textbf{(3) 三个性质。} 第 (1) 问的分解表明，即使给定整个过去，后项的条件律也保持原来的正态律，所以条件分布只通过 $X_s$ 依赖过去，过程为马尔可夫过程。对于 $r\ge s$，因 $Z_{s,r-s}$ 独立于 $X_s$ 且中心化，
+\[
+ \Cov(X_s,X_r)=e^{-\alpha(r-s)}\E X_s^2
+ =\frac{e^{-\alpha(r-s)}}{2\alpha}.
+\]
+各时刻值联合高斯，因为任意有限线性组合是确定核的布朗积分，且均值为零。协方差只依赖时差，故所有有限维分布在共同平移时保持不变，过程严格平稳。对 $t>0$，$\E(X_{s+t}\mid\mathcal F_s)=e^{-\alpha t}X_s$，其中 $\mathcal F_s$ 表示截至 $s$ 的布朗信息。在 $X$ 自身的自然滤过下取条件期望也得到同一式。由于 $\V X_s=1/(2\alpha)>0$，且 $e^{-\alpha t}\ne1$，该条件期望不等于 $X_s$，故过程不是鞅。
 \q{7.19}{由均值回复过程驱动的第二个方程}
 \record{}{}
 \problem{沿用 7.18 的 $X$，令实轴上的 $Y$ 满足 $dY=-\beta Ydt+dX$，$\beta>0$。(1) 给定 $Y(s)=y$ 求 $Y(s+t)$ 的条件密度，$s,t\ge0$。(2) 对 $t>0$，求给定 $Y(t)$ 时未来增量的一、二阶条件矩分别除以 $h$ 的极限。}
-题中未给 $Y$ 初值。先沿用 7.18 从无穷远过去构造平稳解 $Y^*$。代入 $dX=-\alpha Xdt+dB$ 后，交换平方可积指数核的积分次序，得
+本题未指定 $Y$ 的初值。先求从无穷远过去构造的平稳解 $Y^*$ 的结果，再写出对一般初值的公式。
+
+\textbf{第一步，求平稳解的布朗积分核。} 由乘积公式，$d(e^{\beta t}Y_t)=e^{\beta t}dX_t$。在 $-L$ 时刻取零初值，
 \[
- Y_t^*=\int_{-\infty}^t K(t-u)dB_u .\]\[
- K(v)=e^{-\beta v}-\alpha\int_0^v e^{-\beta(v-r)}e^{-\alpha r}dr
- =\begin{cases}
+ Y_t^{(L)}=\int_{-L}^t e^{-\beta(t-u)}dB_u
+       -\alpha\int_{-L}^t e^{-\beta(t-u)}X_u\,du .
+\]
+因 $\|X_u\|_2=1/\sqrt{2\alpha}$，第二项的远端尾部在 $L^2$ 中可由指数尾积分控制，第一项由伊藤等距也在 $L^2$ 中收敛。把 $X_u=\int_{-\infty}^u e^{-\alpha(u-r)}dB_r$ 代入，交换积分次序的平方可积条件可由 $\int_{-\infty}^t e^{-\beta(t-u)}\|X_u\|_2du<\infty$ 得到。于是
+\[
+ Y_t^*=\int_{-\infty}^t K(t-r)dB_r,\qquad
+ K(v)=e^{-\beta v}-\alpha\int_0^v e^{-\beta(v-u)}e^{-\alpha u}du .
+\]
+当 $\beta\ne\alpha$，卷积项为 $(e^{-\alpha v}-e^{-\beta v})/(\beta-\alpha)$；当 $\beta=\alpha$，被积函数为常量 $e^{-\alpha v}$。因此
+\[
+ K(v)=\begin{cases}
  (\beta e^{-\beta v}-\alpha e^{-\alpha v})/(\beta-\alpha),&\beta\ne\alpha,\\
- (1-\alpha v)e^{-\alpha v},&\beta=\alpha.
+ (1-\alpha v)e^{-\alpha v},&\beta=\alpha .
  \end{cases}
 \]
-(1) 将指数相乘逐项积分得 $\Cov(Y_s^*,Y_{s+t}^*)=\int_0^\infty K(v)K(v+t)dv=K(t)/[2(\alpha+\beta)]$，相等参数取连续极限。记 $v_0=1/[2(\alpha+\beta)]$，由二维正态条件公式，给定 $Y_s^*=y$ 的未来密度为 $p_{v_0(1-K(t)^2)}(z-K(t)y)$，$t>0$。
 
-(2) $K(h)=1-(\alpha+\beta)h+o(h)$。给定 $Y_t^*$，增量均值为 $(K(h)-1)Y_t^*$，二阶矩为均值平方加 $v_0(1-K(h)^2)$。分别除以 $h$ 取右极限得 $-(\alpha+\beta)Y_t^*$ 和 1。
-
-一般解与平稳解相差齐次项 $Ce^{-\beta t}$。若 $C$ 为确定常数，条件密度的均值改为 $Ce^{-\beta(s+t)}+K(t)(y-Ce^{-\beta s})$，方差不变。更一般地，给定 $X_s=x,Y_s=y$ 时，
+\textbf{(1) 平稳解的条件密度。} 联合分布为中心高斯，伊藤等距的双线性形式给出 $\Cov(Y_s^*,Y_{s+t}^*)=\int_0^\infty K(v)K(v+t)dv$。若 $\beta\ne\alpha$，逐项积分得
 \[
- Y_{s+t}=e^{-\beta t}y-\alpha x\int_0^t e^{-\beta(t-r)}e^{-\alpha r}dr+
- \int_s^{s+t}K(s+t-u)dB_u.
+ \frac{(\beta/2)e^{-\beta t}+(\alpha/2)e^{-\alpha t}
+ -\frac{\alpha\beta}{\alpha+\beta}(e^{-\alpha t}+e^{-\beta t})}{(\beta-\alpha)^2}
+ =\frac{K(t)}{2(\alpha+\beta)} .
 \]
-故只给定 $Y_s=y$ 时要把以上述前两项为均值、$\int_0^tK(r)^2dr$ 为方差的正态密度按 $X_s\mid Y_s=y$ 混合。相应前向局部矩为 $-\beta Y_t-\alpha\E(X_t\mid Y_t)$ 和 1。缺少初值或平稳约束时，第一问与第一局部矩无法唯一数值化。
+相等参数情形取连续极限即可，因为 $\beta$ 在 $\alpha$ 附近时，$|K(v)|\le(1+\alpha v)e^{-\alpha v/2}$，可用支配收敛。令 $v_0=1/[2(\alpha+\beta)]$，两时刻方差均为 $v_0$。于是 $Y_{s+t}^*-K(t)Y_s^*$ 与 $Y_s^*$ 协方差为零，因联合高斯而独立，其方差是 $v_0(1-K(t)^2)$。当 $t>0$，该方差至少为 $\int_0^t K(v)^2dv>0$，因为回归余项含有来自 $s$ 之后的独立噪声，且 $K(0)=1$。给定 $Y_s^*=y$，条件密度为
+\[
+ \boxed{p_{v_0(1-K(t)^2)}(z-K(t)y)} .
+\]
+$t=0$ 时条件分布为点质量 $\delta_y$。
+
+\textbf{(2) 平稳解的前向条件矩。} 由核的卷积表达式，$K(0)=1$、$K'(0+)=-\beta-\alpha$。第 (1) 问给出
+\[
+ \begin{aligned}
+ \E[Y_{t+h}^*-Y_t^*\mid Y_t^*]&=(K(h)-1)Y_t^*,\\
+ \E[(Y_{t+h}^*-Y_t^*)^2\mid Y_t^*]&=(K(h)-1)^2(Y_t^*)^2+v_0(1-K(h)^2).
+ \end{aligned}
+\]
+用 $K(h)=1-(\alpha+\beta)h+o(h)$ 展开，平方项除以 $h$ 后趋零，而 $v_0(1-K(h)^2)/h\to 2v_0(\alpha+\beta)=1$。故两个极限分别为 $\boxed{-(\alpha+\beta)Y_t^*}$ 和 $\boxed{1}$。
+
+\textbf{一般初值。} 对任意适应解，在 $s$ 以后代入 7.18 的条件分解并按前述方法交换积分，可写为
+\[
+ Y_{s+t}=e^{-\beta t}Y_s-\alpha I(t)X_s+Z_{s,t},\qquad
+ I(t)=\int_0^t e^{-\beta(t-r)}e^{-\alpha r}dr,\quad
+ Z_{s,t}=\int_s^{s+t}K(s+t-u)dB_u .
+\]
+由于 $Z_{s,t}$ 独立于截至 $s$ 的信息，其方差为 $w(t)=\int_0^t K(v)^2dv$。因此只给定 $Y_s=y$ 的条件密度是
+\[
+ \int_{\R}p_{w(t)}(z-e^{-\beta t}y+\alpha I(t)x)\,P(X_s\in dx\mid Y_s=y).
+\]
+取 $s=t$ 且步长为 $h$，增量中可测部分为 $D_h=(e^{-\beta h}-1)Y_t-\alpha I(h)X_t$。因为 $I(h)/h\to1$，一阶条件矩除以 $h$ 趋于 $-\beta Y_t-\alpha\E(X_t\mid Y_t)$。二阶条件矩为 $\E(D_h^2\mid Y_t)+w(h)$；前项由 $O(h^2)(Y_t^2+\E(X_t^2\mid Y_t))$ 控制，而 $w(h)/h\to K(0)^2=1$。因此初值或平稳约束会影响转移密度及一阶局部矩，二阶局部矩恒为 $1$。例如 $Y_t=Y_t^*+Ce^{-\beta t}$ 且 $C$ 为确定常数时，平稳情形的条件均值变为 $Ce^{-\beta(s+t)}+K(t)(y-Ce^{-\beta s})$，其条件方差仍为 $v_0(1-K(t)^2)$。
 \q{7.20}{正漂移线性方程的转移密度}
 \record{}{相关 2007 期末 4(1) 判断马尔可夫性}
 \problem{对 7.15(1) 的特解，(1) 判断是否为马尔可夫过程并说明。(2) 若是，求满足 $P(X(s+t)\in B\mid X(s)=x)=\int_B f(s,x;t,y)dy$ 的转移密度，$0\le s<t$，$B$ 为 Borel 集。}
-(1) 由 7.15(1)，$X_{s+h}=e^{uh}X_s+\sigma\int_s^{s+h}e^{u(s+h-r)}dB_r$。因初值独立于布朗运动，积分独立于截至 $s$ 的整个过程，故条件律只依赖 $X_s$，过程为时齐马尔可夫过程。
+\textbf{(1) 马尔可夫性。} 记 $h>0$ 为时间间隔。由 7.15(1) 的解，把它的积分在 $s$ 处分开，
+\[
+ \begin{aligned}
+ X_{s+h}
+ &=e^{uh}\left(e^{us}X_0+\sigma\int_0^s e^{u(s-r)}dB_r\right)
+   +\sigma\int_s^{s+h}e^{u(s+h-r)}dB_r\\
+ &=e^{uh}X_s+Z_{s,h}.
+ \end{aligned}
+\]
+由于初值独立于整个布朗运动，$Z_{s,h}$ 独立于由 $X_0$ 和截至 $s$ 的布朗运动生成的信息，也就独立于 $X$ 截至 $s$ 的历史。对任意 Borel 集 $B$，给定整个历史后的条件概率为 $P(e^{uh}x+Z_{s,h}\in B)$ 在 $x=X_s$ 处的值。因此 $X$ 是马尔可夫过程，且转移律只依赖间隔 $h$。
 
-(2) 积分项的方差为 $v_h=\sigma^2(e^{2uh}-1)/(2u)$。按书中 $P(X(s+t)\in B\mid X(s)=x)$ 的写法，$f(s,x;t,y)=p_{v_t}(y-e^{ut}x)$。若 $t$ 表示终止时刻，对 $s<t$ 应取 $h=t-s$，密度为 $p_{v_h}(y-e^{uh}x)$。
+\textbf{(2) 条件正态密度。} $Z_{s,h}$ 是零均值正态变量，由伊藤等距及换元 $v=s+h-r$，
+\[
+ v_h=\E Z_{s,h}^2
+ =\sigma^2\int_s^{s+h}e^{2u(s+h-r)}dr
+ =\sigma^2\int_0^h e^{2uv}dv
+ =\frac{\sigma^2(e^{2uh}-1)}{2u}.
+\]
+故给定 $X_s=x$，$X_{s+h}$ 服从 $N(e^{uh}x,v_h)$。题干写的是 $X(s+t)$，取间隔 $h=t$ 得
+\[
+ \boxed{f(s,x;t,y)=\frac1{\sqrt{2\pi v_t}}\exp\!\left(-\frac{(y-e^{ut}x)^2}{2v_t}\right).}
+\]
+若以 $t$ 表示终止时刻并写成 $P(X(t)\in B\mid X(s)=x)$，相应间隔为 $h=t-s$，应在密度中使用均值 $e^{u(t-s)}x$ 和方差 $v_{t-s}$。

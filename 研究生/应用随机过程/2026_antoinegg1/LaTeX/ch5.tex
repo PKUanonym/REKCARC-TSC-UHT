@@ -3,170 +3,534 @@
 \q{5.1}{正反向条件分布与布朗桥}
 \record{部分 HW11 (1)(3)(5)(6)}{相关 2019 期末 5(1) 两时刻和，2020 小测 2 第 1(1)、2021 期末布朗运动题 (1) 三时刻联合律，2021 小测 2 第 2(1) 布朗桥联合密度}
 \problem{按章首记号，(1) 求 $\Cov(B_s,B_t)$。(2) 给定 $B_s=x$ 求 $B_{s+t}$ 的密度。(3) 证明 $\partial_t p_t=\tfrac12\partial_{xx}p_t$。(4) $0\le s<t<u$，给定 $B_s=x,B_u=y$，求 $B_t$ 条件密度、均值及 $X_t$ 条件方差。(5) $0\le t_1<\cdots<t_{n+1}$，给定 $B_{t_i}=x_i$（$i\le n$），求 $B_{t_{n+1}}$ 条件密度、分布函数、期望和方差。(6) 改为 $0\le t_{n+1}<\cdots<t_1$，求相同条件下的密度并证逆向马尔可夫性。(7) 求 $\E(B_2\mid B_3),\E(B_2B_4\mid B_3),\E(B_2B_6\mid B_3,B_4,B_5)$。}
-(1) 若 $s\le t$，将 $B_t$ 分成 $B_s$ 和独立的零均值增量，故 $\Cov(B_s,B_t)=\E B_s^2=s$。一般为 $\min(s,t)$。
-(2) 给定 $B_s=x$，$B_{s+t}=x+(B_{s+t}-B_s)$，故在 $y$ 处密度为 $p_t(y-x)$。
-
-(3) 直接求导，$\partial_t p_t=(x^2/t^2-1/t)p_t/2$，$\partial_xp_t=-xp_t/t$，再求导得 $\partial_{xx}p_t=(x^2/t^2-1/t)p_t=2\partial_t p_t$。
-
-(4) 给定 $B_s=x,B_u=y$，两段增量密度的乘积除以总增量密度，再对 $z$ 配方，得
+\textbf{(1) 协方差。} 先设 $s\le t$。由独立增量，$B_s$ 与 $B_t-B_s$ 独立。两者均值均为零，且 $\E B_s^2=s$，故
 \[
- f(z)=\frac{p_{t-s}(z-x)p_{u-t}(y-z)}{p_{u-s}(y-x)}=p_v(z-m),\quad
- m=x+\frac{t-s}{u-s}(y-x),\quad v=\frac{(t-s)(u-t)}{u-s}.
+ \Cov(B_s,B_t)=\E[B_s(B_s+B_t-B_s)]
+ =\E B_s^2+\E B_s\,\E(B_t-B_s)=s.
 \]
-故 $B_t$ 的条件均值为 $m$。$X_t$ 仅多一个确定平移，条件方差也为 $v$。
+交换 $s,t$ 即得 $\boxed{\Cov(B_s,B_t)=\min(s,t)}$。
 
-(5) 顺时给定 $B_{t_j}=x_j$（$1\le j\le n$），令 $h=t_{n+1}-t_n$。下一增量与全部已知量独立，故在 $z$ 处条件密度为 $p_h(z-x_n)$，条件分布函数为 $\Phi((z-x_n)/\sqrt h)$，条件期望作为随机变量为 $B_{t_n}$，条件方差为 $h$。
+\textbf{(2) 正向条件密度。} 给定 $B_s=x$，有 $B_{s+t}=x+D$，其中 $D=B_{s+t}-B_s$ 与 $B_s$ 独立且服从 $N(0,t)$。把 $D$ 的密度向右平移 $x$，得到 $B_{s+t}$ 在 $y$ 处的条件密度 $\boxed{p_t(y-x)}$。$t=0$ 时条件分布集中于 $x$。
 
-(6) 逆时令 $r=t_{n+1}<s=t_n$。所有比 $s$ 更晚的增量与 $(B_r,B_s)$ 独立，给定 $B_s$ 后可略去。因此由 (4) 取端点 $(0,0),(s,x_n)$ 得条件密度 $p_{r(s-r)/s}(z-rx_n/s)$，仅用到逆序的当前状态，故有逆向马尔可夫性。$r=0$ 时集中于零。
+\textbf{(3) 热方程。} 对 $t>0$，利用乘积法则和链式法则，
+\[
+ \partial_t p_t(x)=p_t(x)\left(-\frac{1}{2t}+\frac{x^2}{2t^2}\right),
+ \qquad
+ \partial_x p_t(x)=-\frac{x}{t}p_t(x).
+\]
+将后一式再对 $x$ 求导，
+\[
+ \partial_{xx}p_t(x)=-\frac1t p_t(x)-\frac{x}{t}\partial_xp_t(x)
+ =\left(-\frac1t+\frac{x^2}{t^2}\right)p_t(x).
+\]
+比较两式即得 $\partial_t p_t=\tfrac12\partial_{xx}p_t$。
 
-(7) 由 (6) 有 $\E(B_2\mid B_3)=2B_3/3$。给定 $B_3$，两侧路径条件独立，故 $\E(B_2 B_4\mid B_3)=2B_3^2/3$。同理先对 $B_6-B_5$ 取期望，再用 (6)，得 $\E(B_2B_6\mid B_3,B_4,B_5)=2B_3B_5/3$。
+\textbf{(4) 给定两端点。} 记 $a=t-s,\ b=u-t$。给定 $B_s=x$ 后，两段增量独立且分别服从 $N(0,a)$ 与 $N(0,b)$。于是 $(B_t,B_u)$ 在 $(z,y)$ 处的联合条件密度为 $p_a(z-x)p_b(y-z)$，$B_u$ 在 $y$ 处的边缘条件密度为 $p_{a+b}(y-x)$。由条件密度公式，
+\[
+ f_{B_t\mid B_s=x,B_u=y}(z)=
+ \frac{p_a(z-x)p_b(y-z)}{p_{a+b}(y-x)}.
+\]
+设 $m=(bx+ay)/(a+b)$，$v=ab/(a+b)$。将指数里的二次式配方得
+\[
+ \frac{(z-x)^2}{a}+\frac{(y-z)^2}{b}-\frac{(y-x)^2}{a+b}
+ =\frac{(z-m)^2}{v}.
+\]
+密度前的系数为 $\sqrt{(a+b)/(2\pi ab)}=1/\sqrt{2\pi v}$，故条件密度为 $p_v(z-m)$，条件均值为 $m=x+\frac{t-s}{u-s}(y-x)$。$X_t=B_t+\mu t$ 在同样的条件下只增加确定量 $\mu t$，故条件方差为 $\boxed{v=(t-s)(u-t)/(u-s)}$。
+
+\textbf{(5) 给定多个更早时刻。} 令 $h=t_{n+1}-t_n>0$。由于 $D=B_{t_{n+1}}-B_{t_n}$ 独立于 $\mathcal F_{t_n}$，它在给定题中所有时刻的观测值后仍服从 $N(0,h)$。因此 $B_{t_{n+1}}=x_n+D$ 的条件密度、分布函数、期望和方差分别为
+\[
+ p_h(z-x_n),\qquad
+ \Phi\!\left(\frac{z-x_n}{\sqrt h}\right),\qquad x_n,\qquad h.
+\]
+这里 $\Phi$ 是标准正态分布函数。若保留观测值为随机变量，条件期望写成 $B_{t_n}$。
+
+\textbf{(6) 给定多个更晚时刻。} 令 $r=t_{n+1}<s=t_n$。给定 $B_s$ 后，$B_{t_1},\ldots,B_{t_{n-1}}$ 提供的信息等同于给定 $(B_{t_i}-B_s)_{i<n}$。这组增量独立于 $\mathcal F_s$，特别独立于 $(B_r,B_s)$，所以 $B_r$ 的条件分布只依赖 $B_s=x_n$。若 $r>0$，在 (4) 中取端点 $(0,0)$、$(s,x_n)$，得到密度
+\[
+ p_{r(s-r)/s}\!\left(z-\frac{r}{s}x_n\right).
+\]
+若 $r=0$，条件分布集中于零。这样，每次沿逆时序观测，下一状态的条件分布只依赖当前状态和相应的时刻，故具有逆向马尔可夫性。
+
+\textbf{(7) 三个条件期望。} 先取 $r=2,s=3$，由 (6) 得 $\E(B_2\mid B_3)=2B_3/3$。再将 $B_4$ 分成 $B_3$ 和独立于 $\mathcal F_3$ 的零均值增量，
+\[
+ \E(B_2 B_4\mid B_3)
+ =B_3\,\E(B_2\mid B_3)+\E[B_2(B_4-B_3)\mid B_3]
+ =\frac23 B_3^2.
+\]
+最后令 $\mathcal G=\sigma(B_3,B_4,B_5)$。先给定 $\mathcal F_5$，由 $B_6-B_5$ 的独立性与零均值，$\E(B_2B_6\mid \mathcal F_5)=B_2B_5$。再给定 $\mathcal G$，由塔式法则和 (6)，
+\[
+ \E(B_2B_6\mid\mathcal G)=B_5\,\E(B_2\mid\mathcal G)
+ =\frac23 B_3B_5.
+\]
 \q{5.2}{时间反演、缩放与布朗桥变换}
 \record{原题 HW11}{相关 2021 期末布朗运动题 (2) 时间缩放}
 \problem{给定 $a>0$，令 $Y_t=tB(1/t)$（$Y_0=0$），$W_t=B(a^2t)/a$，$U_t=(t+1)Z(t/(t+1))$，其中 $Z_t=B_t-tB_1$。证明三者在 $t\ge0$ 上均为标准布朗运动。}
-三者都是中心高斯过程且初值为零。对 $0<s\le t$，逐个计算
+\textbf{第一步，验证高斯性和协方差。} 每个过程在任意有限组时刻的取值都是布朗运动有限维向量的线性变换，所以均为中心高斯过程。它们的初值都为零。对 $0<s\le t$，
 \[
-\begin{aligned}
- \E Y_sY_t&=st\min(1/s,1/t)=s,\\
- \E W_sW_t&=a^{-2}\min(a^2s,a^2t)=s,\\
- \E U_sU_t&=(1+s)(1+t)\left(\frac{s}{1+s}-\frac{st}{(1+s)(1+t)}\right)=s.
-\end{aligned}
+ \E(Y_sY_t)=st\,\min(1/s,1/t)=s,\qquad
+ \E(W_sW_t)=a^{-2}\min(a^2s,a^2t)=s.
 \]
-最后一式用了 $\Cov(Z_u,Z_v)=\min(u,v)-uv$。连续性仅需补证 $Y$ 在零点的情形。强大数定律给出 $B_n/n\to0$。由反射原理，$\sup_{0\le h\le1}|B_{n+h}-B_n|>\varepsilon n$ 的概率至多 $4\bar\Phi(\varepsilon n)$，可求和。由 Borel--Cantelli 引理及取可数个 $\varepsilon\downarrow0$ 得 $B_u/u\to0$ 几乎必然，故 $Y_t\to0$。由连续中心高斯过程的协方差判据，三者都是标准布朗运动。
+对布朗桥的参数 $0\le u\le v\le1$，展开乘积并用 $\E B_uB_1=u$ 得
+\[
+ \E(Z_uZ_v)=u-vu-uv+uv=u-uv.
+\]
+令 $u=s/(1+s),\ v=t/(1+t)$，则
+\[
+ \E(U_sU_t)=(1+s)(1+t)u(1-v)
+ =(1+s)(1+t)\frac{s}{1+s}\frac{1}{1+t}=s.
+\]
+交换 $s,t$ 并包含零点，三个协方差都为 $\min(s,t)$。
+
+\textbf{第二步，验证样本路径连续。} $W,U$ 由连续函数的复合与乘积得到，$Y$ 在 $t>0$ 也同理。为处理 $Y$ 在零点的取值，只需证明 $B_u/u\to0$ 当 $u\to\infty$。整数时刻 $B_n=\sum_{k=1}^n(B_k-B_{k-1})$，和式的各项独立同分布且均值为零，由强大数定律得 $B_n/n\to0$ 几乎必然。记 $A_n=\sup_{0\le h\le1}|B_{n+h}-B_n|$，对正、负两个方向应用反射原理及标准正态尾界，得
+\[
+ P(A_n>\varepsilon n)\le4\bar\Phi(\varepsilon n)\le4e^{-\varepsilon^2n^2/2},
+ \qquad \bar\Phi=1-\Phi.
+\]
+右端关于 $n$ 可求和。对 $\varepsilon=1/k$（$k=1,2,\ldots$）应用 Borel--Cantelli 引理并取概率一事件的交集，得 $A_n/n\to0$ 几乎必然。若 $n\le u<n+1$，则 $|B_u|/u\le (|B_n|+A_n)/n$，所以 $Y_t=B_{1/t}/(1/t)\to0$ 当 $t\downarrow0$。
+
+\textbf{第三步，识别过程。} 由协方差，三个过程在长度为 $h$ 的区间上的增量均为 $N(0,h)$。两个不相交区间上增量的协方差由四个端点的协方差相减得零。各增量联合高斯，因此不相交区间上的增量独立。结合零初值与路径连续性，$Y,W,U$ 均为标准布朗运动。
 \q{5.3}{平稳正态过程}
 \record{相关 HW11，5.2 高斯变换}{相关 2007 期末 4(1) 线性扩散}
 \problem{令 $V_t=e^{-\alpha t}B(e^{2\alpha t})$。证明这是平稳正态过程，求 $\E(V_sV_t)$ 与 $V_t$ 的密度。}
-$V_t=e^{-\alpha t}B(e^{2\alpha t})$ 的任意有限维向量均为中心高斯。由协方差公式
+\textbf{第一步，求均值和协方差。} 任取 $t_1,\ldots,t_n$，向量 $(V_{t_i})_{i=1}^n$ 由高斯向量 $(B_{e^{2\alpha t_i}})_{i=1}^n$ 的每个分量乘以确定系数得到，故联合高斯且均值为零。利用布朗运动的协方差，
 \[
- \E(V_sV_t)=e^{-\alpha(s+t)}\min(e^{2\alpha s},e^{2\alpha t})=e^{-|\alpha||t-s|}.
+ \E(V_sV_t)=e^{-\alpha(s+t)}\min(e^{2\alpha s},e^{2\alpha t}).
 \]
-均值恒为零，协方差仅依赖时差，故平移保持所有有限维分布。每个时刻方差为 1，密度为 $\varphi(x)$。通常取 $\alpha>0$。
+当 $\alpha s\le\alpha t$ 时，最小值为 $e^{2\alpha s}$，上式化为 $e^{-\alpha(t-s)}$。当 $\alpha s>\alpha t$ 时，交换 $s,t$ 可得 $e^{-\alpha(s-t)}$。合起来即
+\[
+ \boxed{\E(V_sV_t)=e^{-|\alpha||t-s|}} .
+\]
+
+\textbf{第二步，验证平稳性并给出密度。} 对任意使所考察时刻都处于定义域的平移 $h$，$(V_{t_i+h})_{i=1}^n$ 的均值仍为零，协方差矩阵的第 $(i,j)$ 项仍为 $e^{-|\alpha||t_i-t_j|}$。高斯向量的分布由均值和协方差矩阵决定，因此平移前后联合分布相同。令 $s=t$ 得 $\V V_t=1$，所以 $V_t\sim N(0,1)$，在 $x$ 处的密度为 $(2\pi)^{-1/2}e^{-x^2/2}$。
 \q{5.4}{绝对值、极值与回撤}
 \record{相关 HW12，5.15 反射原理}{部分 2020 小测 2 第 1(2)、2021 小测 2 第 2(2) 均求最大值密度}
 \problem{求 $|B_t|$、$|\min_{0\le s\le t}B_s|$、$M_t=\max_{0\le s\le t}B_s$ 和 $\delta_t=M_t-B_t$ 的分布。}
-对 $x>0$，将首次到 $x$ 后的路径反射，得 $P(M_t\ge x)=2P(B_t\ge x)$。对 $-B$ 用同一结论可处理最小值。又固定 $t$ 时 $C_u=B_t-B_{t-u}$（$0\le u\le t$）由独立平稳增量及连续性仍是布朗运动，且 $\delta_t=\max_{u\le t}(-C_u)$。因此题中四者都与 $|B_t|$ 同分布。$t>0$ 时分布函数在 $x\ge0$ 为 $2\Phi(x/\sqrt t)-1$，在负半轴为零，正半轴密度为 $2p_t(x)$。$t=0$ 时均为零。
+\textbf{第一步，求 $|B_t|$ 和最大值的分布。} 先取 $t>0$。因 $B_t\sim N(0,t)$，当 $x\ge0$ 时，
+\[
+ P(|B_t|\le x)=P(-x\le B_t\le x)=2\Phi(x/\sqrt t)-1.
+\]
+对 $x>0$，在首次达到 $x$ 后反射路径，将事件 $\{M_t\ge x,\ B_t<x\}$ 对应到 $\{B_t>x\}$。另一方面，若 $B_t\ge x$，则 $M_t\ge x$。由于 $P(B_t=x)=0$，
+\[
+ P(M_t\ge x)=P(B_t\ge x)+P(B_t>x)=2P(B_t\ge x).
+\]
+这个尾概率关于 $x>0$ 连续，且在 $x\downarrow0$ 时趋于 $1$，所以 $M_t$ 在 $[0,\infty)$ 无原子，与 $|B_t|$ 同分布。
+
+\textbf{第二步，处理最小值和回撤。} $B_0=0$ 保证最小值不大于零，故
+\[
+ \left|\min_{0\le s\le t}B_s\right|=\max_{0\le s\le t}(-B_s).
+\]
+$-B$ 也是标准布朗运动，因此这个最大值与 $M_t$ 同分布。对回撤，定义 $C_u=B_t-B_{t-u}$，$0\le u\le t$。若 $0\le u<v\le t$，则 $C_v-C_u=B_{t-u}-B_{t-v}$ 为长度 $v-u$ 的布朗增量。在互不相交的 $u$ 区间上，这些增量来自互不相交的原时间区间，因而独立。于是 $C$ 具有标准布朗运动在 $[0,t]$ 上的分布，且
+\[
+ M_t-B_t=\max_{0\le s\le t}(B_s-B_t)=\max_{0\le u\le t}(-C_u).
+\]
+对 $-C$ 使用第一步，回撤也与 $|B_t|$ 同分布。
+
+因此 $t>0$ 时，四个变量的分布函数均为
+\[
+ F(x)=
+ \begin{cases}
+ 0,&x<0,\\
+ 2\Phi(x/\sqrt t)-1,&x\ge0.
+ \end{cases}
+\]
+在 $x>0$ 处求导得密度 $2p_t(x)$，在 $x<0$ 处密度为零。$t=0$ 时四个变量都等于零。
 \q{5.5}{积分布朗运动的二阶矩与联合密度}
 \record{原题 HW12}{相关 2021 期末末题 (1) 积分中另有权重 $s$}
 \problem{令 $S(t)=\int_0^t B(s)\,ds$。求协方差函数、方差及 $(S(t_1),S(t_2))$ 的联合密度。}
-令 $S_t=\int_0^t B_u\,du$。黎曼和为高斯向量，均方连续性使其均方收敛，故各时刻积分联合高斯，均值为零。对 $0\le s\le t$，由 Fubini 定理
+\textbf{第一步，说明积分时刻的联合正态性。} 简记 $S_t=S(t)$。在 $[0,t]$ 上用分割的左端点 $\pi(u)$ 近似 $u$，分割网格记为 $\lambda$。对应积分黎曼和的误差满足
 \[
- C(s,t)=\int_0^s\int_0^t\min(u,v)\,dv\,du
- =\int_0^s(ut-u^2/2)\,du=\frac{s^2(3t-s)}6,\quad \V S_t=t^3/3.
+ \E\!\left[\left(\int_0^t(B_u-B_{\pi(u)})\,du\right)^2\right]
+ \le t\int_0^t \E(B_u-B_{\pi(u)})^2\,du
+ \le t^2\lambda .
 \]
-取 $s=t_1<t=t_2$，记 $A=s^3/3,D=t^3/3,C=C(s,t),\ \Delta=AD-C^2=s^3(t-s)^2(4t-s)/36$。$s>0$ 时对协方差矩阵求逆得
+所以黎曼和在均方下收敛。各时刻黎曼和的任意线性组合为中心正态，均方收敛使其方差收敛，故由正态特征函数可知极限仍为中心正态，允许方差为零。于是有限组积分值联合高斯。
+
+\textbf{第二步，计算协方差与方差。} 设 $0\le s\le t$。因为 $\E|B_uB_v|\le\sqrt{uv}$ 在有限矩形上可积，由 Fubini 定理及 $\E S_s=\E S_t=0$，
 \[
- f_{S_s,S_t}(x,y)=\frac1{2\pi\sqrt\Delta}\exp\left(-\frac{Dx^2-2Cxy+Ay^2}{2\Delta}\right).
+ C(s,t)=\Cov(S_s,S_t)
+ =\int_0^s\int_0^t \E(B_uB_v)\,dv\,du
+ =\int_0^s\int_0^t \min(u,v)\,dv\,du.
 \]
-若时刻颠倒则交换两坐标。若 $s=0$ 或 $s=t$，分布分别在纵轴或对角线上，无二维密度。
+固定 $u\le s$，在 $v=u$ 处分段，内积分为 $\int_0^u v\,dv+\int_u^t u\,dv=ut-u^2/2$。再对 $u$ 积分得
+\[
+ C(s,t)=\frac{ts^2}{2}-\frac{s^3}{6}=\frac{s^2(3t-s)}6,
+ \qquad \boxed{\V S_t=C(t,t)=t^3/3}.
+\]
+当 $s>t$ 时由 $C(s,t)=C(t,s)$ 得相应表达式。
+
+\textbf{第三步，代入二元正态密度。} 先设 $0<s=t_1<t=t_2$。记 $A=s^3/3,\ D=t^3/3,\ C=C(s,t)$，则协方差矩阵与行列式为
+\[
+ \Sigma=\begin{pmatrix}A&C\\ C&D\end{pmatrix},\qquad
+ \Delta=AD-C^2
+ =\frac{s^3}{36}[4t^3-s(3t-s)^2]
+ =\frac{s^3(t-s)^2(4t-s)}{36}>0.
+\]
+矩阵的逆为 $\Delta^{-1}\begin{pmatrix}D&-C\\-C&A\end{pmatrix}$，于是联合密度为
+\[
+ f_{S_s,S_t}(x,y)=\frac1{2\pi\sqrt\Delta}
+ \exp\!\left(-\frac{Dx^2-2Cxy+Ay^2}{2\Delta}\right).
+\]
+若 $t_2<t_1$ 且两者均为正，按先后顺序求出密度后交换坐标。若其中一个时刻为零，对应坐标确定为零。若两时刻相同，两个坐标相等。这些情形的分布集中在直线上，因此没有二维密度。
 \q{5.6}{积分的指数矩}
 \record{相关 HW12，5.5 积分协方差}{相关 2021 期末末题 (1) 加权布朗积分}
 \problem{沿用 5.5 的 $S$，求 $\E e^{S(t)}$ 与 $\Cov(e^{S(t_1)},e^{S(t_2)})$。}
-由中心高斯矩母函数 $\E e^G=e^{\V G/2}$，有 $\E e^{S_t}=e^{t^3/6}$。对 $S_s+S_t$ 应用同式并减去两均值之积，得
-$\Cov(e^{S_s},e^{S_t})=e^{(s^3+t^3)/6}(e^{C(s,t)}-1)$，其中 $C$ 由 5.5 对称延拓。
+\textbf{第一步，求单个指数的期望。} 对中心正态 $G$ 记 $\sigma^2=\V G$。若 $\sigma^2>0$，将密度乘以 $e^z$ 并在指数中配方，
+\[
+ e^z p_{\sigma^2}(z)=e^{\sigma^2/2}p_{\sigma^2}(z-\sigma^2).
+\]
+两边积分得 $\E e^G=e^{\sigma^2/2}$，$\sigma^2=0$ 时该式也成立。由 5.5，$S_t$ 为中心正态且 $\V S_t=t^3/3$，从而
+\[
+ \boxed{\E e^{S_t}=e^{t^3/6}} .
+\]
+
+\textbf{第二步，求两个指数的乘积均值并相减。} 设 $s=t_1,\ t=t_2$。由联合高斯性，$S_s+S_t$ 是均值为零、方差为 $s^3/3+t^3/3+2C(s,t)$ 的正态变量。因此
+\[
+ \E(e^{S_s}e^{S_t})
+ =\E e^{S_s+S_t}
+ =\exp\!\left(\frac{s^3+t^3}{6}+C(s,t)\right).
+\]
+减去 $\E e^{S_s}\E e^{S_t}=e^{(s^3+t^3)/6}$，得
+\[
+ \boxed{\Cov(e^{S_s},e^{S_t})
+ =e^{(s^3+t^3)/6}\left(e^{C(s,t)}-1\right)},
+ \qquad
+ C(s,t)=\frac{\min(s,t)^2(3\max(s,t)-\min(s,t))}{6}.
+\]
 \q{5.7}{平方过程的补偿}
 \record{相关 HW9，4.1 平方补偿}{相关 2020 小测 2 第 2(1) 离散平方补偿}
 \problem{令 $Q(t)=B^2(t)-t$。对 $s,t\ge0$ 证明 $\E(Q(s+t)\mid B(s))=Q(s)$。}
-记 $D=B_{s+t}-B_s$，则 $D$ 独立于 $B_s$，均值为零且 $\E D^2=t$。故
-$\E(Q_{s+t}\mid B_s)=B_s^2+2B_s\E D+\E D^2-s-t=B_s^2-s=Q_s$。
+\textbf{第一步，展开平方。} 令 $D=B_{s+t}-B_s$。布朗运动的独立平稳增量给出 $D$ 与 $B_s$ 独立，且 $D$ 的均值为零、二阶矩为 $t$。于是
+\[
+ Q(s+t)=(B_s+D)^2-(s+t)=B_s^2+2B_sD+D^2-s-t.
+\]
+
+\textbf{第二步，给定 $B_s$ 后逐项取期望。} $B_s$ 的函数可以取到条件期望外，由独立性，$\E(D\mid B_s)=0$ 且 $\E(D^2\mid B_s)=t$。因此
+\[
+ \E(Q(s+t)\mid B_s)
+ = B_s^2+2B_s\cdot0+t-s-t
+ =B_s^2-s=Q(s).
+\]
+这里减去的 $t$ 恰好抵消未来增量的二阶矩，$t=0$ 时也成立。
 \q{5.8}{回撤与反射布朗运动的过程分布}
 \record{相关 HW12，5.15 反射原理}{相关 2021 小测 2 第 2(2) 最大值分布}
 \problem{证明过程 $\{|B(t)|:t\ge0\}$ 与 $\{\delta(t):t\ge0\}$ 等价，且二者均为马尔可夫过程。}
-仅由 5.4 可得一维分布。为比较全部有限维分布，固定 $s$，令 $C_u=B_{s+u}-B_s$，$H_h=\max_{0\le u\le h}C_u$。则
-$\delta_{s+h}=\max(\delta_s,H_h)-C_h$。未来的 $C$ 与 $\mathcal F_s$ 独立，故 $\delta$ 是马尔可夫过程。给定 $\delta_s=x$，对 $y\ge0$ 将 $C_h$ 固定为 $z$，要求 $z\ge x-y$ 且 $H_h\le y+z$。由反射原理在水平 $y+z$ 处减掉越界路径，得
+\textbf{第一步，写出回撤的状态更新。} 固定 $s\ge0$ 与 $h>0$，令 $C_u=B_{s+u}-B_s$（$0\le u\le h$），$H_h=\max_{0\le u\le h}C_u$。把 $[0,s+h]$ 分成两段取最大值，
 \[
- P(\delta_{s+h}\le y\mid\delta_s=x)=
- \int_{x-y}^\infty[p_h(z)-p_h(z+2y)]\,dz
+ M_{s+h}=\max(M_s,B_s+H_h),\qquad
+ \delta_{s+h}=\max(\delta_s,H_h)-C_h.
+\]
+因 $C$ 独立于 $\mathcal F_s$，给定全部布朗运动过去，右端的条件分布由 $\delta_s$ 决定。再对回撤过程自身的过去取条件期望，可知回撤具有马尔可夫性。
+
+\textbf{第二步，算出回撤的转移分布。} 给定当前回撤 $x\ge0$，对 $y\ge0$，
+\[
+ \{\max(x,H_h)-C_h\le y\}=\{C_h\ge x-y,\ H_h\le y+C_h\}.
+\]
+由反射原理，对固定 $m\ge0$ 及 $z\le m$，在首达 $m$ 后反射，得到
+\[
+ P(H_h\le m,\ C_h\in dz)=[p_h(z)-p_h(2m-z)]\,dz.
+\]
+这给出了连续的条件分布版本
+$P(H_h\le m\mid C_h=z)=1-p_h(2m-z)/p_h(z)$，适用于 $m\ge\max(0,z)$。在积分范围 $z\ge x-y$ 取 $m=y+z$，此时 $m\ge x\ge0$ 且 $m\ge z$，因此
+\[
+\begin{aligned}
+ P(\delta_{s+h}\le y\mid\delta_s=x)
+ &=\int_{x-y}^\infty [p_h(z)-p_h(2y+z)]\,dz\\
+ &=\int_{x-y}^{x+y} p_h(z)\,dz\\
+ &=\Phi((y-x)/\sqrt h)+\Phi((y+x)/\sqrt h)-1.
+\end{aligned}
+\]
+
+\textbf{第三步，比较两个过程的转移分布。} 给定 $\mathcal F_s$，$|B_{s+h}|=|B_s+C_h|$ 且 $C_h\sim N(0,h)$ 与 $\mathcal F_s$ 独立。由于 $C_h$ 与 $-C_h$ 同分布，$B_s=x$ 与 $B_s=-x$ 都给出同一个条件分布。因此给定自身的全部过去，$|B_{s+h}|$ 的条件分布只取决于 $x=|B_s|$，故 $|B|$ 也是马尔可夫过程。其转移分布函数在 $y\ge0$ 为
+\[
+ P(-y-x\le C_h\le y-x)
  =\Phi((y-x)/\sqrt h)+\Phi((y+x)/\sqrt h)-1.
 \]
-对 $|B|$，给定全部过去后 $|B_s+C_h|$ 的分布由对称性仅依赖 $|B_s|=x$，恰为上述分布。两过程同从零出发且转移核相同，故所有有限维分布相同。
+两个转移分布函数在 $y<0$ 时都是零。两过程初值均为零，故任取有限组递增时刻，逐次使用相同的转移概率即可得到相同的联合分布。两过程路径连续，因而在连续路径空间上的分布也相同。
 \q{5.9}{几何布朗运动的局部矩}
 \record{原题 HW12}{}
 \problem{令 $\eta(t)=e^{B(t)}$。分别求 $j=1,2$ 时的 $\lim_{h\downarrow0}h^{-1}\E[(\eta(t+h)-\eta(t))^j\mid\eta(t)=x]$，记为 $\alpha(x),\beta(x)$。}
-给定 $\eta(t)=x>0$，增量为 $x(e^D-1)$，$D\sim N(0,h)$。由正态矩母函数，
+\textbf{第一步，写出给定当前值时的增量。} 对 $x>0$，给定 $\eta(t)=x$ 等价于给定 $B_t=\log x$。令 $D=B_{t+h}-B_t$，则 $D\sim N(0,h)$ 且独立于 $B_t$，所以条件增量写成
 \[
- \alpha(x)=x\lim_{h\downarrow0}\frac{e^{h/2}-1}h=\frac x2,\qquad
- \beta(x)=x^2\lim_{h\downarrow0}\frac{e^{2h}-2e^{h/2}+1}h=x^2 .
+ \eta(t+h)-\eta(t)=x(e^D-1).
 \]
+正态矩母函数给出 $\E e^{aD}=e^{a^2h/2}$。分别取 $a=1,2$，得到下面需要的两个期望。
+
+\textbf{第二步，计算一阶局部矩。} 由 $\E e^D=e^{h/2}$，
+\[
+ \alpha(x)=\lim_{h\downarrow0}\frac{x(\E e^D-1)}h
+ =x\lim_{h\downarrow0}\frac{e^{h/2}-1}{h}
+ =\boxed{x/2}.
+\]
+
+\textbf{第三步，计算二阶局部矩。} 展开平方得到
+\[
+ \E[(\eta(t+h)-\eta(t))^2\mid\eta(t)=x]
+ =x^2(\E e^{2D}-2\E e^D+1)=x^2(e^{2h}-2e^{h/2}+1).
+\]
+分子括号在 $h=0$ 的值为零，导数在 $h=0$ 的值为 $2-2\cdot\tfrac12=1$，故 $\boxed{\beta(x)=x^2}$。
 \q{5.10}{在最大值处结束时的条件尾概率}
 \record{}{相关 2020 小测 2 第 1(2)、2021 小测 2 第 2(2) 无条件最大值}
 \problem{对 $t>0,x\ge0$，证明 $P(M_t>x\mid B_t=M_t)=\exp[-x^2/(2t)]$。可先求给定 $\delta_t$ 的条件分布。}
-由反射原理，$b<m,m>0$ 时 $P(M_t\le m,B_t\in db)=[p_t(b)-p_t(2m-b)]db$。对 $m$ 求导后令 $d=m-b$，雅可比绝对值为 1，故
+记 $M_t=\max_{0\le s\le t}B_s$，$\delta_t=M_t-B_t$，以及 $p_t(z)=(2\pi t)^{-1/2}e^{-z^2/(2t)}$。
+
+\textbf{第一步，求最大值和终点的联合密度。} 当 $m>0$ 且 $b<m$ 时，把已经到达 $m$ 且终点在 $b$ 附近的路径，从首次到达 $m$ 起关于水平线 $m$ 反射。反射后的终点在 $2m-b$ 附近。用终点密度减去这部分路径的密度，得到
 \[
- f_{M_t,\delta_t}(m,d)=2(m+d)p_t(m+d)/t,\quad m,d>0.
+ P(M_t\le m,B_t\in db)=[p_t(b)-p_t(2m-b)]\,db.
 \]
-由 5.4，$\delta_t$ 的密度为 $2p_t(d)$。对 $m>x\ge0$ 积分后相除得 $P(M_t>x\mid\delta_t=d)=p_t(x+d)/p_t(d)$。因 $\delta_t=0$ 为零概率条件，取连续延拓 $d\downarrow0$，得 $e^{-x^2/(2t)}$。若 $x<0$，概率为 1。
+利用 $p_t'(z)=-zp_t(z)/t$，对 $m$ 求导可得
+\[
+ f_{M_t,B_t}(m,b)=-2p_t'(2m-b)=\frac{2(2m-b)}{t}p_t(2m-b).
+\]
+
+\textbf{第二步，改用回撤变量并计算条件尾概率。} 令 $d=m-b$，则 $b=m-d$，绝对雅可比为 1。于是当 $m,d>0$ 时，
+\[
+ f_{M_t,\delta_t}(m,d)=\frac{2(m+d)}{t}p_t(m+d).
+\]
+对 $x\ge0$，用 $p_t'$ 积分得到
+\[
+ \int_x^\infty f_{M_t,\delta_t}(m,d)\,dm
+ =-2\int_{x+d}^\infty p_t'(z)\,dz=2p_t(x+d).
+\]
+取 $x=0$ 得回撤的密度 $2p_t(d)$。除以此密度得到
+\[
+ P(M_t>x\mid\delta_t=d)
+ =\frac{p_t(x+d)}{p_t(d)}
+ =\exp\!\left[-\frac{x^2+2xd}{2t}\right],\qquad d>0.
+\]
+
+\textbf{第三步，解释在最大值处结束的条件。} $B_t=M_t$ 等价于 $\delta_t=0$，该事件的概率为零。题中的条件概率取上述条件分布在 $d=0$ 处的连续延拓。等价地，给定 $0\le\delta_t<\varepsilon$ 的尾概率是上式在该区间内按 $2p_t(d)$ 加权的平均值，令 $\varepsilon\downarrow0$，得到
+\[
+ \boxed{P(M_t>x\mid B_t=M_t)=e^{-x^2/(2t)}.}
+\]
+
 \q{5.11}{负漂移过程的无限期最大值}
 \record{相关 HW12，5.12、定理 5.6.2}{相关 2020 期末七 漂移布朗运动的指数鞅}
 \problem{设 $\mu<0,X_t=B_t+\mu t$，$M=\max_{t\ge0}X_t$。证明 $\alpha\ge0$ 时 $P(M>\alpha)=e^{2\mu\alpha}$。}
-$\mu<0$ 时由 5.2 的大数律，$X_t\to-\infty$ 几乎必然。取 $a,b>0$，令 $T$ 为首次到 $a$ 或 $-b$ 的时刻，故 $T<\infty$。由正态矩母函数，$e^{-2\mu X_t}$ 为鞅，停在 $T$ 前后有统一常数界。对 $T\wedge n$ 停止后用有界收敛，记 $p=P(X_T=a)$，则
-$1=p e^{-2\mu a}+(1-p)e^{2\mu b}$。令 $b\to\infty$，命中上界的事件递增至曾到达 $a$，得 $P(M\ge a)=e^{2\mu a}$。令 $a\downarrow\alpha$ 且 $a>\alpha\ge0$ 得 $P(M>\alpha)=e^{2\mu\alpha}$。
+\textbf{第一步，取双边停止时刻和指数鞅。} 布朗运动的大数律给出 $B_t/t\to0$ 几乎必然，故 $X_t/t\to\mu<0$，从而 $X_t\to-\infty$。结合路径连续性，最大值在某个有限时刻达到。给定 $a,b>0$，令 $T_a,T_{-b}$ 为首次到达相应水平的时刻，$T=T_a\wedge T_{-b}$ 几乎必然有限。对 $s<t$，由独立增量及正态矩母函数，
+\[
+ \E\bigl[e^{-2\mu(X_t-X_s)}\mid\mathcal F_s\bigr]
+ =e^{-2\mu^2(t-s)}e^{2\mu^2(t-s)}=1.
+\]
+所以 $e^{-2\mu X_t}$ 是初值为 1 的鞅。
+
+\textbf{第二步，求从上边界退出的概率。} 对有界停止时刻 $T\wedge n$ 使用停止定理。停止位置属于 $[-b,a]$，指数项受统一常数控制，故由有界收敛得 $\E e^{-2\mu X_T}=1$。设 $p_b=P(T_a<T_{-b})$，由退出位置只有两种可能，
+\[
+ 1=p_b e^{-2\mu a}+(1-p_b)e^{2\mu b},
+ \qquad
+ p_b=\frac{1-e^{2\mu b}}{e^{-2\mu a}-e^{2\mu b}}.
+\]
+
+\textbf{第三步，放开下边界。} 当 $b$ 增大时，事件 $\{T_a<T_{-b}\}$ 递增。凡在有限时刻到达 $a$ 的路径，在该时刻以前都有有限的最小值，故对充分大的 $b$ 会落入该事件。于是
+\[
+ P(M\ge a)=P(T_a<\infty)=\lim_{b\to\infty}p_b=e^{2\mu a}.
+\]
+取 $a\downarrow\alpha$ 且始终 $a>\alpha$，事件 $\{M\ge a\}$ 递增到 $\{M>\alpha\}$。因此 $\boxed{P(M>\alpha)=e^{2\mu\alpha}}$，亦包含 $\alpha=0$。
+
 \q{5.12}{不越过上升直线}
 \record{原题 HW12}{相关 2020 期末七 漂移过程的首达}
 \problem{设 $\alpha,\beta>0$，布朗运动从 $x\le\beta$ 出发。证明对所有 $t\ge0$ 都有 $B(t)\le\alpha t+\beta$ 的概率为 $1-e^{-2\alpha(\beta-x)}$。}
-从 $x\le\beta$ 出发写作 $x+B_t$。将直线斜率移到过程一侧，所求为
-$P(\sup_{t\ge0}(B_t-\alpha t)\le\beta-x)=1-e^{-2\alpha(\beta-x)}$，由 5.11 即得。$x=\beta$ 时概率为零。
+\textbf{第一步，把斜边界变成常数边界。} 将从 $x$ 出发的过程写成 $x+W_t$，其中 $W$ 是从零出发的标准布朗运动。对每条路径，
+\[
+ \{x+W_t\le\alpha t+\beta\text{ 对所有 }t\ge0\}
+ =\left\{\sup_{t\ge0}(W_t-\alpha t)\le\beta-x\right\}.
+\]
+这里漂移为 $-\alpha<0$，而阈值 $\beta-x\ge0$。
+
+\textbf{第二步，对超过常数边界的事件取补集。} 由 5.11，在非负阈值 $c=\beta-x$ 处，
+\[
+ P\left(\sup_{t\ge0}(W_t-\alpha t)>c\right)=e^{-2\alpha c}.
+\]
+因此所求概率为 $\boxed{1-e^{-2\alpha(\beta-x)}}$。当 $x=\beta$ 时，代入 $c=0$ 得概率为零。
+
 \q{5.13}{布朗桥不越过直线}
 \record{相关 HW11，5.2 布朗桥变换；HW12，5.12 直线越界}{相关 2021 小测 2 第 2(1) 给定终点}
 \problem{设 $\alpha,\beta>0$，证明给定 $B(0)=B(1)=0$，所有 $0\le u\le1$ 均满足 $B(u)<\alpha u+\beta$ 的概率为 $1-e^{-2\beta(\beta+\alpha)}$。}
-给定 $B_1=0$ 后，过程在 $[0,1]$ 上与 $Z_u$ 同律，因为高斯过程 $Z$ 与 $B_1$ 零相关从而独立。令 $u=t/(1+t)$，则 $Z_u<\alpha u+\beta$ 等价于 $(1+t)Z_{t/(1+t)}<(\alpha+\beta)t+\beta$。左边由 5.2 为布朗运动。端点 $u=1$ 自动满足，且负漂移最大值在正阈值无原子，故严格与非严格概率相同。由 5.12 得 $1-e^{-2\beta(\beta+\alpha)}$。
+\textbf{第一步，写出给定终点后的过程。} 令 $Z_u=B_u-uB_1$。对每个 $u\in[0,1]$，
+\[
+ \Cov(Z_u,B_1)=u-u=0.
+\]
+由于 $Z$ 的任意有限个值与 $B_1$ 联合高斯，$Z$ 与 $B_1$ 独立。由 $B_u=Z_u+uB_1$，给定 $B_1=0$ 的过程可取为布朗桥 $Z$，其协方差为 $\Cov(Z_u,Z_v)=\min(u,v)-uv$。
+
+\textbf{第二步，将布朗桥化为布朗运动。} 令 $u=t/(1+t)$，定义 $W_t=(1+t)Z_{t/(1+t)}$。这是从零出发的连续中心高斯过程。对 $s\le t$，
+\[
+ \Cov(W_s,W_t)=(1+s)(1+t)\frac{s}{1+s}
+ \left(1-\frac{t}{1+t}\right)=s,
+\]
+故 $W$ 是标准布朗运动。对 $0\le u<1$，原不等式等价于
+\[
+ W_t<(1+t)(\alpha u+\beta)=(\alpha+\beta)t+\beta .
+\]
+$u=1$ 时，$Z_1=0<\alpha+\beta$，端点条件自动成立。
+
+\textbf{第三步，计算严格越界条件的概率。} 记 $M=\max_{t\ge0}(W_t-(\alpha+\beta)t)$。负漂移保证最大值在有限时刻达到，故要求所有时刻都低于直线等价于 $M<\beta$。由 5.11，$P(M>z)=e^{-2(\alpha+\beta)z}$ 在 $z=\beta>0$ 处连续，因此 $P(M=\beta)=0$。所求为
+\[
+ \boxed{P(M<\beta)=1-e^{-2\beta(\alpha+\beta)}.}
+\]
+
 \q{5.14}{相邻二分层的条件期望}
 \record{相关 HW11，5.22 分割增量}{相关 2019 期末 5(2)、2020 期末六(1) 二次变差}
 \problem{令 $\Delta_{nk}=B(k/2^n)-B((k-1)/2^n)$，$S_n=\sum_{k=1}^{2^n}\Delta_{nk}^2$。(1) 求 $\E S_2,\E(\Delta_{nk}\mid\Delta_{nk}^2)$、$\E(\Delta_{nk}\Delta_{n,k+1}\mid\Delta_{nk}^2,\Delta_{n,k+1}^2)$、$\E(S_3\mid S_2),\E(S_2\mid S_3)$。(2) 证明 $\E(S_{n+1}\mid S_n)=(S_n+1)/2,\E(S_n\mid S_{n+1})=S_{n+1}$。}
-(1) 二分层 $n$ 中各增量独立且为 $N(0,2^{-n})$，故 $\E S_2=4/4=1$。给定平方，单个增量符号仍等可能，两个不同增量的符号独立。因此
+\textbf{(1) 先求平方和的均值及两个符号相关的条件期望。}
+同层增量相互独立，每个增量均为 $N(0,2^{-n})$，故
 \[
- \E(\Delta_{nk}\mid\Delta_{nk}^2)=0,\quad
- \E(\Delta_{nk}\Delta_{n,k+1}\mid\Delta_{nk}^2,\Delta_{n,k+1}^2)=0 .
+ \E S_2=\sum_{k=1}^{4}\E\Delta_{2k}^2=4\cdot\tfrac14=1.
 \]
-下述一般公式取 $n=2$ 给出 $\E(S_3\mid S_2)=(S_2+1)/2$，$\E(S_2\mid S_3)=S_3$。
+对任意有界可测函数 $h$，利用正态分布关于零对称，
+\[
+ \E[\Delta_{nk}h(\Delta_{nk}^2)]
+ =\E[-\Delta_{nk}h(\Delta_{nk}^2)]=0.
+\]
+由条件期望的定义，$\E(\Delta_{nk}\mid\Delta_{nk}^2)=0$。单独将第 $k$ 个增量取反，独立性与对称性保证它和第 $k+1$ 个增量的联合分布不变。两个平方保持原值，而乘积改变符号。对两平方的任意有界可测函数乘以该乘积再取期望，同理得零。因此
+\[
+ \E(\Delta_{nk}\Delta_{n,k+1}\mid
+            \Delta_{nk}^2,\Delta_{n,k+1}^2)=0.
+\]
 
-(2) 每个粗区间内记两个细增量为 $A_j,B_j$，令 $C_j=A_j+B_j,D_j=A_j-B_j$。二者联合高斯、协方差为零，均为 $N(0,2^{-n})$，各组独立。故
+\textbf{(2) 把细层平方和写成两个独立平方和的平均。}
+对第 $j$ 个粗区间，记 $A_j=\Delta_{n+1,2j-1}$，$B_j=\Delta_{n+1,2j}$，并令 $C_j=A_j+B_j$，$D_j=A_j-B_j$。$C_j=\Delta_{nj}$，且
 \[
- S_n=\sum_j C_j^2,\quad R_n=\sum_jD_j^2,\qquad S_{n+1}=(S_n+R_n)/2.
+ \V C_j=\V D_j=2\cdot2^{-(n+1)}=2^{-n},\qquad
+ \Cov(C_j,D_j)=\V A_j-\V B_j=0 .
 \]
-$R_n$ 与 $S_n$ 独立同分布且均值为 1，故给定 $S_n$ 后取均值得第一式。给定两者之和后，由交换对称性两者条件均值相同，各为和的一半，得第二式。
+各组来自互不相交的区间，且组内联合高斯，所以所有 $C_j,D_j$ 相互独立并同分布。设 $R_n=\sum_{j=1}^{2^n}D_j^2$。由 $C_j^2+D_j^2=2(A_j^2+B_j^2)$，
+\[
+ S_{n+1}=\frac{S_n+R_n}{2},\qquad
+ \E R_n=2^n\cdot 2^{-n}=1.
+\]
+$R_n$ 与 $S_n$ 独立，给定 $S_n$ 后取期望，得
+\[
+ \boxed{\E(S_{n+1}\mid S_n)=(S_n+1)/2.}
+\]
+反过来，交换同分布且独立的 $S_n$ 和 $R_n$，$S_{n+1}$ 保持原值。因此两项给定 $S_{n+1}$ 的条件均值相等。两条件均值相加等于 $2S_{n+1}$，所以
+\[
+ \boxed{\E(S_n\mid S_{n+1})=S_{n+1}.}
+\]
+两式取 $n=2$，补全第 (1) 问：
+\[
+ \boxed{\E(S_3\mid S_2)=(S_2+1)/2,\qquad \E(S_2\mid S_3)=S_3.}
+\]
+
 \q{5.15}{短时间内越过固定阈值}
 \record{原题 HW12}{相关 2020 小测 2 第 1(2)、2021 小测 2 第 2(2) 反射原理}
 \problem{对 $X_s=B_s+\mu s$，$B_0=0$，证明任意固定 $x>0$ 下，$P(\max_{0\le s\le h}|X_s|>x)=o(h)$（$h\downarrow0$）。}
-取 $h$ 足够小使 $|\mu|h\le x/2$。若 $\max_{s\le h}|X_s|>x$，则 $\max_{s\le h}|B_s|>x/2$。对正负两侧分别用反射原理和正态尾界，得
+\textbf{第一步，用纯布朗运动的极值控制漂移过程。} 取 $h$ 足够小，使 $|\mu|h\le x/2$。对所有 $s\le h$ 有 $|X_s|\le |B_s|+x/2$，所以超过 $x$ 必然意味着 $\max_{s\le h}|B_s|>x/2$。分别对 $B_s$ 和 $-B_s$ 用反射原理，再用并集上界，得到
 \[
- P(\max_{s\le h}|X_s|>x)\le4\bar\Phi(x/(2\sqrt h))
- \le4e^{-x^2/(8h)}=o(h).
+ \begin{aligned}
+ P(\max_{s\le h}|X_s|>x)
+ &\le P(\max_{s\le h} B_s>x/2)+P(\max_{s\le h}(-B_s)>x/2)\\
+ &=4P(B_h>x/2)=4\bar\Phi\bigl(x/(2\sqrt h)\bigr).
+ \end{aligned}
 \]
+
+\textbf{第二步，将上界除以 $h$。} 对标准正态变量 $G$ 和 $z>0$，指数形式的 Markov 不等式给出
+\[
+ P(G>z)\le e^{-z^2}\E e^{zG}=e^{-z^2/2}.
+\]
+因而 $0\le h^{-1}P(\max_{s\le h}|X_s|>x)\le 4h^{-1}e^{-x^2/(8h)}$。令 $v=x^2/(8h)$，右端是常数乘以 $ve^{-v}$，随 $h\downarrow0$ 趋于零。这就是 $P(\max_{s\le h}|X_s|>x)=o(h)$。
+
 \q{5.16}{按指定顺序首达三个水平}
 \record{原题 HW12}{相关 2020 期末七 双边首达}
 \problem{设 $T_a=\inf\{t>0:B_t=a\}$，求 $P(T_1<T_{-1}<T_2)$。}
-对标准布朗运动，从 $y\in(l,r)$ 出发先到 $r$ 的概率为 $(y-l)/(r-l)$。这是因为退出前有界，退出几乎必然（每单位时间有统一正概率走出区间），故可对位置鞅停止。从 0 先到 1 再到 $-1$ 的第一步要求先到 1 而非 $-1$，概率 $1/2$。由强马尔可夫性，随后从 1 在到 2 之前到 $-1$ 的概率为 $(2-1)/(2+1)=1/3$。从 $-1$ 最终到 2 的概率由反射原理为 1。故 $P(T_1<T_{-1}<T_2)=1/6$。
+\textbf{第一步，利用停止定理求双边首达概率。} 从 $y\in(l,r)$ 出发，令 $\tau$ 为首次到达端点 $l$ 或 $r$ 的时刻。如果尚未退出，下一单位时间的正向净增量大于 $r-l$ 就一定会退出，其概率为与当前位置无关的正数 $p$。由独立增量，$P_y(\tau>n)\le(1-p)^n$，所以 $\tau$ 有限。对位置鞅在 $\tau\wedge n$ 停止，再对有界的停止位置用有界收敛，
+\[
+ y=\E_y B_\tau=rP_y(B_\tau=r)+l[1-P_y(B_\tau=r)].
+\]
+解得 $P_y(B_\tau=r)=(y-l)/(r-l)$，先到下边界的概率为 $(r-y)/(r-l)$。
+
+\textbf{第二步，在首次到达 $1$ 后重新应用双边公式。} 从 0 出发先到 $1$ 而后才到 $-1$ 的第一步概率为 $1/2$。在这一步发生时，由路径连续性，到达 $1$ 之前也尚未到达 $2$。在 $T_1$ 使用强马尔可夫性，从 $1$ 重新出发，在到达 $2$ 之前先到达 $-1$ 的概率为
+\[
+ \frac{2-1}{2-(-1)}=\frac13 .
+\]
+从 $-1$ 出发最终又到达 $2$ 的概率为 1，因为反射原理给出在 $t$ 内达到相距 3 的上边界的概率 $2\bar\Phi(3/\sqrt t)$，其极限为 1。再在 $T_{-1}$ 使用强马尔可夫性，相乘得到
+\[
+ \boxed{P(T_1<T_{-1}<T_2)=\tfrac12\cdot\tfrac13\cdot1=\tfrac16.}
+\]
+
 \q{5.17}{漂移布朗运动的平均退出时间}
 \record{相关 HW12，定理 5.6.2 双边首达；HW10，4.3 单边均值}{相关 2020 期末七；2020 小测 2 第 2(2) 离散双边退出均值}
 \problem{漂移布朗运动 $X$ 从 $-b<x<a$ 出发，$a,b>0$。令 $T=\inf\{t>0:X_t=a\text{ 或 }X_t=-b\}$，$g(x)=\E(T\mid X_0=x)$。导出 $g$ 的微分方程并求解。}
-从 $x\in(-b,a)$ 出发。任意一单位时间内的净增量大于 $a+b$ 的概率为固定正数，因此 $T$ 有几何尾界，$\E_xT<\infty$。以 $L=\frac12\partial_{xx}+\mu\partial_x$ 表示生成元。对候选函数 $u$，要求 $u(X_{t\wedge T})+t\wedge T$ 无漂移，由伊藤公式得到边值问题
+\textbf{第一步，证明退出时间可积。} 写 $X_t=x+B_t+\mu t$，记 $L=a+b$。在事件 $\{T>n\}$ 上，$X_n>-b$。如果下一单位时间的净增量大于 $L$，则 $X_{n+1}>a$，路径必在 $n+1$ 前退出。该净增量独立于截至 $n$ 的信息且服从 $N(\mu,1)$。设 $p=P(N(\mu,1)>L)>0$，则
 \[
- \tfrac12 u''+\mu u'=-1,\qquad u(-b)=u(a)=0.
+ P_x(T>n+1)\le(1-p)P_x(T>n),\qquad
+ \E_x T=\int_0^\infty P_x(T>t)\,dt\le\sum_{n=0}^\infty(1-p)^n<\infty .
 \]
-$\mu=0$ 时两次积分得二次式。$\mu\ne0$ 时解为 $A+Be^{-2\mu x}-x/\mu$，代入边界得
+
+\textbf{第二步，由伊藤公式确定边值问题。} 已在边界时将退出时间取为零，因此要求 $u(-b)=u(a)=0$。对候选函数 $u$，伊藤公式给出
 \[
- g(x)=u(x)=
- \begin{cases}
- (x+b)(a-x),&\mu=0,\\[2pt]
- \displaystyle\frac1\mu\left[(a+b)\frac{1-e^{-2\mu(x+b)}}{1-e^{-2\mu(a+b)}}-(x+b)\right],&\mu\ne0 .
- \end{cases}
+ \begin{aligned}
+ u(X_{t\wedge T})+t\wedge T
+ &=u(x)+\int_0^{t\wedge T}u'(X_s)\,dB_s\\
+ &\quad+\int_0^{t\wedge T}
+   \left(\tfrac12 u''(X_s)+\mu u'(X_s)+1\right)\,ds .
+ \end{aligned}
 \]
-验证时 $u,u'$ 在闭区间有界，停止后的随机积分在每个有限时刻期望为零。因此 $u(x)=\E_xu(X_{t\wedge T})+\E_x(t\wedge T)$。用有界收敛和单调收敛，前项趋零，后项趋于 $\E_xT$，故所求函数确为该解。
+使积分中的漂移项消失，得到 $\tfrac12 u''(x)+\mu u'(x)=-1$，$-b<x<a$，并满足两端零边界值。
+
+\textbf{第三步，积分并代入边界。} 令 $y=x+b$，$v(y)=u(y-b)$，则 $v(0)=v(L)=0$。当 $\mu=0$ 时，$v''=-2$，故 $v(y)=-y^2+C y+D$。边界给出 $D=0$、$C=L$。当 $\mu\ne0$ 时，方程可写成
+\[
+ (e^{2\mu y}v'(y))'=-2e^{2\mu y},
+ \qquad v'(y)=C e^{-2\mu y}-1/\mu.
+\]
+从 0 积分到 $y$，得到 $v(y)=C(1-e^{-2\mu y})/(2\mu)-y/\mu$。代入 $v(L)=0$ 得 $C=2L/(1-e^{-2\mu L})$。
+
+\textbf{第四步，验证边值问题的解就是所求均值。} $u'$ 在闭区间上有界，故停止后的随机积分在每个有限时刻都是平方可积且期望为零。取期望得 $u(x)=\E_x u(X_{t\wedge T})+\E_x(t\wedge T)$。当 $t\to\infty$，因 $T$ 有限且 $u(X_T)=0$，有界收敛使第一项趋于零，单调收敛使第二项趋于 $g(x)$。于是
+\[
+ \boxed{g(x)=\begin{cases}
+ (x+b)(a-x), &\mu=0,\\[3pt]
+ \displaystyle\frac{1}{\mu}
+ \left[(a+b)\frac{1-e^{-2\mu(x+b)}}{1-e^{-2\mu(a+b)}}-(x+b)\right],
+ &\mu\ne0 .
+ \end{cases}}
+\]
+
 \q{5.18}{一维热核逼近与生成元}
 \record{相关 HW11，5.1(3) 热方程}{}
 \problem{令 $P(t;x,y)=p_t(x-y)$。(1) 对实轴上一致连续的 $f$，证 $\lim_{t\downarrow0}\int_\R P(t;x,y)f(y)dy=f(x)$。(2) 若 $f$ 还具有一致连续二阶导数，证 $\lim_{t\downarrow0}t^{-1}\int_\R P(t;x,y)[f(y)-f(x)]dy=f''(x)/2$。}
-(1) 令 $G\sim N(0,1)$，代换 $y=x+\sqrt t\,G$，题中积分为 $\E f(x+\sqrt t\,G)$。一致连续函数至多线性增长，具体地，取 $\delta>0$ 使距离小于 $\delta$ 时函数值相差小于 1，将位移 $h$ 分成至多 $1+2|h|/\delta$ 段即可得 $|f(x+h)-f(x)|\le1+2|h|/\delta$。当 $t\le1$，可由 $1+2|G|/\delta$ 控制差，故积分趋于 $f(x)$。
-
-(2) 用积分余项展开，线性项因 $\E G=0$ 消失，所求差商为
+\textbf{(1) 把热核积分写成标准正态期望。} 设 $G\sim N(0,1)$。用 $y=x+\sqrt t\,z$ 代换，得到
 \[
- \E\left[G^2\int_0^1(1-u)f''(x+u\sqrt t\,G)\,du\right].
+ \int_\R P(t;x,y)f(y)\,dy=\int_\R \varphi(z)f(x+\sqrt t\,z)\,dz
+ =\E f(x+\sqrt t\,G).
 \]
-由 $f''$ 一致连续，绝对值可由 $C_xG^2(1+|G|)$ 控制。令 $t\downarrow0$ 得 $f''(x)\E G^2/2=f''(x)/2$。
+为控制期望，由一致连续性选取 $\delta>0$，使相距小于 $\delta$ 的点处函数值相差至多 1。把从 $x$ 到 $x+h$ 的位移分为 $m=\lfloor |h|/\delta\rfloor+1$ 等段，每段长度都小于 $\delta$。对各段的函数值之差使用三角不等式，
+\[
+ |f(x+h)-f(x)|\le m\le1+|h|/\delta.
+\]
+所以当 $0<t\le1$ 时，$|f(x+\sqrt t\,G)-f(x)|$ 受可积随机变量 $1+|G|/\delta$ 控制。由 $f$ 连续，差值几乎必然趋于零，再由控制收敛得到第一问的极限 $f(x)$。
+
+\textbf{(2) 展开到二阶并对余项取极限。} 对任意实数 $h$，泰勒公式的积分余项给出
+\[
+ f(x+h)-f(x)=h f'(x)+h^2\int_0^1(1-u)f''(x+uh),du.
+\]
+令 $h=\sqrt t\,G$，再取期望并除以 $t$。由 $\E G=0$，线性项的期望为零，得到
+\[
+ \frac{\E[f(x+\sqrt t\,G)-f(x)]}{t}
+ =\E\!\left[G^2\int_0^1(1-u)f''(x+u\sqrt t\,G),du\right].
+\]
+将第一问的分段估计用于一致连续的 $f''$，取相应常数 $\delta'>0$，则 $t\le1$ 时
+\[
+ |f''(x+u\sqrt t\,G)|\le |f''(x)|+1+|G|/\delta',
+ \qquad 0\le u\le1.
+\]
+乘以 $G^2$ 后的上界仍可积，因为标准正态变量的三阶绝对矩有限。对固定的 $G$，积分内的函数在 $t\downarrow0$ 时趋于 $(1-u)f''(x)$。由控制收敛，两重积分的极限为
+\[
+ \boxed{\E G^2\, f''(x)\int_0^1(1-u)\,du=\tfrac12 f''(x).}
+\]
 \q{5.19}{多维热半群及势核}
 \record{相关 HW11，5.1(3) 一维热核}{}
 \problem{对 $x,y\in\R^n$，令 $P(t;x,y)=(2\pi t)^{-n/2}e^{-\|x-y\|^2/(2t)}$，$T_tf(x)=\int_{\R^n}P(t;x,y)f(y)dy$。(1) 对一致连续 $f$ 证 $T_tf\to f$ 及 $T_tT_sf=T_{s+t}f$。(2) 若 $f$ 有界、一致连续且二阶偏导一致连续，证明 $(T_tf-f)/t\to\Delta f/2$。(3) 证 $\int_0^\infty P(t;x,y)dt$ 在 $n\le2$ 时发散，在 $n\ge3,x\ne y$ 时为 $\Gamma(n/2-1)/(2\pi^{n/2}\|y-x\|^{n-2})$。}
-(1) 令 $G,H$ 为独立的 $N(0,I_n)$ 向量。由 5.18 沿线段分割的估计，$T_tf(x)=\E f(x+\sqrt t G)\to f(x)$，这里控制量改用 $1+C\|G\|$。又 $\sqrt t G+\sqrt s H$ 与 $\sqrt{t+s}G$ 同律，故 $T_tT_sf(x)=\E f(x+\sqrt tG+\sqrt s H)=T_{t+s}f(x)$。
+\textbf{(1) 第一步，换元并证明收敛。} 令 $G,H$ 为独立的 $N(0,I_n)$ 向量。取 $y=x+\sqrt t\,g$，则 $dy=t^{n/2}dg$，故 $T_tf(x)=\E f(x+\sqrt t\,G)$。记 $\omega_f(r)=\sup_{\|a-b\|\le r}|f(a)-f(b)|$。选 $\delta>0$ 使 $\omega_f(\delta)\le1$，将长度 $r$ 的线段分成至多 $1+r/\delta$ 段逐段估计，得 $\omega_f(r)\le1+r/\delta$。因此 $t\le1$ 时，
+\[
+ \sup_x|T_tf(x)-f(x)|\le\E\omega_f(\sqrt t\|G\|)\to0,
+\]
+其中支配函数 $1+\|G\|/\delta$ 可积。
 
-(2) 令 $H_f$ 表示 Hessian 矩阵。沿 $G$ 的方向展开，零均值消去一次项。各二阶偏导一致连续，余项取极限可由 $C_x\|G\|^2(1+\|G\|)$ 控制，故
+\textbf{第二步，合并两次正态平移。} 上述线段估计也保证两次积分绝对收敛，可以用 Fubini 定理。由独立性和协方差的可加性， $\sqrt t G+\sqrt s H$ 与 $\sqrt{t+s}G$ 同律，故 $T_tT_sf(x)=\E f(x+\sqrt tG+\sqrt s H)=T_{t+s}f(x)$。
+
+\textbf{(2) 写出 Taylor 公式并计算期望。} 令 $H_f$ 表示 Hessian 矩阵。将一元 Taylor 公式用于 $u\mapsto f(x+u\sqrt t\,g)$，得
+\[
+ f(x+\sqrt t\,g)-f(x)=\sqrt t\,\nabla f(x)\cdot g
+ +t\int_0^1(1-u)g^\top H_f(x+u\sqrt t\,g)g\,du.
+\]
+代入 $G$ 后取期望，一次项因 $\E G=0$ 消失。将积分中的 Hessian 减去 $H_f(x)$，各元素的差由第一问的线段估计控制。各二阶偏导一致连续，余项取极限可由 $C_x\|G\|^2(1+\|G\|)$ 控制，故
 \[
 \lim_{t\downarrow0}\frac{T_tf(x)-f(x)}t
 =\tfrac12\E[G^\top H_f(x)G]=\tfrac12\sum_i\partial_{ii}f(x)
@@ -174,7 +538,7 @@ $\mu=0$ 时两次积分得二次式。$\mu\ne0$ 时解为 $A+Be^{-2\mu x}-x/\mu$
 \]
 最后用 $\E G_iG_j=\ind_{\{i=j\}}$。
 
-(3) 记 $r=\|x-y\|>0$。当 $n\le2$，大时间端被积函数渐近于 $(2\pi t)^{-n/2}$，故发散。$n\ge3$ 时令 $u=r^2/(2t)$，
+\textbf{(3) 检查发散情形并计算势核。} 记 $r=\|x-y\|>0$。当 $n\le2$，大时间端被积函数渐近于 $(2\pi t)^{-n/2}$，故发散。$n\ge3$ 时令 $u=r^2/(2t)$，则 $dt=-r^2du/(2u^2)$。交换积分上下限，得到
 \[
  g(x,y)=\frac{r^{2-n}}{2\pi^{n/2}}\int_0^\infty u^{n/2-2}e^{-u}\,du
  =\frac{\Gamma(n/2-1)}{2\pi^{n/2}r^{n-2}}.
@@ -183,7 +547,9 @@ $\mu=0$ 时两次积分得二次式。$\mu\ne0$ 时解为 $A+Be^{-2\mu x}-x/\mu$
 \q{5.20}{终点与最大值的联合分布}
 \record{相关 HW12，5.15 反射原理}{相关 2020 小测 2 第 1(2)、2021 小测 2 第 2(2) 最大值边缘律}
 \problem{沿用 5.4 的 $M_t$。对 $t>0$，求 $B_t$ 与 $M_t$ 的联合分布函数。}
-令 $F(x,m)=P(B_t\le x,M_t\le m)$。$m<0$ 时概率为零。对 $m\ge0$ 且 $x<m$，将先达到 $m$ 而终点不超过 $x$ 的路径在首达后反射，对应终点至少 $2m-x$ 的路径。若 $x\ge m$，只需限制最大值。故
+令 $F(x,m)=P(B_t\le x,M_t\le m)$。$m<0$ 时概率为零。\par\textbf{第一步，计算最大值的边缘。} 对 $m>0$，在首次到达 $m$ 后反射，事件 $\{M_t\ge m,B_t<m\}$ 对应 $\{B_t>m\}$。终点概率无原子，因此 $P(M_t\ge m)=2P(B_t>m)$。右边关于 $m$ 连续，故 $P(M_t=m)=0$；令 $m\downarrow0$ 得 $P(M_t>0)=1$。
+
+\textbf{第二步，计算终点与最大值的联合概率。} 对 $m>0$ 且 $x<m$，将先达到 $m$ 而终点不超过 $x$ 的路径在首达后反射，对应终点至少 $2m-x$ 的路径。反向也成立，因为终点大于 $m$ 的连续路径必经过 $m$。所以 $F(x,m)=P(B_t\le x)-P(B_t\ge2m-x)$。若 $x\ge m$，$M_t\le m$ 自动保证 $B_t\le x$。当 $m=0$ 时概率为零，下面的公式也由正态分布对称性给出零。故
 \[
  F(x,m)=
  \begin{cases}
@@ -197,10 +563,19 @@ $\mu=0$ 时两次积分得二次式。$\mu\ne0$ 时解为 $A+Be^{-2\mu x}-x/\mu$
 \problem{沿用定理 5.2.3，取 $0=t_0<\cdots<t_n=t$，$\lambda=\max_k(t_k-t_{k-1})$。原题要求证明 $\lambda\to0$ 时 $\sum_{k=1}^n[B(t_k)-B(t_{k-1})]^2\to t$ 几乎处处。}
 令 $\mathcal P_n$ 为 $[0,t]$ 的确定性分割，区间长度为 $h_j$，网格为 $\lambda_n=\max_j h_j$，平方增量和为 $Q_n$。正文定理 5.2.3 证明 $\E(Q_n-t)^2=2\sum h_j^2\le2t\lambda_n$。题目若仅假定 $\lambda_n\to0$，一般无法加强为沿整列几乎处处收敛。
 
-\textbf{等分、二分等常用情形。} 独立标准正态 $G_j$ 给出 $Q_n-t\overset d=\sum_jh_j(G_j^2-1)$。由中心二阶矩 2、四阶矩 60 和独立性，
+\textbf{等分、二分等常用情形。} 独立标准正态 $G_j$ 给出 $Q_n-t\overset d=\sum_jh_j(G_j^2-1)$。令 $W=G^2-1$。用标准正态偶数阶矩，得
+\[
+ \E W^2=3-2+1=2,\qquad
+ \E W^4=105-4\cdot15+6\cdot3-4+1=60.
+\]
+由于 $\E W=0$，展开四次方后，只有单一指标的四次项和两个指标各二次的项可能有非零期望。后一类对每对指标出现 $\binom42=6$ 次，故
 \[
  \E(Q_n-t)^4=60\sum_j h_j^4+24\sum_{i<j}h_i^2h_j^2
  \le60t^2\lambda_n^2 .
+\]
+这里用 $\sum_j h_j^2\le t\lambda_n$ 得到最后的不等式。由 Markov 不等式，
+\[
+ P(|Q_n-t|>\varepsilon)\le60\varepsilon^{-4}t^2\lambda_n^2 .
 \]
 故 $\sum_n\lambda_n^2<\infty$ 时，对每个 $\varepsilon>0$，$\sum_nP(|Q_n-t|>\varepsilon)<\infty$。取 $\varepsilon=1/k$ 并用 Borel--Cantelli 引理得所求。特别地，$n$ 等分与 $2^n$ 等分都适用。
 
@@ -209,22 +584,32 @@ $\mu=0$ 时两次积分得二次式。$\mu\ne0$ 时解为 $A+Be^{-2\mu x}-x/\mu$
  D_m=\sum_{i=1}^m(2A_iB_i)^+
  \ \overset d=\ \frac{t}{m}\sum_{i=1}^m(G_iH_i)^+,
 \]
-其中各 $G_i,H_i$ 独立标准正态。由对称性 $\E(G_iH_i)^+=\E|G_iH_i|/2=1/\pi$，故 $\E D_m=t/\pi,\ \V D_m=O(1/m)$。沿 $m=2^j$ 方差可求和，切比雪夫不等式和 Borel--Cantelli 给出 $D_m\to t/\pi$ 几乎必然。故每批最大全和趋于 $t+t/\pi$，与全保留时的极限不同。所有候选分割事先固定，取最大值仅用来检测整列的振荡。
+其中各 $G_i,H_i$ 独立标准正态。同批中的各半段增量相互独立，都有方差 $t/(2m)$，故缩放后得到以上标准正态乘积。直接积分得 $\E|G_i|=2(2\pi)^{-1/2}\int_0^\infty u e^{-u^2/2}du=\sqrt{2/\pi}$。由对称性 $\E(G_iH_i)^+=\E|G_iH_i|/2=1/\pi$，故 $\E D_m=t/\pi,\ \V D_m=\frac{t^2}{m}\left(\frac12-\frac1{\pi^2}\right)$。这里 $\E[((G_iH_i)^+)^2]=\E(G_iH_i)^2/2=1/2$。沿 $m=2^j$ 方差可求和，切比雪夫不等式和 Borel--Cantelli 给出 $D_m\to t/\pi$ 几乎必然。故每批最大全和趋于 $t+t/\pi$，与全保留时的极限不同。所有候选分割事先固定，取最大值仅用来检测整列的振荡。
 
-若要求第 $n$ 个分割恰有 $n$ 段，也可只在右半区间作上述枚举。给每个候选依次指定不同的递增整数 $n\ge4m$，在左半区间用均匀分割补足段数。左半的等分段数至少 $2m$，其贡献几乎必然趋于 $t/2$。其余 $n$ 用全区间等分补齐，仍有同样的振荡。
+若要求第 $n$ 个分割恰有 $n$ 段，也可只在右半区间作上述枚举。给每个候选依次指定不同的递增整数 $n\ge4m$，在左半区间用均匀分割补足段数。左半的等分段数至少 $2m$。前面证明的等分情形适用于左半区间全部段数 $k=1,2,\ldots$，故在该收敛事件上，$k\ge2m$ 的等分平方和一致趋于 $t/2$。其余 $n$ 用全区间等分补齐，仍有同样的振荡。
 \q{5.22}{定理 5.2.4a 的区间内取点公式}
 \record{原题 HW11}{相关 2019 期末 5(2)、2020 期末六(1) 二次变差}
 \problem{证明定理 5.2.4a。沿用 5.21 分割，$0\le\theta\le1$，$h_k=t_k-t_{k-1}$。证明 $\sum_k B(t_{k-1}+\theta h_k)[B(t_k)-B(t_{k-1})]$ 当网格趋零时均方趋于 $[B(t)^2+(2\theta-1)t]/2$。}
-在第 $k$ 段令 $h_k=t_k-t_{k-1}$，$u_k=t_{k-1}+\theta h_k$，$A_k=B_{u_k}-B_{t_{k-1}},D_k=B_{t_k}-B_{u_k}$。于是
+\textbf{第一步，分解区间内取点的乘积。} 在第 $k$ 段令 $h_k=t_k-t_{k-1}$，$u_k=t_{k-1}+\theta h_k$，$A_k=B_{u_k}-B_{t_{k-1}},D_k=B_{t_k}-B_{u_k}$。于是
 \[
  \sum_k B_{u_k}\Delta B_k
  =\tfrac12(B_t^2-\sum_k(\Delta B_k)^2)+\sum_k A_k^2+\sum_kA_kD_k .
 \]
-第一项由平方差恒等式得到，按定理 5.2.3 均方趋于 $(B_t^2-t)/2$。第二项均值 $\theta t$，方差 $2\theta^2\sum h_k^2$。第三项均值零，方差 $\theta(1-\theta)\sum h_k^2$，因各段独立且同段两部分独立。两方差都随网格趋零，故总和均方趋于 $B_t^2/2+(2\theta-1)t/2$。
+具体地，$B_{u_k}\Delta B_k=B_{t_{k-1}}\Delta B_k+A_k^2+A_kD_k$，而 $2B_{t_{k-1}}\Delta B_k=B_{t_k}^2-B_{t_{k-1}}^2-(\Delta B_k)^2$，求和后二次项之外的平方差只剩 $B_t^2-B_0^2=B_t^2$。
+
+\textbf{第二步，计算误差的二阶矩。} 第一项按定理 5.2.3 均方趋于 $(B_t^2-t)/2$。第二项均值为 $\sum_k\theta h_k=\theta t$。按各段独立性和正态四阶矩，
+\[
+ \V\Big(\sum_k A_k^2\Big)=\sum_k[3(\theta h_k)^2-(\theta h_k)^2]=2\theta^2\sum_k h_k^2 .
+\]
+对第三项，同段两部分独立，故 $\E(A_kD_k)=0$，$\E(A_kD_k)^2=\theta(1-\theta)h_k^2$。再用不同段独立性，方差等于 $\theta(1-\theta)\sum_k h_k^2$。由于 $\sum_k h_k^2\le t\lambda$，两方差随网格趋零。对三项误差用 $L^2$ 三角不等式，所得极限为 $[B_t^2+(2\theta-1)t]/2$。
 \q{5.23}{定理 5.1.5 的指数鞅与平方鞅}
 \record{相关 HW12，定理 5.6.2 指数鞅}{部分 2007 期末 2(1) 整数时刻的指数鞅；相关 2020 期末七(1) 取特定参数}
 \problem{证明定理 5.1.5 的 (2)(3)，即对任意实数 $\lambda$，$e^{\lambda B_t-\lambda^2t/2}$ 与 $B_t^2-t$ 均为鞅。}
-设 $0\le s<t$，$D=B_t-B_s$ 与 $\mathcal F_s$ 独立，服从 $N(0,t-s)$。两个过程适应，指数过程均值为 1，平方补偿过程的绝对一阶矩至多 $2t$。由增量的正态矩母函数和前两阶矩，
+设 $0\le s<t$，$D=B_t-B_s$ 与 $\mathcal F_s$ 独立，服从 $N(0,t-s)$。两个过程都是 $B_t$ 的函数，因而适应于自然滤过。
+
+\textbf{第一步，检验可积性。} 指数过程的期望为 $e^{-\lambda^2t/2}\E e^{\lambda B_t}=1$，平方补偿过程满足 $\E|B_t^2-t|\le \E B_t^2+t=2t$。
+
+\textbf{第二步，计算条件期望。} 指数拆成两个因子，其中 $e^{\lambda B_s-\lambda^2s/2}$ 可提出条件期望，增量因子的无条件期望为 $e^{-\lambda^2(t-s)/2}e^{\lambda^2(t-s)/2}=1$。展开平方时，$B_s$ 可当作已知量，且增量的条件均值和条件二阶矩分别为 $0$ 和 $t-s$。因此
 \[
 \begin{aligned}
 \E(e^{\lambda B_t-\lambda^2t/2}\mid\mathcal F_s)
@@ -237,9 +622,9 @@ $\mu=0$ 时两次积分得二次式。$\mu\ne0$ 时解为 $A+Be^{-2\mu x}-x/\mu$
 \q{5.24}{平方和、绝对最大增量及两者的比值}
 \record{相关 HW11，5.22 二分增量和}{相关 2019 期末 5(2) 平方和极限}
 \problem{固定 $t>0$，记 $D_k=B(kt/2^n)-B((k-1)t/2^n)$，$1\le k\le2^n$。令 $X_n=\sum_kD_k^2,\ Y_n=\max_k|D_k|,\ Z_n=X_n/Y_n$。分别在 (1) $n=1$，(2) $n=2$，(3) 一般 $n$ 时求 $(X_n,Y_n)$ 的联合密度与 $Z_n$ 的密度。}
-令 $m=2^n,\ v=t/m,\ c_v=(2\pi v)^{-1/2}$。将各细增量平方记为 $U_j$，则它们独立，密度为 $c_v u^{-1/2}e^{-u/(2v)}$（$u>0$）。本题 $X_n=\sum_jU_j,\ Y_n=\sqrt{\max_j U_j}$，故联合密度支撑于 $y>0,\ y^2<x<my^2$。以下比值密度均在 $z>0$ 给出，区间外为零。
+令 $m=2^n,\ v=t/m,\ c_v=(2\pi v)^{-1/2}$。将各细增量平方记为 $U_j$，则它们独立。由 $D_j\sim N(0,v)$ 得 $P(U_j\le u)=P(-\sqrt u\le D_j\le\sqrt u)=2\Phi(\sqrt{u/v})-1$。对 $u>0$ 求导，即得密度 $f_U(u)=c_v u^{-1/2}e^{-u/(2v)}$。本题 $X_n=\sum_jU_j,\ Y_n=\sqrt{\max_j U_j}$，故联合密度支撑于 $y>0,\ y^2<x<my^2$。以下比值密度均在 $z>0$ 给出，区间外为零。
 
-\textbf{(1) 两个增量。} $v=t/2$。最大的一项有两种选择，取值 $y^2$，另一项为 $x-y^2$。变换的雅可比绝对值为 $2y$，故
+\textbf{(1) 两个增量。} $v=t/2$。最大的一项有两种选择，取值 $y^2$，另一项为 $x-y^2$。以第一项为最大项时，逆变换 $(x,y)\mapsto(y^2,x-y^2)$ 的雅可比绝对值为 $2y$。两种选择给出总密度 $2\cdot2y f_U(y^2)f_U(x-y^2)$，定义域来自 $0<x-y^2<y^2$。代入 $c_v^2=1/(\pi t)$ 后得到
 \[
  f_{X_1,Y_1}(x,y)=\frac{4}{\pi t}\frac{e^{-x/t}}{\sqrt{x-y^2}},
  \qquad y^2<x<2y^2,\ y>0.
@@ -254,7 +639,7 @@ $\mu=0$ 时两次积分得二次式。$\mu\ne0$ 时解为 $A+Be^{-2\mu x}-x/\mu$
  H_2(w)=\int_{\max(0,w-1)}^{\min(1,w)}\frac{du}{\sqrt{u(w-u)}}
  =\begin{cases}\pi,&0<w\le1,\\4\arcsin(1/\sqrt w)-\pi,&1<w<2,\\0,&\text{其他}.\end{cases}
 \]
-积分式只用于 $0<w<2$，用 $u=w\sin^2\theta$ 即得。再令 $H_3(w)=2\int_0^1H_2(w-s^2)\,ds$，这是将第三个因子中的 $u$ 换为 $s^2$。选定最大项后，将其余三项分别除以 $y^2$，它们的归一化和为 $x/y^2-1$。由下述卷积推导得
+积分式只用于 $0<w<2$。用 $u=w\sin^2\theta$ 后，被积微分变为 $2\,d\theta$。当 $0<w\le1$，积分限为 $0$ 到 $\pi/2$。当 $1<w<2$，上限为 $\arcsin(1/\sqrt w)$，下限为 $\arcsin\sqrt{1-1/w}=\pi/2-\arcsin(1/\sqrt w)$，由此得到第二段。再令 $H_3(w)=2\int_0^1H_2(w-s^2)\,ds$，这是将第三个因子中的 $u$ 换为 $s^2$。选定最大项后，将其余三项分别除以 $y^2$，它们的归一化和为 $x/y^2-1$。三项缩放各贡献因子 $y$，而缩放后的和变回原尺度时贡献 $1/y^2$，故总因子为 $y^3/y^2=y$。最大项由平方变为绝对值时贡献 $2c_v$，加上四种选择及其余因子，常数为 $8c_v^4=32/(\pi^2t^2)$。再令 $x=zy$，雅可比为 $y$，由 $y^2<zy<4y^2$ 得到 $z/4<y<z$。因此
 \[
 \begin{aligned}
  f_{X_2,Y_2}(x,y)&=\frac{32}{\pi^2t^2}\,y e^{-2x/t}H_3(x/y^2-1),
@@ -263,7 +648,7 @@ $\mu=0$ 时两次积分得二次式。$\mu\ne0$ 时解为 $A+Be^{-2\mu x}-x/\mu$
 \end{aligned}
 \]
 
-\textbf{(3) 一般层数。} 递推 $H_{j+1}(w)=\int_0^1 u^{-1/2}H_j(w-u)\,du$，故 $H_j$ 是 $H_1$ 的 $j$ 重卷积，支撑于 $[0,j]$。最大值几乎必然唯一，选取标号有 $m$ 种。该项由 $U=y^2$ 变到 $y$ 贡献 $2c_v e^{-y^2/(2v)}$。其余 $m-1$ 项均小于 $y^2$，将它们的密度限制在此区间后卷积。每项缩放 $u=y^2w$ 使 $u^{-1/2}du=yw^{-1/2}dw$，和的密度变回原尺度再除以 $y^2$，合计为 $y^{m-3}$。所有指数因子相乘只依赖总和 $x$。因此
+\textbf{(3) 一般层数。} 递推 $H_{j+1}(w)=\int_0^1 u^{-1/2}H_j(w-u)\,du$，故 $H_j$ 是 $H_1$ 的 $j$ 重卷积，支撑于 $[0,j]$。最大值几乎必然唯一，因为独立且有密度的 $U_i,U_j$ 相等的概率为零，取有限并仍为零。对每个可能的最大项标号，先积掉其余项在 $0<u<y^2$ 内的联合密度，再对 $m$ 个标号求和。该项由 $U=y^2$ 变到 $y$ 贡献 $2c_v e^{-y^2/(2v)}$。其余 $m-1$ 项均小于 $y^2$，将它们的密度限制在此区间后卷积。每项缩放 $u=y^2w$ 使 $u^{-1/2}du=yw^{-1/2}dw$，和的密度变回原尺度再除以 $y^2$，合计为 $y^{m-3}$。所有指数因子相乘只依赖总和 $x$。因此
 \[
 \begin{aligned}
  f_{X_n,Y_n}(x,y)&=2m c_v^m y^{m-3}e^{-x/(2v)}H_{m-1}(x/y^2-1),
@@ -276,7 +661,11 @@ $\mu=0$ 时两次积分得二次式。$\mu\ne0$ 时解为 $A+Be^{-2\mu x}-x/\mu$
 \q{5.25}{任意时间长度下的二次变差条件均值}
 \record{相关 HW11，5.22 分割和}{相关 2019 期末 5(2) 二次变差}
 \problem{沿用 5.24 的 $X_n$。求 $\E(X_{n+1}\mid X_n)$ 与 $\E(X_n\mid X_{n+1})$。}
-按 5.14，将每个粗区间的两细增量分别相加、相减。所得两组向量独立且同分布，各分量方差 $t/2^n$。记差向量平方和为 $R_n$，则 $R_n$ 与 $X_n$ 独立同分布，$\E R_n=t$，且 $2X_{n+1}=X_n+R_n$。由独立性及给定和后的交换对称性分别得到
+\textbf{第一步，分解细分割平方和。} 按 5.14，记每个粗区间的左右细增量为 $A_k,D_k$，取和 $S_k=A_k+D_k$ 与差 $T_k=A_k-D_k$。两者联合正态，且 $\operatorname{Cov}(S_k,T_k)=\V A_k-\V D_k=0$，所以独立，方差均为 $t/2^n$。不同粗区间的增量独立，故两组向量独立同分布。记差向量平方和为 $R_n$，则 $R_n$ 与 $X_n$ 独立同分布，$\E R_n=t$，且 $2X_{n+1}=X_n+R_n$。最后一个恒等式来自逐区间计算 $S_k^2+T_k^2=2(A_k^2+D_k^2)$。
+
+\textbf{第二步，给定粗分割平方和。} 因 $R_n$ 与 $X_n$ 独立，$\E(R_n\mid X_n)=\E R_n=t$。将此式代入 $2X_{n+1}=X_n+R_n$ 的条件期望，得到第一个答案。
+
+\textbf{第三步，给定细分割平方和。} 交换 $X_n,R_n$ 不改变联合分布，也不改变 $X_{n+1}=(X_n+R_n)/2$。所以任意有界可测函数 $g$ 都满足 $\E[X_ng(X_{n+1})]=\E[R_ng(X_{n+1})]$。这说明 $\E(X_n\mid X_{n+1})=\E(R_n\mid X_{n+1})$，而两者相加等于 $2X_{n+1}$。综上
 \[
  \E(X_{n+1}\mid X_n)=\frac{X_n+t}{2},\qquad
  \E(X_n\mid X_{n+1})=X_{n+1}.

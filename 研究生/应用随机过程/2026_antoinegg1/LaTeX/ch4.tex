@@ -3,225 +3,570 @@
 \q{4.1}{有偏游走的三个鞅与条件预测}
 \record{部分 HW9 (1)–(3)；HW10，4.3 使用两个补偿鞅}{部分 2020 小测 2 第 2(1)、2021 期末随机游走题 (1) 考 $U,W$，2021 小测 2 第 3(1) 考 $V$}
 \problem{设 $Y_0=X_0=0$，$Y_k$（$k\ge1$）独立同分布，取 $1,-1$ 的概率为 $p,q$，$p+q=1,p>q\ge0$。令 $X_n=\sum_{k=1}^nY_k$，$U_n=X_n-n(p-q),V_n=(q/p)^{X_n},W_n=U_n^2-n[1-(p-q)^2]$。(1) 证明 $U,V,W$ 关于 $Y$ 为鞅。(2) 证明 $X$ 为下鞅。(3) 求 $U_m,U_{m+n}$ 的相关系数。(4) 求 $\E(U_3\mid X_2)$ 的分布律并证 $\E(U_{n+k}\mid X_n)=U_n$。(5) 求 $\E(V_8\mid X_7=3)$。}
-记 $d=p-q>0,\ v=1-d^2=4pq,\ r=q/p$。先设 $q>0$。固定 $n$ 时 $|X_n|\le n$，所给三个过程都是历史的有界函数，故适应且可积。
+记 $d=p-q$，$v=1-d^2=4pq$，$r=q/p$。先设 $0<q<p$。对每个固定 $n$，$|X_n|\le n$，所以 $U_n,V_n,W_n$ 都是前 $n$ 步的有界函数，适应且可积。
 
-(1) 令 $\eta=Y_{n+1}-d$。独立性给出 $\E_n\eta=0,\ \E_n\eta^2=v$，于是
+\textbf{(1) 分别验证三个条件期望。} 令 $\eta_{n+1}=Y_{n+1}-d$。因为 $Y_{n+1}$ 与过去独立，而 $\E Y_{n+1}=p-q=d$，$\E Y_{n+1}^2=p+q=1$，所以
 \[
- \E_n U_{n+1}=U_n,\quad
- \E_n V_{n+1}=V_n(pr+q/r)=V_n,\quad
- \E_n W_{n+1}=U_n^2+v-(n+1)v=W_n.
+ \E_n\eta_{n+1}=0,\qquad
+ \E_n\eta_{n+1}^2=1-2d^2+d^2=v.
 \]
-(2) $\E_n X_{n+1}=X_n+d\ge X_n$，故为下鞅。
-(3) $U_{m+n}-U_m$ 与 $U_m$ 独立且均值为零，故协方差为 $mv$。由 $\V U_j=jv$ 得相关系数 $\sqrt{m/(m+n)}$（$m>0$）。
+由于 $U_{n+1}=U_n+\eta_{n+1}$，给定过去取期望得到 $\E_nU_{n+1}=U_n$。对于 $V$，由 $X_{n+1}=X_n+Y_{n+1}$，
+\[
+ \E_nV_{n+1}
+ =r^{X_n}\E_n r^{Y_{n+1}}
+ =r^{X_n}(pr+q/r)
+ =r^{X_n}(q+p)=V_n.
+\]
+最后展开 $U_{n+1}^2$，其中交叉项的条件期望为零，故
+\[
+ \E_nW_{n+1}
+ =U_n^2+2U_n\E_n\eta_{n+1}+\E_n\eta_{n+1}^2-(n+1)v
+ =U_n^2-nv=W_n.
+\]
 
-(4) 塔式法则给出 $\E(U_{n+k}\mid X_n)=\E(U_n\mid X_n)=X_n-nd=U_n$。故 $\E(U_3\mid X_2)$ 取 $-2-2d,-2d,2-2d$ 的概率依次为 $q^2,2pq,p^2$。
-(5) 同理 $\E(V_8\mid X_7=3)=r^3$。
+\textbf{(2) 计算游走的条件漂移。} $X_n$ 适应且有界，并且
+\[
+ \E_nX_{n+1}=X_n+\E Y_{n+1}=X_n+d\ge X_n,
+\]
+故 $X$ 是下鞅。
 
-若题设允许 $q=0$，则 $X_n=n,\ U_n=W_n=0$。此时相关系数和第 (5) 问的零概率条件均无定义，$V_0=1,V_1=0$ 也不满足鞅性质，故完整命题需 $0<q<p$。
+\textbf{(3) 先求协方差，再归一化。} $U_j$ 是 $j$ 个独立中心化增量之和，故 $\E U_j=0$，$\V U_j=jv$。记 $D=U_{m+n}-U_m$，则 $D$ 只包含第 $m+1$ 至 $m+n$ 步，与 $U_m$ 独立且均值为零。因此
+\[
+ \Cov(U_m,U_{m+n})=\V U_m+\Cov(U_m,D)=mv.
+\]
+当 $m>0$ 时相关系数为 $mv/\sqrt{mv(m+n)v}=\sqrt{m/(m+n)}$。若 $m=0$，$U_0$ 为常数，相关系数无定义。
+
+\textbf{(4) 先做条件预测，再求分布。} 迭代鞅等式得 $\E(U_{n+k}\mid\mathcal F_n)=U_n$。因 $\sigma(X_n)\subseteq\mathcal F_n$ 且 $U_n=X_n-nd$ 是 $X_n$ 的函数，塔式法则给出
+\[
+ \E(U_{n+k}\mid X_n)=\E(U_n\mid X_n)=U_n.
+\]
+特别地，$\E(U_3\mid X_2)=X_2-2d$，其分布由前两步的四种组合给出。
+\[
+ \begin{array}{c|ccc}
+ \text{取值}&-2-2d&-2d&2-2d\\\hline
+ \text{概率}&q^2&pq+qp&p^2
+ \end{array}
+\]
+
+\textbf{(5) 在给定位置上代入一步预测。} 同理 $\E(V_8\mid X_7)=r^{X_7}$。事件 $\{X_7=3\}$ 对应五步向右、两步向左，其概率为 $\binom75p^5q^2>0$，所以所求为 $r^3=(q/p)^3$。
+
+当 $q=0$ 时，$X_n=n$、$U_n=W_n=0$，第 (2) 问和第 (4) 问仍成立，第 (4) 问的条件期望恒为零。此时方差为零且 $P(X_7=3)=0$，第 (3)、(5) 问无定义。若将零时刻的幂解释为空积，即 $V_0=1$，则 $V_1=0$，鞅等式在首步失败。
 \q{4.2}{平方补偿与正态指数变换}
 \record{相关 HW9，4.1(1) 平方补偿}{相关 2007 期末 2(1) 标准正态增量指数鞅；2020 小测 2 第 2(1) 平方鞅}
 \problem{设 $Y_0=0$，$Y_k$（$k\ge1$）独立同分布，$S_n=\sum_{k=1}^nY_k$。证明以下过程为关于 $Y$ 的鞅。(1) 若 $\E Y_k=0,\E Y_k^2=\sigma^2$，令 $X_0=0,X_n=S_n^2-n\sigma^2$。(2) 若 $Y_k\sim N(0,\sigma^2)$，令 $X_n=\exp(\mu S_n/\sigma^2-n\mu^2/(2\sigma^2))$（$n\ge1$），原题取 $X_0=0$。}
-令 $S_n=\sum_{j=1}^n Y_j$。
-(1) $S_n$ 二阶可积。展开平方并用独立性，
-$\E_n(S_{n+1}^2-(n+1)\sigma^2)=S_n^2+2S_n\cdot0+\sigma^2-(n+1)\sigma^2=X_n$。适应性显然，故为鞅。
-
-(2) 当 $\sigma>0$，由正态矩母函数
+\textbf{(1) 展开平方并扣除每步增加的二阶矩。} 令 $S_0=0$。由独立性和零均值，展开 $S_n^2$ 后所有交叉项期望为零，故 $\E S_n^2=n\sigma^2$，从而 $\E|X_n|\le 2n\sigma^2$。$X_n$ 是前 $n$ 个增量的函数，且
 \[
-\E\exp\{\mu Y_1/\sigma^2-\mu^2/(2\sigma^2)\}=1.
+\begin{aligned}
+ \E_n X_{n+1}
+ &=S_n^2+2S_n\E_nY_{n+1}+\E_nY_{n+1}^2-(n+1)\sigma^2\\
+ &=S_n^2+2S_n\cdot0+\sigma^2-(n+1)\sigma^2
+ =X_n.
+\end{aligned}
 \]
-各独立因子均值为 1，故乘积可积，且 $\E_nX_{n+1}=X_n$ 对 $n\ge1$ 成立。原书写 $X_0=0$，但 $\E X_1=1$，故从零时刻开始的命题需改为 $X_0=1$（空积）。此时上述等式对 $n=0$ 也成立。
+这对 $n=0$ 也成立，故 $X$ 为鞅。
+
+\textbf{(2) 将指数过程写成均值为一的因子的乘积。} 假设 $\sigma>0$。由 $\E e^{tY_k}=e^{t^2\sigma^2/2}$，代入 $t=\mu/\sigma^2$ 得
+\[
+ D_k=\exp\!\left(\frac{\mu Y_k}{\sigma^2}-\frac{\mu^2}{2\sigma^2}\right),
+ \qquad \E D_k=e^{-\mu^2/(2\sigma^2)}e^{\mu^2/(2\sigma^2)}=1.
+\]
+对 $n\ge1$，$X_n=\prod_{k=1}^n D_k$ 适应且由独立性有 $\E|X_n|=1$。因 $D_{n+1}$ 独立于 $\mathcal F_n$，$\E_n X_{n+1}=X_n\E D_{n+1}=X_n$。首步却有 $\E_0X_1=1$，所以原题的 $X_0=0$ 只能得到从 $n=1$ 起的鞅。若要求从 $n=0$ 起即为鞅，须取空积 $X_0=1$。当 $\sigma=0$ 时题设指数公式含除以零。
 \q{4.3}{单边首达与双边退出的矩}
 \record{部分 HW10 单边均值与方差；相关 HW9，4.1}{相关 2020 小测 2 第 2(2)、2021 期末随机游走题 (2) 对称双边均值，2021 小测 2 第 3(2)(3) 双边退出概率}
 \problem{沿用 4.1，正整数 $a,b$，$T_b=\min\{n\ge1:X_n=b\}, T=\min\{n\ge0:X_n\in\{-a,b\}\}$。证 $\E T_b=b/(p-q)$，$\E T=\frac b{p-q}-\frac{a+b}{p-q}\frac{1-(p/q)^b}{1-(p/q)^{a+b}}$，$\V T_b=b[1-(p-q)^2]/(p-q)^3$。}
-沿用 4.1 的 $d,v,r$。先证单侧停时足够可积。取充分小的 $\theta>0$，由于 $\rho(\theta)=pe^{-\theta}+qe^\theta$ 在零处导数为 $-d<0$，有 $\rho(\theta)<1$。步长为单位，未达 $b$ 时仍低于 $b$，所以
-\[
-P(T_b>n)\le P(X_n<b)\le e^{\theta b}\rho(\theta)^n .
-\]
-因此 $T\le T_b$ 且两者具有所有正整数阶矩。它们均为首次命中停时。对 $H=T_b$ 或 $T$，先在 $H\wedge n$ 用有界停时定理。由 $|U_{H\wedge n}|\le2T_b$ 及 $|W_{H\wedge n}|\le4T_b^2+vT_b$，控制收敛得 $\E U_H=\E W_H=0$。
+沿用 4.1 的 $d=p-q$、$v=1-d^2$、$r=q/p$。先设 $q>0$。
 
-由 $X_{T_b}=b$ 得 $\E T_b=b/d$。又 $\E(b-dT_b)^2=v\E T_b$，左边等于 $d^2\V T_b$，故
+\textbf{第一步，证明停时有有限二阶矩。} 令 $\rho(\theta)=pe^{-\theta}+qe^\theta$。因为 $\rho(0)=1$ 且 $\rho'(0)=-d<0$，可选 $\theta>0$ 使 $\rho(\theta)<1$。每次只走一步，所以 $\{T_b>n\}$ 上必有 $X_n<b$。对 $e^{-\theta X_n}$ 用马尔可夫不等式，再按独立增量分解指数的期望，得到
 \[
- \V T_b=\frac{b[1-(p-q)^2]}{(p-q)^3}.
+ P(T_b>n)\le P(X_n<b)\le e^{\theta b}\E e^{-\theta X_n}
+ =e^{\theta b}\rho(\theta)^n .
 \]
-双边情形 $-a\le X_{T\wedge n}\le b$，故可对 $V$ 用有界收敛。设 $\alpha=P(X_T=-a)$，由 $1=\alpha r^{-a}+(1-\alpha)r^b$ 得
+该上界趋于零，且 $\E T_b^2=\sum_{n\ge0}(2n+1)P(T_b>n)<\infty$，其中用到 $k^2=\sum_{n=0}^{k-1}(2n+1)$。又 $T\le T_b$，故 $T$ 也有有限二阶矩。
+
+\textbf{第二步，在截断停时应用停时定理。} 取 $H=T_b$ 或 $H=T$。有限时刻的历史可以判定是否已命中边界，所以两者都是停时。对有界停时 $H\wedge n$，由 4.1 的鞅等式有 $\E U_{H\wedge n}=\E W_{H\wedge n}=0$。因 $|U_k|\le 2k$，
 \[
-\alpha=\frac{1-(p/q)^b}{1-(p/q)^{a+b}},\qquad
-\E T=\frac{\E X_T}d=\frac b{p-q}-\frac{a+b}{p-q}\frac{1-(p/q)^b}{1-(p/q)^{a+b}}.
+ |U_{H\wedge n}|\le 2T_b,\qquad |W_{H\wedge n}|\le 4T_b^2+vT_b .
 \]
-若 $q=0$ 则两停时恒等于 $b$，方差为零。
+两上界均可积，且 $H\wedge n$ 几乎必然最终等于 $H$，故控制收敛给出 $\E U_H=\E W_H=0$。
+
+\textbf{第三步，算单侧均值和方差。} 代入 $X_{T_b}=b$ 得
+\[
+ 0=\E U_{T_b}=b-d\E T_b,\qquad
+ 0=\E W_{T_b}=\E(b-dT_b)^2-v\E T_b.
+\]
+第一式给出 $\E T_b=b/d$。将 $b=d\E T_b$ 代入第二式，左边的平方期望等于 $d^2\V T_b$，所以
+\[
+ \V T_b=\frac{v\E T_b}{d^2}
+ =\frac{b[1-(p-q)^2]}{(p-q)^3}.
+\]
+
+\textbf{第四步，求双侧退出位置的概率和退出时间。} $X_{T\wedge n}$ 的取值在 $[-a,b]$ 内，故 $V_{T\wedge n}=r^{X_{T\wedge n}}$ 有统一常数上界 $r^{-a}$。对 $V$ 在 $T\wedge n$ 应用有界停时定理，再用有界收敛得 $\E r^{X_T}=V_0=1$。记 $\alpha=P(X_T=-a)$，则
+\[
+ 1=\alpha r^{-a}+(1-\alpha)r^{b},\qquad
+ \alpha=\frac{1-r^b}{r^{-a}-r^b}
+ =\frac{1-(p/q)^b}{1-(p/q)^{a+b}}.
+\]
+由 $\E U_T=0$，$d\E T=\E X_T=-a\alpha+b(1-\alpha)$，所以
+\[
+ \E T=\frac b{p-q}-\frac{a+b}{p-q}\frac{1-(p/q)^b}{1-(p/q)^{a+b}}.
+\]
+当 $q=0$ 时每步都向右，$T=T_b=b$，因此双侧均值为 $b$、单侧方差为零。双侧公式在 $q=0$ 处可按 $q\downarrow0$ 的极限理解。
 \q{4.4}{二阶条件预测中的鞅}
 \record{}{}
 \problem{设 $X_n$ 可积，$\E(X_{n+1}\mid X_0,\ldots,X_n)=\alpha X_n+\beta X_{n-1}$，$n>0$，$\alpha,\beta>0,\alpha+\beta=1$。令 $Y_0=X_0,Y_n=aX_n+X_{n-1}$（$n\ge1$），选择 $a$ 使 $Y$ 关于 $X$ 为鞅。}
-对 $n\ge1$ 展开得 $\E_nY_{n+1}=(a\alpha+1)X_n+a\beta X_{n-1}$。为使系数与 $aX_n+X_{n-1}$ 一致，取 $a=1/\beta$，因为 $\alpha+\beta=1$。线性组合适应、可积。
+\textbf{第一步，配平 $n\ge1$ 时的条件期望。} 令 $\mathcal F_n=\sigma(X_0,\ldots,X_n)$。每个 $Y_n$ 都是已观测变量的线性组合，所以适应且可积。按题给递推，
+\[
+ \E_nY_{n+1}=a(\alpha X_n+\beta X_{n-1})+X_n
+ =(a\alpha+1)X_n+a\beta X_{n-1}.
+\]
+减去 $Y_n$ 并用 $1-\alpha=\beta$，有
+\[
+ \E_nY_{n+1}-Y_n=(1-a\beta)(X_n-X_{n-1}).
+\]
+故取 $a=1/\beta$ 可对所有满足题设的过程消去差额。若某一步有 $P(X_n\ne X_{n-1})>0$，这一步也迫使 $a=1/\beta$。
 
-原书另指定 $Y_0=X_0$，这要求 $\E(Y_1\mid X_0)=X_0+a\E(X_1\mid X_0)=X_0$，还需 $\E(X_1\mid X_0)=0$。例如 $X_n\equiv1$ 满足递推，但上述取值在第一步失败。一般可从 $n=1$ 开始，或令 $Y_0=X_0+\beta^{-1}\E(X_1\mid X_0)$。
+\textbf{第二步，单独检查 $n=0$。} 题设递推从 $n=1$ 起，首步应直接计算
+\[
+ \E(Y_1\mid X_0)-Y_0=a\E(X_1\mid X_0).
+\]
+因此取上述 $a$ 且保留 $Y_0=X_0$ 时，还须 $\E(X_1\mid X_0)=0$。例如 $X_n\equiv1$ 满足题给递推，但 $Y_0=1$、$Y_1=1+1/\beta$，首步不满足鞅等式。在一般条件下，可从 $n=1$ 起使用该鞅，或取 $Y_0=X_0+\beta^{-1}\E(X_1\mid X_0)$。
 \q{4.5}{未来增量与过去正交}
 \record{相关 HW9，4.6 鞅差正交}{}
 \problem{设 $X$ 关于 $Y$ 为鞅。对正整数 $k\le l<m$，证明 $X_m-X_l$ 与 $X_k$ 不相关，即 $\E[(X_m-X_l)X_k]=0$。}
-设所涉及的乘积可积，例如 $X$ 二阶可积。因 $X_k$ 在 $\mathcal F_l$ 中已知，且 $\E_l X_m=X_l$，
-$\E[(X_m-X_l)X_k]=\E[X_k(\E_lX_m-X_l)]=0$。增量均值也为零，故协方差为零。
+\textbf{第一步，求未来增量在过去信息下的条件均值。} $\mathcal F_l$ 包含 $\mathcal F_k$，故 $X_k$ 在第 $l$ 步已知。将鞅等式从 $m-1$ 依次迭代到 $l$ 得 $\E(X_m\mid\mathcal F_l)=X_l$，从而
+\[
+ \E(X_m-X_l\mid\mathcal F_l)=0.
+\]
 
-仅要求一阶可积时乘积可能没有期望。例如取非负 $Z$ 满足 $\E Z<\infty,\E Z^2=\infty$，独立对称符号 $\epsilon$，令 $X_0=X_1=Z$，$X_n=Z(1+\epsilon)$（$n\ge2$）。这是鞅，但 $(X_2-X_1)X_1=\epsilon Z^2$ 的正负部分都不可积。
+\textbf{第二步，乘上已知的 $X_k$ 再取期望。} 假设乘积可积，例如 $X$ 二阶可积时可用柯西--施瓦茨不等式保证。于是由塔式法则，
+\[
+ \E[(X_m-X_l)X_k]
+ =\E\left[\E((X_m-X_l)X_k\mid\mathcal F_l)\right]
+ =\E[X_k\cdot0]=0.
+\]
+又有 $\E(X_m-X_l)=0$，所以协方差也是零。
+
+一阶可积足以定义鞅，但可能无法定义上式的期望。例如取非负 $Z$ 满足 $\E Z<\infty$、$\E Z^2=\infty$，并令 $\epsilon$ 为与 $Z$ 独立的等概率正负号。设 $X_0=X_1=Z$，$X_n=Z(1+\epsilon)$（$n\ge2$）。在第 1 步给定 $Z$，第二步的条件均值为 $Z$，其余各步取值不变，故这是鞅。取 $k=l=1,m=2$，乘积为 $\epsilon Z^2$，其正负部分的期望均为无穷。
 \q{4.6}{鞅差两两正交}
 \record{原题 HW9；相关 HW10，4.7}{}
 \problem{设 $X_n=\sum_{i=0}^n\xi_i$ 为鞅。证明任意 $i\ne j$ 均有 $\E(\xi_i\xi_j)=0$。}
-由部分和表示，$\xi_0=X_0$，$\xi_j=X_j-X_{j-1}$（$j\ge1$）。若 $i<j$，$\xi_i$ 在第 $j-1$ 步已知，故 $\E(\xi_i\xi_j)=\E[\xi_i\E_{j-1}\xi_j]=0$。交换下标即得另一种次序。与 4.5 一样需乘积可积，上题例中 $\xi_0\xi_2$ 即为反例。
+先将每一项写成鞅的增量。由 $X_n=\sum_{i=0}^n\xi_i$，
+\[
+ \xi_0=X_0,\qquad \xi_j=X_j-X_{j-1}\quad(j\ge1).
+\]
+所以 $\xi_i$ 是 $\mathcal F_i$ 可测的，而对 $j\ge1$ 有
+\[
+ \E_{j-1}\xi_j=\E_{j-1}X_j-X_{j-1}=0.
+\]
+设 $i<j$，并假定乘积 $\xi_i\xi_j$ 可积。由于 $\mathcal F_i\subseteq\mathcal F_{j-1}$，给定第 $j-1$ 步历史时可以提出 $\xi_i$，再取全期望即得
+\[
+ \E(\xi_i\xi_j)=\E[\xi_i\,\E_{j-1}\xi_j]=0.
+\]
+$i>j$ 时把较小下标的因子提出，结论相同。二阶可积时，各乘积由柯西--施瓦茨不等式保证可积。若仅知一阶可积，4.5 的例子中 $\xi_0=Z$、$\xi_2=\epsilon Z$，则 $\E(\xi_0\xi_2)$ 无定义。
 \q{4.7}{部分和除以项数的弱大数律}
 \record{原题 HW10；相关 HW9，4.6}{}
 \problem{若 $\sup_{n\ge1}\E X_n^2\le K<\infty$，且 $S_n=\sum_{j=1}^n X_j$ 为鞅，证明任意 $\varepsilon>0$ 均有 $P(|S_n/n|>\varepsilon)\to0$。}
-记二阶矩统一上界为 $K$。$X_1=S_1$，$j\ge2$ 时 $X_j=S_j-S_{j-1}$。由 4.6，$\E S_n^2=\sum_{j=1}^n\E X_j^2\le nK$。由马尔可夫不等式，
-$P(|S_n|/n>\varepsilon)\le \E S_n^2/(n^2\varepsilon^2)\le K/(n\varepsilon^2)\to0$。该估计还给出均方收敛。
+\textbf{第一步，按鞅差展开 $S_n^2$。} 有 $X_1=S_1$，且对 $j\ge2$ 有 $X_j=S_j-S_{j-1}$。由题设二阶矩上界，各乘积 $X_iX_j$ 可积。对 $1\le i<j$，$X_i$ 在第 $j-1$ 步已知，而 $\E_{j-1}X_j=\E_{j-1}S_j-S_{j-1}=0$，所以 $\E(X_iX_j)=0$。于是
+\[
+ \E S_n^2=\sum_{j=1}^n\E X_j^2+2\sum_{1\le i<j\le n}\E(X_iX_j)
+ =\sum_{j=1}^n\E X_j^2\le nK .
+\]
+
+\textbf{第二步，估计偏离概率。} 对非负变量 $(S_n/n)^2$ 应用马尔可夫不等式，得
+\[
+ P\!\left(\left|S_n/n\right|>\varepsilon\right)
+ =P\!\left((S_n/n)^2>\varepsilon^2\right)
+ \le\frac{\E S_n^2}{n^2\varepsilon^2}
+ \le\frac{K}{n\varepsilon^2}\longrightarrow0.
+\]
+这正是 $S_n/n$ 依概率收敛到零。上面的二阶矩上界也给出 $\E(S_n/n)^2\le K/n$，故同时有均方收敛。
 \q{4.8}{条件均匀分布下的乘积鞅}
 \record{}{}
 \problem{设 $Y_0$ 在 $(0,1)$ 上均匀，给定 $Y_n$ 时 $Y_{n+1}$ 在 $(1-Y_n,1]$ 上均匀。令 $X_0=Y_0$，$X_n=2^n\prod_{k=1}^n\frac{1-Y_k}{Y_{k-1}}$。题目要求证明 $X$ 关于 $Y$ 为鞅。}
-按给定过去的转移律仅依赖 $Y_n$ 理解题意。令 $D_{n+1}=2(1-Y_{n+1})/Y_n$。因给定历史后 $1-Y_{n+1}$ 在 $[0,Y_n)$ 均匀，$\E_nD_{n+1}=1$ 且 $0\le D_{n+1}\le2$，分母几乎必然为正。于是 $M_0=1,\ M_n=\prod_{j=1}^nD_j$ 适应可积，$\E_nM_{n+1}=M_n$。
+\textbf{第一步，求新乘子在给定历史下的均值。} 按转移律理解，给定 $\mathcal F_n=\sigma(Y_0,\ldots,Y_n)$ 后，$Y_{n+1}$ 在 $(1-Y_n,1]$ 上均匀。由初值和转移的取值范围，$0<Y_n\le1$ 几乎必然。令 $D_{n+1}=2(1-Y_{n+1})/Y_n$，则 $0\le D_{n+1}\le2$，且
+\[
+ \E_nD_{n+1}
+ =\frac{2}{Y_n^2}\int_{1-Y_n}^{1}(1-y)\,dy
+ =\frac{2}{Y_n^2}\cdot\frac{Y_n^2}{2}=1.
+\]
+这里用的是给定整个过去的转移律。若只指定给定 $Y_n$ 的条件分布，而允许完整历史进一步改变此分布，则上式的推导需要加上相应的马尔可夫假定。
 
-题给 $X_0=Y_0$，而 $X_1=D_1$ 满足 $\E_0X_1=1\ne Y_0$。保留原乘积可将初值改为 1。保留初值可将全过程写成 $X_n=Y_0M_n$，因 $Y_0$ 在零时已知，仍为鞅。
+\textbf{第二步，对乘积应用一步条件期望，并检查初值。} 取 $M_0=1$，$M_n=\prod_{k=1}^nD_k$。它适应且 $|M_n|\le2^n$，满足
+\[
+ \E_nM_{n+1}=M_n\E_nD_{n+1}=M_n.
+\]
+题给的 $X_n$ 对 $n\ge1$ 等于 $M_n$，首步有 $\E_0X_1=1$，而题给 $X_0=Y_0$ 几乎必然小于 1。把初值改为 1 就得到 $M_n$。若保留 $X_0=Y_0$，则可把后续各项改为 $Y_0M_n$，因为 $Y_0$ 在初始时已知，给定历史取期望时可提出。
 \q{4.9}{两种抽样方式下的二次函数}
 \record{相关 HW9，4.10(1) 转移条件均值}{}
 \problem{设马尔可夫链取值 $0,\ldots,N$，(1) 若 $p_{ij}=\binom Nj(i/N)^j(1-i/N)^{N-j}$，证明 $X_n$ 和 $V_n=X_n(N-X_n)/(1-N^{-1})^n$ 为鞅。(2) 若 $p_{ij}=\binom{2i}j\binom{2N-2i}{N-j}/\binom{2N}N$，求 $\lambda$ 使 $W_n=X_n(N-X_n)/\lambda^n$ 为鞅。}
-设 $N\ge2$，给定 $X_n=i$，记 $J=X_{n+1}$，$g(i)=i(N-i)$。两种抽样下 $\E_nJ=i$，所以 $X$ 是鞅，且 $\E_ng(J)=g(i)-\V(J\mid X_n=i)$。
+先设 $N\ge2$。给定 $\mathcal F_n$，写 $i=X_n$、$J=X_{n+1}$、$g(i)=i(N-i)$。马尔可夫性使 $J$ 的条件分布只依赖 $i$。两种抽样中每个位置抽中目标的概率均为 $i/N$，共抽 $N$ 次，故 $\E_nJ=N(i/N)=i$。由于 $X_n$ 有界，这已经证明 $X$ 为鞅。此外，
+\[
+ \E_ng(J)=N\E_nJ-\E_nJ^2
+ =Ni-\bigl(i^2+\V(J\mid X_n=i)\bigr)
+ =g(i)-\V(J\mid X_n=i).
+\]
 
-(1) 二项抽样方差为 $Ni/N\,(1-i/N)=g(i)/N$，故 $\E_ng(J)=(1-1/N)g(i)$，除以 $(1-1/N)^{n+1}$ 即得 $V$ 是鞅。
+\textbf{(1) 有放回抽样。} 二项分布 $\operatorname{Bin}(N,i/N)$ 的方差为
+\[
+ N\frac iN\left(1-\frac iN\right)=\frac{g(i)}N .
+\]
+于是 $\E_ng(J)=(1-1/N)g(i)$，除以 $(1-1/N)^{n+1}$ 得 $\E_nV_{n+1}=V_n$。固定 $n$ 时分子有界、分母为正常数，故 $V$ 适应且可积。
 
-(2) 从 $2N$ 个对象中不放回抽 $N$ 个，其中 $2i$ 个为目标。超几何方差为 $N(i/N)(1-i/N)N/(2N-1)=g(i)/(2N-1)$。故取 $\lambda=1-1/(2N-1)$，$\E_nW_{n+1}=W_n$。固定时刻各变量有界。若 $N=1$，$g$ 恒为零，应避免以零为底的归一化。
+\textbf{(2) 无放回抽样。} 令 $I_s$ 表示第 $s$ 次抽到目标，$u=i/N$。对任意不同的 $s,t$，
+\[
+ \E_n(I_s I_t)=\frac{2i}{2N}\frac{2i-1}{2N-1},
+ \qquad
+ \Cov(I_s,I_t\mid X_n=i)=-\frac{u(1-u)}{2N-1}.
+\]
+第二式由第一式减去 $u^2$ 得到。将 $J=\sum_{s=1}^N I_s$ 的平方展开，得到条件方差
+\[
+ \V(J\mid X_n=i)
+ =Nu(1-u)-N(N-1)\frac{u(1-u)}{2N-1}
+ =\frac{g(i)}{2N-1}.
+\]
+因此 $\E_n g(J)=[1-1/(2N-1)]g(i)$。取 $\lambda=1-1/(2N-1)$，即有 $\E_nW_{n+1}=W_n$，且 $W$ 在固定时刻有界。当初值只能落在吸收端点 $0,N$ 时，$g(X_n)$ 恒为零，任意非零的 $\lambda$ 均可。当 $N=1$ 时也是 $g$ 恒为零，第 (1) 问的分母从 $n=1$ 起为零，而第 (2) 问可任选非零的 $\lambda$。
 \q{4.10}{泊松转移链的最大值与灭绝}
 \record{部分 HW9 (1)}{相关 2020 期末五(2) 鞅收敛定理}
 \problem{非负整数状态的马尔可夫链满足 $p_{ij}=e^{-i}i^j/j!$。(1) 证明它为鞅。(2) 对正整数 $i,a$，证 $P(\max_{n\ge0}X_n\ge a\mid X_0=i)\le i/a$。(3) 证 $P(\lim_nX_n=0)=1$。}
-(1) 固定初值 $i$，$X_{n+1}\mid\mathcal F_n\sim\mathrm{Pois}(X_n)$，故 $\E_nX_{n+1}=X_n$，递推得 $\E X_n=i$。若初值随机，鞅结论取可积初值。
+\textbf{(1) 验证鞅等式和可积性。} 从 $X_0=i$ 出发，给定 $\mathcal F_n$ 后 $X_{n+1}$ 服从参数为 $X_n$ 的泊松分布。若 $X_n=j>0$，则一步条件均值为
+\[
+ \sum_{k\ge1} k e^{-j}\frac{j^k}{k!}
+ =je^{-j}\sum_{\ell\ge0}\frac{j^\ell}{\ell!}=j.
+\]
+$j=0$ 时下一步恒为零。因此 $\E_nX_{n+1}=X_n$，由非负性和塔式法则递推得 $\E X_n=i<\infty$。链对自己的历史适应，所以是鞅。初值若为随机变量，只要 $\E X_0<\infty$，上述推导保持成立。
 
-(2) 令 $T=\inf\{n\ge0:X_n\ge a\}$，这里允许从下方一步跳过 $a$。对有界停时 $T\wedge m$，非负性给出 $i=\E_iX_{T\wedge m}\ge aP_i(T\le m)$。令 $m\uparrow\infty$ 得 $P_i(\sup_nX_n\ge a)\le i/a$。
+\textbf{(2) 以首次达到或超过 $a$ 的时刻停下。} 记 $P_i,\E_i$ 为从状态 $i$ 出发时的概率和期望。令 $T=\inf\{n\ge0:X_n\ge a\}$。$\{T\le m\}$ 由前 $m$ 步判定，且链可能直接跳到 $a$ 以上。对有界停时 $T\wedge m$，
+\[
+ i=\E_i X_{T\wedge m}
+ \ge \E_i[X_{T\wedge m}\ind_{\{T\le m\}}]
+ \ge aP_i(T\le m).
+\]
+第一处不等式用到非负性，第二处用到越界时停下的值至少为 $a$。令 $m\to\infty$，由事件递增得到 $P_i(T<\infty)\le i/a$，即所求。
 
-(3) 非负鞅收敛定理给出有限的几乎处处极限。整数序列若有有限极限，则最终恒定。对任一 $j>0$，从 $j$ 连续停留 $k$ 步的概率为 $(e^{-j}j^j/j!)^k\to0$。对所有可能的开始时刻与正整数 $j$ 取可数并，最终恒为正数的概率为零。故极限为零，且零吸收。对任意初始分布可按初值混合此结论。
+\textbf{(3) 排除极限为正整数。} 从固定 $i$ 出发，由非负鞅收敛定理，$X_n$ 几乎必然收敛到有限极限。一个收敛的整数序列最终恒定，因为极限附近长度小于 1 的区间至多容纳一个整数。对任意确定的 $m\ge0$ 和 $j>0$，马尔可夫性给出
+\[
+ P_i(X_m=j,X_{m+1}=j,\ldots,X_{m+k}=j)
+ =P_i(X_m=j)(p_{jj})^k .
+\]
+$p_{jj}<1$，因为从 $j>0$ 出发下一步取零的概率为 $e^{-j}>0$。令 $k\to\infty$，上式趋于零，所以从时刻 $m$ 起恒等于 $j$ 的概率为零。对所有 $m$ 和 $j>0$ 取可数并，可知最终恒定的状态只能是 0。于是 $P_i(\lim_n X_n=0)=1$。最后按 $X_0$ 的分布取加权平均，可将灭绝结论推广到任意初始分布。
 \q{4.11}{泊松增量链的三个补偿过程}
 \record{相关 HW9，4.1(1)、4.10(1)}{相关 2020 小测 2 第 2(1) 不同步长的补偿鞅}
 \problem{非负整数状态的马尔可夫链满足 $p_{ij}=1/[e(j-i)!]$（$j\ge i$）。证明 $Y_n=X_n-n,\ U_n=Y_n^2-n,\ V_n=\exp(X_n-n(e-1))$ 都为鞅。}
-固定初值时，$\Delta=X_{n+1}-X_n$ 给定历史服从 $\mathrm{Pois}(1)$，所以 $\E_n(\Delta-1)=0,\ \E_n(\Delta-1)^2=1,\ \E_ne^\Delta=e^{e-1}$。由 $Y_{n+1}=Y_n+\Delta-1$ 可得
+先固定 $X_0=i$。记 $\Delta_{n+1}=X_{n+1}-X_n$。给定历史，$\Delta_{n+1}$ 在 $k=0,1,\ldots$ 取值的概率为 $e^{-1}/k!$，即服从 $\operatorname{Pois}(1)$。因此
 \[
-\E_nY_{n+1}=Y_n,\quad \E_n(Y_{n+1}^2-n-1)=Y_n^2-n,\quad
-\E_n V_{n+1}=V_ne^{-(e-1)}\E_ne^\Delta=V_n .
+ \E_n(\Delta_{n+1}-1)=0,\qquad
+ \E_n(\Delta_{n+1}-1)^2=1,\qquad
+ \E_ne^{\Delta_{n+1}}=e^{-1}\sum_{k\ge0}\frac{e^k}{k!}=e^{e-1}.
 \]
-三者适应且由泊松矩母函数可积。对随机初值，$\E e^{X_0}<\infty$ 足以保证三者同时可积。
+三个过程都取决于当前状态和时刻，故适应。固定 $n$ 时，$X_n=i+\sum_{k=1}^n\Delta_k$ 有有限二阶矩，因为每个增量有有限二阶矩。又由非负性和逐步条件期望，$\E e^{X_n}=e^i e^{n(e-1)}$，所以三者均可积。
+
+\textbf{线性补偿。} $Y_{n+1}=Y_n+(\Delta_{n+1}-1)$，故 $\E_nY_{n+1}=Y_n$。
+
+\textbf{平方补偿。} 对上式平方，在给定历史后交叉项均值为零，余下新增平方的均值为 1。于是
+\[
+ \E_nU_{n+1}
+ =Y_n^2+2Y_n\E_n(\Delta_{n+1}-1)+\E_n(\Delta_{n+1}-1)^2-(n+1)
+ =Y_n^2-n=U_n.
+\]
+
+\textbf{指数补偿。} 将新一步的因子分离出来，
+\[
+ \E_nV_{n+1}
+ =V_n e^{-(e-1)}\E_ne^{\Delta_{n+1}}
+ =V_n .
+\]
+若 $X_0$ 随机且 $\E e^{X_0}<\infty$，则初值同时具有有限二阶矩，上述可积性及条件期望计算也成立。
 \q{4.12}{累计条件漂移}
 \record{原题 HW9}{}
 \problem{设 $X_n$ 是下鞅，$U_1=0$，$U_n=\sum_{i=2}^n[\E(X_i\mid X_1,\ldots,X_{i-1})-X_{i-1}]$。证明 $U_n\ge U_{n-1}$。}
-对 $n\ge2$，$U_n-U_{n-1}=\E_{n-1}X_n-X_{n-1}\ge0$，最后一步是下鞅定义。对可数个 $n$ 同时成立的事件概率为 1，故 $U$ 几乎处处单调不减。
+令 $\mathcal F_{i-1}=\sigma(X_1,\ldots,X_{i-1})$。如果下鞅性质相对于更大的历史成立，对该不等式再给定 $\mathcal F_{i-1}$ 取条件期望，由塔式法则和保序性，同样有 $\E(X_i\mid\mathcal F_{i-1})\ge X_{i-1}$。
+
+对 $n\ge2$，将 $U_n$ 与 $U_{n-1}$ 的求和逐项相减。两式都含有从 $i=2$ 到 $n-1$ 的相同项，剩下的正好是第 $n$ 步的条件漂移，其中 $n=2$ 时将前一和视为空和：
+\[
+ U_n-U_{n-1}
+ =\E(X_n\mid X_1,\ldots,X_{n-1})-X_{n-1}\ge0
+ \quad\text{几乎必然}.
+\]
+每个 $n$ 对应的例外事件都具有零概率，它们的可数并仍具有零概率，所以整条序列几乎必然满足 $U_1\le U_2\le\cdots$。
 \q{4.13}{时空调和函数产生鞅}
 \record{相关 HW9，4.10(1) 取恒等函数}{相关 2021 小测 2 第 3(1) 调和函数构造鞅}
 \problem{设非负整数状态的马尔可夫链有 $m$ 步转移概率 $p_{ik}^{(m)}$。若对各 $i,n,m$，$u(i,n)=\sum_{k\ge0}u(k,n+m)p_{ik}^{(m)}$，证明 $U_n=u(X_n,n)$ 关于 $X$ 为鞅。}
-按题意关系对所有步长 $m\ge1$ 成立。固定初始状态 $i$，若题中期望按有限可积意义理解，则 $\E_i|U_n|=\sum_kp_{ik}^{(n)}|u(k,n)|<\infty$。由马尔可夫性
+固定初始状态 $X_0=i$，记 $\mathcal F_n=\sigma(X_0,\ldots,X_n)$。因为 $U_n=u(X_n,n)$ 是 $X_n$ 的函数，所以 $U_n$ 对 $\mathcal F_n$ 可测。
+
+\textbf{第一步，检查可积性。} 按有限期望理解题中的转移概率求和。把题设中的起始时刻取为 $0$，步长取为 $n$，可知当 $n\ge1$ 时
 \[
- \E_nU_{n+m}=\sum_k p_{X_nk}^{(m)}u(k,n+m)=u(X_n,n)=U_n .
+ \E_i|U_n|=\sum_{k\ge0}|u(k,n)|p_{ik}^{(n)}<\infty.
 \]
-$U_n$ 适应，故为鞅。若初值为随机变量，还需对其分布平均后仍可积，例如 $u$ 有界时自动满足。
+$n=0$ 时，$U_0=u(i,0)$ 为有限常数。若初始状态有分布 $\mu$，还需 $\sum_i\mu(i)\E_i|U_n|<\infty$ 对每个 $n$ 成立。
+
+\textbf{第二步，计算给定过去的未来期望。} 由马尔可夫性，
+\[
+ P(X_{n+m}=k\mid\mathcal F_n)=p_{X_nk}^{(m)}.
+\]
+将 $U_{n+m}$ 按 $X_{n+m}$ 的取值分解，再在题设等式中把 $i$ 取为当前状态 $X_n$，得到
+\[
+ \E(U_{n+m}\mid\mathcal F_n)
+ =\sum_{k\ge0}u(k,n+m)p_{X_nk}^{(m)}
+ =u(X_n,n)=U_n.
+\]
+特别取 $m=1$，便得到鞅的条件期望等式。结合适应性和可积性，$U$ 是鞅。
 \q{4.14}{两个鞅的乘积矩}
 \record{相关 HW9，4.6；HW10，4.7 正交展开}{}
 \problem{设 $U,V$ 为关于同一历史的二阶可积鞅，$U_0=V_0=0$。记 $\Delta U_k=U_k-U_{k-1}$，$\Delta V_k$ 同理，证 $\E(U_nV_n)=\sum_{k=1}^n\E(\Delta U_k\Delta V_k)$ 以及 $\E U_n^2=\sum_{k=1}^n\E[(\Delta U_k)^2]$。}
-记 $\Delta U_k=U_k-U_{k-1}$，$\Delta V_k$ 同理。二阶可积保证乘积可积。若 $i<j$，则 $\E[\Delta U_i\Delta V_j]=\E[\Delta U_i\E_{j-1}\Delta V_j]=0$，$i>j$ 时交换两个鞅。因初值都为零，展开两重和仅剩对角项：
+记共同的滤过为 $(\mathcal F_k)$。由鞅性质及 $U_{k-1},V_{k-1}$ 的可测性，
 \[
-\E(U_nV_n)=\sum_{k=1}^n\E(\Delta U_k\Delta V_k).
+ \E(\Delta U_k\mid\mathcal F_{k-1})=0,
+ \qquad \E(\Delta V_k\mid\mathcal F_{k-1})=0.
 \]
-取 $V=U$ 即得 $\E U_n^2=\sum_{k=1}^n\E(\Delta U_k)^2$，此处每项为增量平方的期望。
+增量二阶可积，因此每个乘积 $\Delta U_i\Delta V_j$ 都由 Cauchy--Schwarz 不等式保证可积。
+
+\textbf{第一步，计算不同时刻的交叉项。} 当 $i<j$ 时，$\Delta U_i$ 已由 $\mathcal F_{j-1}$ 决定。由塔式法则，
+\[
+ \E(\Delta U_i\Delta V_j)
+ =\E\!\left[\Delta U_i\,\E(\Delta V_j\mid\mathcal F_{j-1})\right]=0 .
+\]
+当 $i>j$ 时，$\Delta V_j$ 对 $\mathcal F_{i-1}$ 可测，同理
+$\E(\Delta U_i\Delta V_j)
+=\E[\Delta V_j\,\E(\Delta U_i\mid\mathcal F_{i-1})]=0$。
+
+\textbf{第二步，展开乘积。} 初值为零，所以
+$U_n=\sum_{i=1}^n\Delta U_i$，$V_n=\sum_{j=1}^n\Delta V_j$。展开并取期望后，只保留同一时刻的项，
+\[
+ \boxed{\E(U_nV_n)=\sum_{i=1}^n\sum_{j=1}^n\E(\Delta U_i\Delta V_j)
+ =\sum_{k=1}^n\E(\Delta U_k\Delta V_k).}
+\]
+令 $V=U$，便得 $\boxed{\E U_n^2=\sum_{k=1}^n\E[(\Delta U_k)^2]}$。
 \q{4.15}{绝对最大值的期望上界}
 \record{原题 HW11}{}
 \problem{设 $X$ 是鞅，某 $\alpha>1$ 下对各 $n$ 有 $\E|X_n|^\alpha<\infty$。证明 $\E\max_{0\le k\le n}|X_k|\le\alpha(\E|X_n|^\alpha)^{1/\alpha}/(\alpha-1)$。}
-令 $M_n=\max_{0\le k\le n}|X_k|$，$A=(\E|X_n|^\alpha)^{1/\alpha}$。由条件 Jensen 不等式，$|X_k|^\alpha$ 是非负下鞅。首次超过 $t$ 时其值大于 $t^\alpha$，按首次越界时刻分解再用下鞅性质，得
+令 $M_n=\max_{0\le k\le n}|X_k|$，$Y_k=|X_k|^\alpha$，并记
+$A=(\E|X_n|^\alpha)^{1/\alpha}$。函数 $x\mapsto |x|^\alpha$ 凸，故由条件 Jensen 不等式及鞅性质，
 \[
- t^\alpha P(M_n>t)\le\E[|X_n|^\alpha\ind_{\{M_n>t\}}]\le A^\alpha .
+ \E(Y_{k+1}\mid\mathcal F_k)\ge
+ |\E(X_{k+1}\mid\mathcal F_k)|^\alpha=Y_k.
 \]
-若 $A=0$，各 $X_k=\E_k X_n=0$。否则在两种上界 $1$ 与 $(A/t)^\alpha$ 的交点处分段，
+
+\textbf{第一步，按首次越界时刻分解。} 对 $t>0$ 定义
+$T=\inf\{k\ge0:|X_k|>t\}$，空集的下确界取 $\infty$。
+在 $\{T=k\}$ 上 $Y_k>t^\alpha$，且该事件属于 $\mathcal F_k$。
+反复使用下鞅条件及塔式法则得到 $\E(Y_n\mid\mathcal F_k)\ge Y_k$，所以
 \[
- \E M_n=\int_0^\infty P(M_n>t)\,dt\le A+\int_A^\infty A^\alpha t^{-\alpha}dt
- =\frac{\alpha}{\alpha-1}(\E|X_n|^\alpha)^{1/\alpha}.
+ \begin{aligned}
+ t^\alpha P(M_n>t)
+ &\le\sum_{k=0}^n\E[Y_k\ind_{\{T=k\}}]\\
+ &\le\sum_{k=0}^n\E[Y_n\ind_{\{T=k\}}]
+ =\E[Y_n\ind_{\{M_n>t\}}]\le A^\alpha.
+ \end{aligned}
+\]
+
+\textbf{第二步，积分得到期望。} 若 $A=0$，则 $X_n=0$ 几乎必然，且每个 $k\le n$ 都有
+$X_k=\E(X_n\mid\mathcal F_k)=0$。若 $A>0$，由
+$M_n=\int_0^\infty\ind_{\{M_n>t\}}\,dt$ 及 Tonelli 定理，
+\[
+ \E M_n\le\int_0^A 1\,dt+\int_A^\infty A^\alpha t^{-\alpha}\,dt
+ =A+\frac{A}{\alpha-1}
+ =\boxed{\frac{\alpha}{\alpha-1}(\E|X_n|^\alpha)^{1/\alpha}} .
 \]
 \q{4.16}{非负上鞅的最大不等式}
 \record{相关 HW11，4.15 最大不等式}{}
 \problem{设 $X$ 是非负上鞅。对 $\lambda>0$ 证明 $\lambda P(\max_{0\le k\le n}X_k\ge\lambda)\le\E X_0$。}
-取 $T=\inf\{k\ge0:X_k\ge\lambda\}$，这是停时，因为 $\{T\le n\}=\{\max_{0\le k\le n}X_k\ge\lambda\}$。对有界停时 $T\wedge n$，上鞅给出 $\E X_0\ge\E X_{T\wedge n}$。在 $\{T\le n\}$ 上停止值至少为 $\lambda$，其余路径取值非负，故 $\lambda P(T\le n)\le\E X_0$。
+设 $T=\inf\{k\ge0:X_k\ge\lambda\}$，若始终未越界则取 $T=\infty$。因为
+\[
+ \{T\le k\}=\bigcup_{j=0}^k\{X_j\ge\lambda\}\in\mathcal F_k,
+\]
+所以 $T$ 是停时。用 $T\wedge n$ 截止观察，有逐路径分解
+\[
+ X_{T\wedge n}=X_0+\sum_{k=1}^n
+       \ind_{\{T\ge k\}}(X_k-X_{k-1}).
+\]
+指标 $\ind_{\{T\ge k\}}$ 由时刻 $k-1$ 的历史决定，因此
+\[
+ \E[\ind_{\{T\ge k\}}(X_k-X_{k-1})]
+ =\E[\ind_{\{T\ge k\}}\E(X_k-X_{k-1}\mid\mathcal F_{k-1})]\le0.
+\]
+求和得 $\E X_{T\wedge n}\le\E X_0$。在 $\{T\le n\}$ 上，$X_{T\wedge n}=X_T\ge\lambda$，其余路径上 $X_{T\wedge n}=X_n\ge0$。于是
+\[
+ \boxed{\lambda P\!\left(\max_{0\le k\le n}X_k\ge\lambda\right)
+ =\lambda P(T\le n)\le\E X_{T\wedge n}\le\E X_0.}
+\]
 \q{4.17}{下鞅始终低于负阈值的概率}
 \record{相关 HW9，4.23 正部}{}
 \problem{设 $X$ 为下鞅。对 $\lambda>0$ 证明 $\lambda P(\max_{0\le k\le n}X_k<-\lambda)\le\E X_n^+-\E X_0$。}
-设 $A=\{\max_{0\le k\le n}X_k<-\lambda\}$。在 $A$ 上 $X_n<-\lambda$，故逐点有 $X_n\le X_n^+-\lambda\ind_A$。取期望并用 $\E X_0\le\E X_n$ 得
-$\lambda P(A)\le\E X_n^+-\E X_0$。若 $\E X_0=-\infty$，右端为无穷，结论直接成立。
+设 $A=\{\max_{0\le k\le n}X_k<-\lambda\}$，并写 $X_n^+=\max(X_n,0)$。
+由于 $A$ 要求每个观察时刻都低于阈值，特别有 $X_n<-\lambda$。
+因此在 $A$ 上 $X_n^+=0$，从而 $X_n^+-X_n>\lambda$。在 $A^c$ 上也总有 $X_n^+-X_n\ge0$。合并两种情形，
+\[
+ X_n^+-X_n\ge\lambda\ind_A .
+\]
+另一方面，由下鞅性质与塔式法则，对各 $k$ 有
+\[
+ \E X_{k+1}=\E[\E(X_{k+1}\mid\mathcal F_k)]\ge\E X_k,
+\]
+所以 $\E X_n\ge\E X_0$。对前面的逐点不等式取期望，得到
+\[
+ \boxed{\lambda P(A)\le\E X_n^+-\E X_n\le\E X_n^+-\E X_0.}
+\]
 \q{4.18}{平移平方与单侧最大值界}
 \record{相关 HW11，4.15 最大不等式}{}
 \problem{设 $X_n$ 为零均值、二阶可积鞅，证明对任意 $\lambda>0$ 有 $P(\max_{0\le k\le n}X_k>\lambda)\le\E X_n^2/(\E X_n^2+\lambda^2)$。}
-取 $c>0$，条件 Jensen 不等式使 $(X_k+c)^2$ 成为非负下鞅。若有 $X_k>\lambda$，必有 $(X_k+c)^2>(\lambda+c)^2$。记 $v=\E X_n^2$，由最大不等式与零均值，
+设 $v=\E X_n^2$。对于任意常数 $c\ge0$，由条件 Jensen 不等式，
 \[
- P(\max_{0\le k\le n}X_k>\lambda)
- \le\frac{\E(X_n+c)^2}{(\lambda+c)^2}
+ \E[(X_{k+1}+c)^2\mid\mathcal F_k]
+ \ge(\E[X_{k+1}+c\mid\mathcal F_k])^2=(X_k+c)^2.
+\]
+因此 $Y_k=(X_k+c)^2$ 是非负下鞅。若 $X_k>\lambda$，则
+$X_k+c>\lambda+c>0$，故 $Y_k>(\lambda+c)^2$。应用 4.15 证明中对非负下鞅的首次越界估计，并代入 $\E X_n=0$，
+\[
+ P\!\left(\max_{0\le k\le n}X_k>\lambda\right)
+ \le\frac{\E Y_n}{(\lambda+c)^2}
+ =\frac{\E X_n^2+2c\,\E X_n+c^2}{(\lambda+c)^2}
  =\frac{v+c^2}{(\lambda+c)^2}.
 \]
-右端导数为 $2(c\lambda-v)/(\lambda+c)^3$。若 $v>0$ 取 $c=v/\lambda$，得上界 $v/(v+\lambda^2)$。若 $v=0$ 则令 $c\downarrow0$。
+为使上界最小，对右端求导，
+\[
+ \frac{d}{dc}\frac{v+c^2}{(\lambda+c)^2}
+ =\frac{2(c\lambda-v)}{(\lambda+c)^3}.
+\]
+当 $v>0$ 时，导数在 $c=v/\lambda$ 前为负，之后为正。当 $v=0$ 时，最小值在 $c=0$ 取得。因此两种情形均可代入 $c=v/\lambda$，得到
+\[
+ \boxed{P\!\left(\max_{0\le k\le n}X_k>\lambda\right)
+ \le\frac{v+v^2/\lambda^2}{(\lambda+v/\lambda)^2}
+ =\frac{v}{v+\lambda^2}.}
+\]
 \q{4.19}{指数上鞅控制无限期越界}
 \record{相关 HW12，5.12 指数鞅越界}{相关 2020 期末七 连续时间指数鞅停时}
 \problem{固定 $\lambda>0$，对 $n\ge1$ 有 $\E(e^{\lambda X_{n+1}}\mid X_1,\ldots,X_n)\le1$。设 $S_0=0,S_n=\sum_{k=1}^nX_k$。题目要求对 $x\le l$ 证明 $P(\sup_{n\ge0}(x+S_n)>l)\le e^{-\lambda(l-x)}$。}
-先将首步条件 $\E e^{\lambda X_1}\le1$ 包含在内。令 $Z_n=\exp\{\lambda(x+S_n-l)\}$，则 $\E_n Z_{n+1}=Z_n\E_n e^{\lambda X_{n+1}}\le Z_n$，由非负性递推可积。越界时 $Z$ 超过 1。由 4.16，
-\[
-P\!\left(\max_{0\le k\le n}(x+S_k)>l\right)\le \E Z_0=e^{-\lambda(l-x)}.
-\]
-令 $n\uparrow\infty$，左边事件递增到 $\{\sup_{k\ge0}(x+S_k)>l\}$，得到所求。
+\textbf{题设需要首步条件。} 取任意 $x<l$，设 $X_1=l-x+1$，且 $X_k=0$ 对所有 $k\ge2$ 成立。则题设对各 $n\ge1$ 的条件期望都等于 $1$，但 $x+S_1=l+1$，越界概率为 $1$，而 $e^{-\lambda(l-x)}<1$。因此原命题在 $x<l$ 时须补充 $\E e^{\lambda X_1}\le1$。若 $x=l$，上界为 $1$，结论直接成立。
 
-原式仅写 $n\ge1$，遗漏对 $X_1$ 的限制。若 $x<l$，取 $X_1=l-x+1$，其后全为零，则后续条件成立，越界概率却为 1。因此需要补上首步条件，或将条件从 $n=0$ 开始规定。
+\textbf{第一步，构造非负上鞅。} 设补充条件成立，令 $\mathcal F_n=\sigma(X_1,\ldots,X_n)$，$\mathcal F_0$ 为平凡域。取
+$Z_n=e^{\lambda(x+S_n-l)}$。由 $S_{n+1}=S_n+X_{n+1}$，对每个 $n\ge0$ 有
+\[
+ \E(Z_{n+1}\mid\mathcal F_n)
+ =Z_n\E(e^{\lambda X_{n+1}}\mid\mathcal F_n)\le Z_n.
+\]
+这里非负条件期望可先按扩展意义取。再取期望并从常数 $Z_0=e^{-\lambda(l-x)}$ 递推，得每个 $Z_n$ 可积。
+
+\textbf{第二步，先控制有限期，再取极限。} 对固定 $N$，若某个 $k\le N$ 满足 $x+S_k>l$，就有 $Z_k>1$。于是 4.16 给出
+\[
+ P\!\left(\max_{0\le k\le N}(x+S_k)>l\right)
+ \le P\!\left(\max_{0\le k\le N}Z_k\ge1\right)
+ \le \E Z_0=e^{-\lambda(l-x)}.
+\]
+左侧事件随 $N$ 递增，其并集是 $\{\sup_{k\ge0}(x+S_k)>l\}$。由概率的下连续性，得到所求的不等式。
 \q{4.20}{有界负漂移给出的显式越界界限}
 \record{相关 HW12，5.12 越界概率}{}
 \problem{设 $|X|\le\varepsilon$ 几乎必然且 $\E X\le-\rho\varepsilon$，$\rho,\varepsilon>0$。证明取 $\lambda=\varepsilon^{-1}\log[(1+\rho)/(1-\rho)]$ 时 $\E e^{\lambda X}\le1$。若每个 $X_{n+1}$ 给定过去后满足同样的界与条件均值限制，用 4.19 给出 $x<l$ 时 $P(\sup_{n\ge0}(x+S_n)>l)$ 的上界。}
-先设 $0<\rho<1$。对 $-\varepsilon\le y\le\varepsilon$，凸函数位于端点连线之下，故
+先设 $0<\rho<1$。对每个 $y\in[-\varepsilon,\varepsilon]$，把 $y$ 写成两个端点的凸组合，
 \[
-e^{\lambda y}\le
-\frac{\varepsilon+y}{2\varepsilon}e^{\lambda\varepsilon}
-+\frac{\varepsilon-y}{2\varepsilon}e^{-\lambda\varepsilon}.
+ y=\frac{\varepsilon+y}{2\varepsilon}\,\varepsilon
+   +\frac{\varepsilon-y}{2\varepsilon}(-\varepsilon).
 \]
-右边随 $y$ 增大。取期望，代入 $\E X\le-\rho\varepsilon$ 及 $e^{\lambda\varepsilon}=(1+\rho)/(1-\rho)$，得
+由指数函数的凸性，
 \[
-\E e^{\lambda X}\le
-\frac{1-\rho}2\frac{1+\rho}{1-\rho}+
-\frac{1+\rho}2\frac{1-\rho}{1+\rho}=1.
+ e^{\lambda y}
+ \le\frac{e^{\lambda\varepsilon}+e^{-\lambda\varepsilon}}2
+ +\frac{e^{\lambda\varepsilon}-e^{-\lambda\varepsilon}}{2\varepsilon}y.
 \]
-对每步给定过去作同样估计，含首步的无条件估计，再用 4.19，得
+右边 $y$ 的系数为正，因此取期望时，可将 $\E X$ 用上界 $-\rho\varepsilon$ 代入。对题设的 $\lambda$，
 \[
- P\!\left(\sup_{n\ge0}(x+S_n)>l\right)
- \le\left(\frac{1-\rho}{1+\rho}\right)^{(l-x)/\varepsilon},\quad x<l .
+ \E e^{\lambda X}
+ \le\frac{1-\rho}{2}e^{\lambda\varepsilon}
+    +\frac{1+\rho}{2}e^{-\lambda\varepsilon}
+ =\frac{1-\rho}{2}\frac{1+\rho}{1-\rho}
+    +\frac{1+\rho}{2}\frac{1-\rho}{1+\rho}=1 .
 \]
-$\rho=1$ 时每步只能取 $-\varepsilon$，越界概率为零。$\rho>1$ 与题给取值范围矛盾。
+
+\textbf{逐步估计越界概率。} 对 $X_{n+1}$ 的同一个逐点不等式给定 $\mathcal F_n$ 取期望，代入
+$\E(X_{n+1}\mid\mathcal F_n)\le-\rho\varepsilon$，可得
+$\E(e^{\lambda X_{n+1}}\mid\mathcal F_n)\le1$。$\mathcal F_0$ 取平凡域，首步同样满足这个估计。故由 4.19，
+\[
+ \boxed{P\!\left(\sup_{n\ge0}(x+S_n)>l\right)
+ \le e^{-\lambda(l-x)}
+ =\left(\frac{1-\rho}{1+\rho}\right)^{(l-x)/\varepsilon},\qquad x<l.}
+\]
+若 $\rho=1$，则 $X+\varepsilon\ge0$ 且其期望至多为零，所以 $X=-\varepsilon$ 几乎必然。对每步取全期望可得同样结论，此时 $S_n=-n\varepsilon$，越界概率为零。若 $\rho>1$，则 $\E X\ge-\varepsilon$ 与题设均值上界矛盾。
 \q{4.21}{鞅差的加权强大数律}
 \record{相关 HW10，4.7 弱大数律}{相关 2020 小测 1 第 3(2)、2021 小测 1 第 4(2) 泊松强大数律}
 \problem{设 $\E X_n=0,\E X_n^2<\infty$，$S_n=\sum_{k=1}^nX_k$ 关于 $X$ 为鞅。若 $0<b_n\le b_{n+1}$，$b_n\to\infty$ 且 $\sum_{n\ge1}\E X_n^2/b_n^2<\infty$，证明 $S_n/b_n\to0$ 几乎必然。}
-由 $S_n$ 是鞅和 $\E X_1=0$，得 $\E_{k-1}X_k=0$（$\mathcal F_0$ 取平凡域）。所以 $M_n=\sum_{k=1}^n X_k/b_k$ 是鞅。由正交性，
+设 $\mathcal F_n=\sigma(X_1,\ldots,X_n)$，$\mathcal F_0$ 为平凡域。
+由鞅性质，$\E(X_k\mid\mathcal F_{k-1})=\E(S_k-S_{k-1}\mid\mathcal F_{k-1})=0$，首步由 $\E X_1=0$ 得到。
+
+\textbf{第一步，证明加权级数收敛。} 令 $M_0=0$，
+$M_n=\sum_{k=1}^n X_k/b_k$。其增量为 $X_k/b_k$，给定 $\mathcal F_{k-1}$ 的条件期望为零，故 $M$ 是二阶可积鞅。由 4.14，
 \[
- \sup_n\E M_n^2=\sum_{k\ge1}\frac{\E X_k^2}{b_k^2}<\infty .
+ \E M_n^2=\sum_{k=1}^n\frac{\E X_k^2}{b_k^2}
+ \le\sum_{k\ge1}\frac{\E X_k^2}{b_k^2}<\infty.
 \]
-由二阶有界鞅收敛定理，$M_n\to M$ 几乎处处，$M$ 有限。逐路径作分部求和，设 $M_0=0$，
+这个上界与 $n$ 无关，所以二阶有界鞅收敛定理给出 $M_n\to M$ 几乎必然，其中 $M$ 有限。
+
+\textbf{第二步，用分部求和还原 $S_n/b_n$。} 固定一条 $M_n\to M$ 的路径。利用 $X_k=b_k(M_k-M_{k-1})$，将两列和错开一项相减，
 \[
- \frac{S_n}{b_n}=\frac1{b_n}\sum_{k=1}^n b_k(M_k-M_{k-1})
+ \frac{S_n}{b_n}
  =M_n-\frac1{b_n}\sum_{k=1}^{n-1}(b_{k+1}-b_k)M_k.
 \]
-右侧加权和的权重非负、总和为 $1-b_1/b_n\to1$，每个固定前段的权重趋零。将 $M_k$ 换成 $M$ 的误差，前段趋零、尾段可由任意小的 $\sup_{k\ge K}|M_k-M|$ 控制，故加权和趋于 $M$。两项相消得所求。
+取任意 $\eta>0$，选 $K$ 使得 $k\ge K$ 时 $|M_k-M|<\eta$。权重 $(b_{k+1}-b_k)/b_n$ 非负，对 $1\le k<n$ 的总和是 $1-b_1/b_n$。因此当 $n>K$ 时，
+\[
+ \left|\frac1{b_n}\sum_{k=1}^{n-1}(b_{k+1}-b_k)M_k-M\right|
+ \le \frac{|M|b_1+\sum_{k=1}^{K-1}(b_{k+1}-b_k)|M_k-M|}{b_n}
+ +\eta .
+\]
+第一项随 $b_n\to\infty$ 趋于零。令 $\eta\downarrow0$，可知加权和趋于 $M$，与 $M_n$ 的极限相消，故 $\boxed{S_n/b_n\to0\quad\text{几乎必然}}$。
 \q{4.22}{马尔可夫链一步平均变化的时间平均}
 \record{相关 HW5，3.7 平稳律}{相关 2019 期末 1(4)、2020 期末一(2)、2021 小测 1 第 2(2) 有限链时间平均}
 \problem{设 $X_n$ 为马尔可夫链，转移矩阵 $P=(p_{ij})$。取状态空间上的有界函数 $f$，定义 $F(i)=\sum_jp_{ij}f(j)-f(i)$。用 4.21 证明 $n^{-1}\sum_{k=1}^nF(X_k)\to0$ 几乎必然。}
-记 $Pf(i)=\sum_jp_{ij}f(j)$，$F=Pf-f$，$|f|\le C$。令 $D_k=f(X_{k+1})-Pf(X_k)$。由马尔可夫性 $\E(D_k\mid X_0,\ldots,X_k)=0$，且 $|D_k|\le2C$。于是对平移一格的滤过，$\sum_{k=1}^nD_k$ 是鞅，且 $\sum_k\E D_k^2/k^2\le4C^2\sum_k k^{-2}<\infty$。取 4.21 的 $b_k=k$，
+记 $Pf(i)=\sum_jp_{ij}f(j)$，取 $C$ 使 $|f|\le C$。由于对每个 $i$ 有 $\sum_jp_{ij}=1$，也有 $|Pf|\le C$。
+
+\textbf{第一步，将实际变化写成条件均值与鞅差之和。} 定义
+$D_k=f(X_{k+1})-Pf(X_k)$，则
 \[
- \frac1n\sum_{k=1}^nF(X_k)=
- \frac{f(X_{n+1})-f(X_1)}n-\frac1n\sum_{k=1}^nD_k
- \longrightarrow0\quad\text{几乎处处}.
+ f(X_{k+1})-f(X_k)=F(X_k)+D_k.
 \]
-第一项由有界性消失，第二项由鞅差强大数律消失。
+马尔可夫性给出 $\E(f(X_{k+1})\mid X_0,\ldots,X_k)=Pf(X_k)$，所以
+$\E(D_k\mid X_0,\ldots,X_k)=0$。对 $\mathcal G_k=\sigma(X_0,\ldots,X_{k+1})$，
+$D_k$ 对 $\mathcal G_k$ 可测，且 $\E(D_k\mid\mathcal G_{k-1})=0$。因而 $\sum_{k=1}^nD_k$ 是鞅。
+
+\textbf{第二步，使用 4.21 并整理望远镜和。} 由 $|D_k|\le2C$，取 $b_k=k$ 可得
+\[
+ \sum_{k\ge1}\frac{\E D_k^2}{k^2}\le4C^2\sum_{k\ge1}k^{-2}<\infty.
+\]
+所以 $n^{-1}\sum_{k=1}^nD_k\to0$ 几乎必然。对第一步的分解求和，
+\[
+ \frac1n\sum_{k=1}^n F(X_k)
+ =\frac{f(X_{n+1})-f(X_1)}{n}-\frac1n\sum_{k=1}^nD_k .
+\]
+第一项的绝对值至多为 $2C/n$，第二项几乎必然趋于零，故所求时间平均几乎必然趋于零。
 \q{4.23}{下截断与正部}
 \record{原题 HW9}{}
 \problem{设 $X$ 关于 $Y$ 为鞅，$c$ 是常数。(1) 若 $\E|X_n\vee c|<\infty$，证 $X_n\vee c$ 为下鞅。(2) 若 $\E X_n^+<\infty$，证 $X_n^+$ 为下鞅。}
-(1) $X_{n+1}\vee c$ 同时不小于 $X_{n+1}$ 和 $c$。条件期望保序，故
+记 $\mathcal F_n=\sigma(Y_0,\ldots,Y_n)$。
+
+\textbf{(1) 验证下截断的下鞅条件。} 令 $Z_n=X_n\vee c$。$Z_n$ 是 $\mathcal F_n$ 可测变量 $X_n$ 的连续函数，故适应。且 $|Z_n|\le|X_n|+|c|$，所以 $Z_n$ 可积。由 $Z_{n+1}\ge X_{n+1}$ 和 $Z_{n+1}\ge c$，分别取条件期望，得到
 \[
- \E_n(X_{n+1}\vee c)\ge (\E_nX_{n+1})\vee c=X_n\vee c.
+ \E(Z_{n+1}\mid\mathcal F_n)\ge\E(X_{n+1}\mid\mathcal F_n)=X_n,\qquad
+ \E(Z_{n+1}\mid\mathcal F_n)\ge c .
 \]
-该过程适应且由 $|X_n\vee c|\le |X_n|+|c|$ 可积，故为下鞅。
-(2) 令 $c=0$，即得 $X_n^+$ 为下鞅。
+同一个条件期望大于等于这两个下界，也就大于等于它们的最大值 $X_n\vee c=Z_n$。因此 $Z$ 为下鞅。
+
+\textbf{(2) 取截断水平 $0$。} 由 $X_n^+=X_n\vee0$ 及题设的 $\E X_n^+<\infty$，第 (1) 问可直接用于 $c=0$，得到
+\[
+ \E(X_{n+1}^+\mid\mathcal F_n)\ge X_n^+ .
+\]
+故正部过程为下鞅。
 \q{4.24}{上截断与教材的负部记号}
 \record{相关 HW9，4.23 对偶截断}{}
 \problem{设 $X$ 关于 $Y$ 为鞅。(1) 对常数 $c$，若 $\E|X_n\wedge c|<\infty$，证 $X_n\wedge c$ 为上鞅。(2) 若 $\E X_n^->-\infty$，证 $X_n^-$ 为上鞅。}
-(1) $X_{n+1}\wedge c$ 同时不大于 $X_{n+1}$ 和 $c$，由条件期望保序，
+记 $\mathcal F_n=\sigma(Y_0,\ldots,Y_n)$。
+
+\textbf{(1) 验证上截断的上鞅条件。} 令 $Z_n=X_n\wedge c$。由 $X_n$ 的可测性，$Z_n$ 对 $\mathcal F_n$ 可测。且 $|Z_n|\le|X_n|+|c|$，故可积。由 $Z_{n+1}\le X_{n+1}$ 和 $Z_{n+1}\le c$，条件期望的保序性给出
 \[
- \E_n(X_{n+1}\wedge c)\le(\E_nX_{n+1})\wedge c=X_n\wedge c.
+ \E(Z_{n+1}\mid\mathcal F_n)\le X_n,\qquad
+ \E(Z_{n+1}\mid\mathcal F_n)\le c ,
 \]
-适应性与可积性同上，故为上鞅。
-(2) 取 $c=0$，按本书 $X_n^-=X_n\wedge0$ 即得上鞅。若使用非负负部记号 $(-X_n)^+$，它等于这里的 $-X_n^-$，条件不等号方向随之翻转。
+其中第一式用到了 $\E(X_{n+1}\mid\mathcal F_n)=X_n$。两式合并得
+$\E(Z_{n+1}\mid\mathcal F_n)\le X_n\wedge c=Z_n$，所以 $Z$ 是上鞅。
+
+\textbf{(2) 取截断水平 $0$。} 教材采用 $X_n^-=X_n\wedge0\le0$，因此 $\E|X_n^-|=-\E X_n^-<\infty$。在第 (1) 问令 $c=0$，
+\[
+ \E(X_{n+1}^-\mid\mathcal F_n)\le X_n^- .
+\]
+由此得到 $X^-$ 是上鞅。若记非负的负部为 $(-X_n)^+$，它等于本题 $X_n^-$ 的相反数，乘以 $-1$ 后对应的过程是下鞅。

@@ -3,108 +3,313 @@
 \q{2.1}{计数与到达时刻的事件关系}
 \record{原题 HW5}{相关 2021 期末 3(2) 剩余等待}
 \problem{设 $N$ 为点过程，$S_n$ 为第 $n$ 次到达时刻，$W(t)=S_{N(t)+1}-t$。说明各对事件间的关系及理由。(1) $N(t)<n$ 与 $S_n>t$，(2) $N(t)\le n$ 与 $S_n\ge t$，(3) $N(t)>n$ 与 $S_n<t$，(4) $W(t)>x$ 与 $N(t+x)-N(t)=0$。}
-按 $(0,t]$ 计数，则 $N(t)\ge n$ 当且仅当 $S_n\le t$。取补得 (1) 两事件相等。
-(2) 对无同时到达的简单点过程，$S_n\ge t$ 意味着 $S_{n+1}>t$，即 $N(t)\le n$。反之若 $S_n<t<S_{n+1}$ 则只满足前一个事件。
-(3) 同理 $N(t)>n$ 意味着 $S_{n+1}\le t$，故 $S_n<t$，反例仍用上面的路径。
-若允许同时到达，$S_n=S_{n+1}=t$ 时上述两项包含关系都会失效。一般恒有 $\{N(t)\le n\}=\{S_{n+1}>t\}$ 及其补事件等式。
-(4) $W(t)=S_{N(t)+1}-t>x$ 恰指 $(t,t+x]$ 无到达，等价于计数增量为零（$x\ge0$）。
+\textbf{(1) 先建立计数与到达时刻的基本等价。} 采用区间 $(0,t]$ 计数，恰在 $t$ 到达的点也计入 $N(t)$。因此 $N(t)\ge n$ 当且仅当第 $n$ 次到达已发生，即 $S_n\le t$。对两边取补集，得到
+\[
+ \{N(t)<n\}=\{S_n>t\}.
+\]
+
+\textbf{(2) 至多 $n$ 次到达。} 将 (1) 中的 $n$ 换成 $n+1$，利用计数取整数值，得 $\{N(t)\le n\}=\{S_{n+1}>t\}$。对简单点过程，若 $S_n\ge t$，则下一次到达满足 $S_{n+1}>S_n\ge t$，故
+\[
+ \{S_n\ge t\}\subseteq\{N(t)\le n\}.
+\]
+若 $S_n<t<S_{n+1}$，则 $N(t)=n$，但 $S_n\ge t$ 不成立，故反向包含一般不成立。
+
+\textbf{(3) 超过 $n$ 次到达。} 若 $N(t)>n$，则至少有 $n+1$ 个点在 $(0,t]$，即 $S_{n+1}\le t$。在简单点过程中，$S_n<S_{n+1}\le t$，所以 $\{N(t)>n\}\subseteq\{S_n<t\}$。仍取 $S_n<t<S_{n+1}$，则 $S_n<t$ 而 $N(t)=n$。若允许同时到达，路径 $S_n=S_{n+1}=t$ 同时说明 (2) 和 (3) 的包含都可能失效。
+
+\textbf{(4) 从固定时刻起的等待。} 对 $x\ge0$，$W(t)>x$ 等价于 $S_{N(t)+1}>t+x$，即下一次到达在 $t+x$ 之后。区间 $(t,t+x]$ 没有到达正好表示 $N(t+x)-N(t)=0$，因此两事件相等。
 \q{2.2}{已知总数后的区间分配}
 \record{原题 HW5}{原题 2019 期末 4(1)、2020 小测 1 第 3(1)、2021 期末 3(1)}
 \problem{设 $N$ 为泊松过程，$0\le s<t$。证明给定 $N(t)=n$，$N(s)$ 服从参数 $n,s/t$ 的二项分布，写出各 $0\le k\le n$ 的概率。}
-将 $(0,t]$ 在 $s$ 处分开，两段计数独立。因此对 $0\le k\le n$，
+\textbf{第一步，将总数分成两段。} 记 $A=N(s)$，$B=N(t)-N(s)$。独立增量性质给出 $A,B$ 独立，且分别服从均值为 $\lambda s$ 和 $\lambda(t-s)$ 的泊松律。由于 $N(t)=A+B$，在事件 $N(s)=k$ 上，总数为 $n$ 当且仅当第二段计数为 $n-k$。
+
+\textbf{第二步，计算并化简条件概率。} 当 $0<s<t$ 且 $0\le k\le n$ 时，
 \[
+\begin{aligned}
  P(N(s)=k\mid N(t)=n)
- =\frac{\pi_k(\lambda s)\pi_{n-k}(\lambda(t-s))}{\pi_n(\lambda t)}
- =\binom nk(s/t)^k(1-s/t)^{n-k}.
+ &=\frac{P(A=k)P(B=n-k)}{P(N(t)=n)}\\
+ &=\frac{e^{-\lambda s}e^{-\lambda(t-s)}(\lambda s)^k
+       [\lambda(t-s)]^{n-k}/[k!(n-k)!]}
+         {e^{-\lambda t}(\lambda t)^n/n!}\\
+ &=\binom nk (s/t)^k(1-s/t)^{n-k}.
+\end{aligned}
 \]
+指数因子相消，分子和分母的 $\lambda$ 的次数同为 $n$，所以条件分布只由长度比例 $s/t$ 和总数 $n$ 决定。这是 $\mathrm{Bin}(n,s/t)$ 的概率质量函数。若 $s=0$，则 $N(0)=0$ 几乎必然，恰为 $\mathrm{Bin}(n,0)$ 的退化情形。
 \q{2.3}{乘积矩、条件预测与随机连续性}
 \record{部分 HW5 (1)(2)(4)}{部分 2021 小测 1 第 4(1) 乘积矩}
 \problem{对速率 $\lambda$ 的泊松过程，(1) 求 $\E[N(t)N(s+t)]$。(2) 求 $\E[N(s+t)\mid N(s)]$ 的分布律。(3) 对 $0\le s\le t$ 证 $P(N(s)\le N(t))=1$。(4) 给定 $s\ge0,\varepsilon>0$，证 $P(N(t)-N(s)>\varepsilon)\to0$（$t\downarrow s$）。}
-(1) 写 $N(s+t)=N(t)+D$，其中 $D$ 独立于 $N(t)$ 且均值为 $\lambda s$。于是
-$\E[N(t)N(s+t)]=\lambda t+(\lambda t)^2+\lambda^2ts$。
+\textbf{(1) 求乘积矩。} 写 $N(s+t)=N(t)+D$，其中 $D=N(s+t)-N(t)$ 对应 $(t,t+s]$，与 $N(t)$ 独立，且 $\E D=\lambda s$。由泊松律的均值和方差均为参数，
+\[
+\begin{aligned}
+ \E[N(t)N(s+t)]
+ &=\E[N(t)^2]+\E[N(t)]\,\E[D]\\
+ &=\V(N(t))+(\E[N(t)])^2+\lambda t\cdot\lambda s\\
+ &=\lambda t+\lambda^2t^2+\lambda^2ts .
+\end{aligned}
+\]
 
-(2) 在 $s$ 处分解，$Z=\E[N(s+t)\mid N(s)]=N(s)+\lambda t$，故 $P(Z=k+\lambda t)=\pi_k(\lambda s)$，$k=0,1,\ldots$。
+\textbf{(2) 求条件期望的分布。} 在时刻 $s$ 处分解，$N(s+t)=N(s)+D'$，其中 $D'=N(s+t)-N(s)$ 独立于 $N(s)$ 且均值为 $\lambda t$。因此
+\[
+ Z=\E[N(s+t)\mid N(s)]=N(s)+\E D'=N(s)+\lambda t.
+\]
+由 $N(s)\sim\mathrm{Pois}(\lambda s)$，$Z$ 的可能取值为 $k+\lambda t$，所对应的概率为
+\[
+ P(Z=k+\lambda t)=\pi_k(\lambda s),\qquad k=0,1,\ldots.
+\]
+当 $s=0$ 时，全部质量集中在 $\lambda t$。
 
-(3) 当 $s\le t$，增量服从参数 $\lambda(t-s)$ 的泊松律，故非负的概率为 1。
-(4) 对 $\varepsilon>0$，$P(|N(t)-N(s)|>\varepsilon)\le1-e^{-\lambda|t-s|}\to0$，故题给单侧事件概率也趋于零。
+\textbf{(3) 证明计数的单调性。} 对 $s\le t$，差 $N(t)-N(s)$ 是区间 $(s,t]$ 中的计数，服从 $\mathrm{Pois}(\lambda(t-s))$。此分布的支撑在非负整数上，故 $P(N(s)\le N(t))=1$。
+
+\textbf{(4) 证明右侧随机连续性。} 设 $t\ge s$。若非负整数 $N(t)-N(s)$ 超过 $\varepsilon>0$，则它至少等于 $1$，于是
+\[
+ 0\le P(N(t)-N(s)>\varepsilon)
+ \le P(N(t)-N(s)\ge1)
+ =1-e^{-\lambda(t-s)}\longrightarrow0
+\]
+当 $t\downarrow s$ 时。这一上界来自末段恰有零次到达的概率。
 \q{2.4}{均匀变量模拟指数、伽马及卡方分布}
 \record{相关 HW5，2.10 伽马等待时间}{相关 2020 期末三(1) 泊松第 n 次到达密度}
 \problem{设 $U_k$ 独立且在 $(0,1)$ 均匀分布，$X_k=-\lambda^{-1}\ln U_k,\lambda>0$。(1) 求 $X_k$ 的分布。(2) 求 $S_n=\sum_{k=1}^nX_k$ 的分布。(3) 求 $Z_n=2\lambda S_n$ 的密度并与 $\chi^2(2n)$ 比较。}
-(1) $x\ge0$ 时 $P(X_k>x)=P(U_k<e^{-\lambda x})=e^{-\lambda x}$，各变换独立。
-(2) 拉普拉斯变换相乘得 $(\lambda/(\lambda+s))^n$，故 $S_n$ 是形状 $n$、速率 $\lambda$ 的伽马变量，密度为 $\lambda^nx^{n-1}e^{-\lambda x}/(n-1)!$，$x>0$。
-(3) 代入 $x=z/(2\lambda)$ 并乘雅可比 $1/(2\lambda)$ 得 $f_{Z_n}(z)=z^{n-1}e^{-z/2}/[2^n(n-1)!]$，$z>0$，正是 $\chi^2(2n)$ 密度。
+\textbf{(1) 求单个变换量的分布。} 因 $0<U_k<1$，$X_k$ 几乎必然为正。对 $x\ge0$，
+\[
+ P(X_k>x)=P(-\ln U_k>\lambda x)=P(U_k<e^{-\lambda x})=e^{-\lambda x}.
+\]
+最后一步利用均匀变量落在 $(0,e^{-\lambda x})$ 的概率等于区间长度。故 $X_k\sim\mathrm{Exp}(\lambda)$，正半轴上的密度为 $\lambda e^{-\lambda x}$。各 $X_k$ 是各自 $U_k$ 的函数，仍相互独立。
+
+\textbf{(2) 对和的密度作卷积。} 当 $n=1$ 时密度已在 (1) 得出。假设 $S_{n-1}$ 在 $x>0$ 的密度为 $\lambda^{n-1}x^{n-2}e^{-\lambda x}/(n-2)!$。由 $S_n=S_{n-1}+X_n$，独立性给出
+\[
+\begin{aligned}
+ f_{S_n}(x)
+ &=\int_0^x \frac{\lambda^{n-1}y^{n-2}e^{-\lambda y}}{(n-2)!}
+               \lambda e^{-\lambda(x-y)}\,dy\\
+ &=\frac{\lambda^n e^{-\lambda x}}{(n-2)!}
+             \int_0^x y^{n-2}\,dy
+ =\frac{\lambda^n x^{n-1}e^{-\lambda x}}{(n-1)!},\qquad x>0.
+\end{aligned}
+\]
+故归纳成立，$S_n$ 服从形状为 $n$、速率为 $\lambda$ 的伽马分布。
+
+\textbf{(3) 缩放后与卡方密度比较。} 由 $P(Z_n\le z)=P(S_n\le z/(2\lambda))$，对 $z>0$ 求导得
+\[
+ f_{Z_n}(z)=\frac{1}{2\lambda} f_{S_n}\!\left(\frac{z}{2\lambda}\right)
+   =\frac{z^{n-1}e^{-z/2}}{2^n(n-1)!}.
+\]
+其余处密度取零。$\chi^2(\nu)$ 的正半轴密度为 $z^{\nu/2-1}e^{-z/2}/(2^{\nu/2}\Gamma(\nu/2))$，取 $\nu=2n$ 并用 $\Gamma(n)=(n-1)!$，得 $Z_n\sim\chi^2(2n)$。
 \q{2.5}{给定总数后的第 k 次到达均值}
 \record{原题 HW6}{相关 2007 期末 3(1) 给定一次到达}
 \problem{设 $N$ 为速率 $\lambda$ 的泊松过程，$S_k$ 为第 $k$ 次到达时刻。求 $\E(S_k\mid N(t)=n)$，$1\le k\le n$。}
-在 $0<s_1<\cdots<s_n<t$，前 $n$ 个指数间隔的联合密度乘最后一段无到达概率为 $\lambda^ne^{-\lambda t}$。除以 $\pi_n(\lambda t)$ 得条件密度 $n!/t^n$。改用相邻间距，雅可比为 1，故含末段 $t-S_n$ 的 $n+1$ 个间距在总长为 $t$ 的单纯形上可交换。各均值为 $t/(n+1)$，前 $k$ 项之和的均值为 $kt/(n+1)$。
+\textbf{第一步，求给定总数的联合密度。} 设 $t>0$，$0<s_1<\cdots<s_n<t$，并置 $s_0=0$。相邻到达间隔独立且服从 $\mathrm{Exp}(\lambda)$。从间隔到到达时刻是对角元为 $1$ 的三角线性变换，故雅可比绝对值为 $1$。要使 $N(t)=n$，还需第 $n+1$ 个间隔超过 $t-s_n$。因此这些到达时刻与 $N(t)=n$ 同时发生所对应的密度因子为
+\[
+ \left(\prod_{i=1}^n\lambda e^{-\lambda(s_i-s_{i-1})}\right)
+ e^{-\lambda(t-s_n)}
+ =\lambda^ne^{-\lambda t}.
+\]
+除以 $P(N(t)=n)=e^{-\lambda t}(\lambda t)^n/n!$，得条件联合密度 $n!/t^n$。
+
+\textbf{第二步，用间距的对称性求均值。} 令 $D_i=S_i-S_{i-1}$（$1\le i\le n$），$D_{n+1}=t-S_n$。前 $n$ 个间距的条件密度在 $d_i>0,\ \sum_{i=1}^n d_i<t$ 上为常数。置换前 $n$ 个坐标保持该区域与体积。将 $d_i$ 与末段 $t-\sum_{j=1}^n d_j$ 交换同样保持该区域，且这一仿射变换的雅可比绝对值为 $1$，因为它只把单位矩阵的第 $i$ 行换成全 $-1$。所以 $n+1$ 个间距可交换。它们的和为 $t$，故每一项的条件均值均为 $t/(n+1)$。再用 $S_k=D_1+\cdots+D_k$ 得
+\[
+ \boxed{\E(S_k\mid N(t)=n)=\frac{kt}{n+1}},\qquad 1\le k\le n.
+\]
 \q{2.6}{剩余寿命、年龄与联合律}
 \record{相关 HW5，2.1(4)}{部分 2021 期末 3(2) 剩余寿命；相关 2007 期末 3(1)}
 \problem{对时齐泊松流求剩余寿命 $W(t)=S_{N(t)+1}-t$ 与年龄 $V(t)=t-S_{N(t)}$ 各自的分布和联合分布。}
-$W(t)>x$ 表示右侧长 $x$ 的区间内无点，$V(t)>y$ 在 $0\le y<t$ 时表示左侧长 $y$ 的区间无点（端点命中概率为零）。由独立增量，对 $x,y\ge0$，
+\textbf{第一步，从两侧的无到达事件求边缘分布。} 对 $x\ge0$，
 \[
- P(W(t)>x,V(t)>y)=e^{-\lambda x}e^{-\lambda y}\ind_{\{y<t\}}.
+ P(W(t)>x)=P(N(t+x)-N(t)=0)=e^{-\lambda x},
 \]
-故二者独立，$W(t)$ 为指数律，$V(t)$ 与 $\min(E,t)$ 同律，其中 $E\sim\mathrm{Exp}(\lambda)$。联合分布函数为 $(1-e^{-\lambda x})(1-e^{-\lambda y}\ind_{\{y<t\}})$。年龄在 $t$ 有质量 $e^{-\lambda t}$，对应此前无到达。
+所以 $W(t)\sim\mathrm{Exp}(\lambda)$。对 $0\le y<t$，$V(t)>y$ 意味着最后一次到达严格早于 $t-y$。泊松流在任一固定时刻到达的概率为零，因此可用区间 $(t-y,t]$ 内无到达来计算该事件的概率。若此前一次到达都没有，则按 $S_0=0$ 计，$V(t)=t$。综合 $0\le V(t)\le t$ 得
+\[
+ P(V(t)>y)=
+ \begin{cases}
+ 1,&y<0,\\
+ e^{-\lambda y},&0\le y<t,\\
+ 0,&y\ge t .
+ \end{cases}
+\]
+所以 $V(t)$ 在 $(0,t)$ 上的密度为 $\lambda e^{-\lambda y}$，并在 $t$ 处有质量 $P(N(t)=0)=e^{-\lambda t}$。若 $t=0$，全部质量在 $0$。
+
+\textbf{第二步，利用独立增量求联合分布。} 当 $x\ge0$、$0\le y<t$，两侧无到达分别由 $(t,t+x]$ 和 $(t-y,t]$ 的计数决定。区间不交，计数独立，故
+\[
+ P(W(t)>x,V(t)>y)=e^{-\lambda(x+y)}.
+\]
+当 $y\ge t$ 时，联合尾概率和年龄的尾概率均为零。于是联合尾概率为两条边缘尾概率的乘积。对 $x,y\ge0$ 用容斥公式求联合分布函数，
+\[
+ P(W(t)\le x,V(t)\le y)
+ =(1-e^{-\lambda x})\bigl(1-e^{-\lambda y}\ind_{\{y<t\}}\bigr).
+\]
+若 $x<0$ 或 $y<0$，联合分布函数为零。该分布函数分解为边缘分布函数的乘积，因此 $W(t)$ 与 $V(t)$ 独立。
 \q{2.7}{定理 2.6.2 的双向时间变换}
 \record{}{}
 \problem{证明定理 2.6.2。给定正强度 $\lambda(s)$，令 $m(t)=\int_0^t\lambda(s)ds$。(1) 证明非时齐泊松过程 $N$ 经变换 $M(u)=N(m^{-1}(u))$ 后为单位速率时齐泊松过程。(2) 从单位速率时齐泊松过程 $M$ 反向构造 $N(t)=M(m(t))$，证明其强度为 $\lambda(t)$。}
-令 $m(t)=\int_0^t\lambda(v)\,dv$，强度正且局部可积，故 $m$ 连续严格递增。
-(1) 取 $M(u)=N(m^{-1}(u))$，则 $M(0)=0$。不交区间经递增变换仍不交，增量独立。由定理 2.6.1，$M(v)-M(u)$ 的泊松参数为 $m(m^{-1}(v))-m(m^{-1}(u))=v-u$，故速率为 1。若要覆盖所有 $u\ge0$ 需 $m(\infty)=\infty$，否则只在值域内成立。
+\textbf{(1) 将累计强度作为时间。} 由 $\lambda$ 为正且局部可积，$m$ 连续严格递增且 $m(0)=0$，故在其值域上有递增的反函数。取值域内 $0=u_0<u_1<\cdots<u_\ell$，设 $t_i=m^{-1}(u_i)$。则
+\[
+ M(u_i)-M(u_{i-1})=N(t_i)-N(t_{i-1}),\qquad 1\le i\le\ell.
+\]
+各物理时间区间 $(t_{i-1},t_i]$ 互不相交，因此这些增量独立。由定理 2.6.1，第 $i$ 段泊松参数为
+\[
+ \int_{t_{i-1}}^{t_i}\lambda(v)\,dv
+ =m(t_i)-m(t_{i-1})=u_i-u_{i-1}.
+\]
+它只由新时间的区间长度决定，加上 $M(0)=0$，便得到单位速率的时齐泊松过程。若 $m(t)\to\infty$，变换覆盖 $u\ge0$。若 $m(t)$ 趋于有限值 $L$，由反函数给出的过程定义在 $0\le u<L$。
 
-(2) 反向令 $N(t)=M(m(t))$。同理初值为零且增量独立，$(t,t+h]$ 上参数为 $d=m(t+h)-m(t)$。在 $\lambda$ 右连续处 $d=\lambda(t)h+o(h)$，故一次概率 $de^{-d}=\lambda(t)h+o(h)$，至少两次概率 $1-(1+d)e^{-d}=o(h)$。一般局部可积强度可直接按区间积分定义。
+\textbf{(2) 反向构造。} 令 $N(t)=M(m(t))$。初值为零，物理时间的互不相交区间经 $m$ 变换后仍互不相交，所以 $N$ 有独立增量。对 $s<t$，$N(t)-N(s)$ 为单位速率过程在 $(m(s),m(t)]$ 的计数，参数是 $m(t)-m(s)=\int_s^t\lambda(v)\,dv$。这给出了积分意义下的强度。若 $\lambda$ 在 $t$ 处右连续，令 $d=\int_t^{t+h}\lambda(v)\,dv$，则 $d=\lambda(t)h+o(h)$。由泊松概率和 $d=O(h)$，
+\[
+ P(N(t+h)-N(t)=1)=de^{-d}=\lambda(t)h+o(h),\]\[
+ P(N(t+h)-N(t)\ge2)=1-(1+d)e^{-d}=O(d^2)=o(h).
+\]
+同样的逐点结论适用于右侧积分平均收敛到 $\lambda(t)$ 的时刻。
 \q{2.8}{定理 2.6.1 的非时齐增量分布}
 \record{}{}
 \problem{证明定理 2.6.1。非时齐泊松过程从零出发且增量独立，在 $(t,t+h]$ 恰发生一次与至少两次的概率分别为 $\lambda(t)h+o(h),o(h)$。证 $N(s+t)-N(s)$ 服从均值 $\int_s^{s+t}\lambda(v)dv$ 的泊松律。}
-固定 $s$，记 $p_n(t)=P(N(s+t)-N(s)=n)$，$p_{-1}=0$。按末段长度 $h$ 中发生零次、一次或多次分类，由独立增量
+\textbf{第一步，按末段到达次数分类。} 固定起点 $s$，令 $p_n(t)=P(N(s+t)-N(s)=n)$，并约定 $p_{-1}(t)=0$。长度为 $h$ 的末段 $(s+t,s+t+h]$ 若没有到达，前段须恰有 $n$ 次。末段若恰有一次，前段须恰有 $n-1$ 次。末段若有至少两次，这些情况对所求概率的总贡献至多是末段多次到达概率 $o(h)$。由独立增量，
 \[
- p_n(t+h)=p_n(t)(1-\lambda(s+t)h)+p_{n-1}(t)\lambda(s+t)h+o(h).
+\begin{aligned}
+ p_n(t+h)
+ &=p_n(t)\bigl(1-\lambda(s+t)h+o(h)\bigr)
+   +p_{n-1}(t)\bigl(\lambda(s+t)h+o(h)\bigr)+o(h),\\
+ \frac{p_n(t+h)-p_n(t)}{h}
+ &\longrightarrow \lambda(s+t)\bigl(p_{n-1}(t)-p_n(t)\bigr).
+\end{aligned}
 \]
-在通常的随机连续、连续强度假设下，取右导数得连续右端，因而 $p_n'=\lambda(s+t)(p_{n-1}-p_n)$。设 $a=m(s+t)-m(s)$，乘积分因子得 $(e^ap_n)'=a'e^ap_{n-1}$。初值 $p_n(0)=\ind_{\{n=0\}}$，先得 $p_0=e^{-a}$，再逐次积分得 $e^ap_n=a^n/n!$，即所求。
 
-若只逐点规定右侧小区间概率，需排除固定时刻额外跳跃。例如给普通泊松过程加 $\ind_{\{t\ge1\}}$，仍满足逐点右侧条件，但跨越 1 的增量多一次。通常采用局部一致的小区间条件排除此情形。
+\textbf{第二步，积分求解。} 在通常的随机连续、连续强度假设下，$p_n$ 连续且上式右导数连续，故右导数等于通常导数（在 $t=0$ 用右导数）。记 $a(t)=\int_s^{s+t}\lambda(v)\,dv$，则 $a'(t)=\lambda(s+t)$。乘以积分因子 $e^{a(t)}$ 后得到
+\[
+ \frac{d}{dt}\bigl(e^{a(t)}p_n(t)\bigr)=a'(t)e^{a(t)}p_{n-1}(t),
+ \qquad p_n(0)=\ind_{\{n=0\}} .
+\]
+取 $n=0$，右端为零，初值得 $p_0(t)=e^{-a(t)}$。对 $n\ge1$，若 $e^{a(v)}p_{n-1}(v)=a(v)^{n-1}/(n-1)!$，则从 $0$ 积分到 $t$，
+\[
+ e^{a(t)}p_n(t)
+ =\int_0^t a'(v)\frac{a(v)^{n-1}}{(n-1)!}\,dv
+ =\frac{a(t)^n}{n!}.
+\]
+由归纳，$p_n(t)=e^{-a(t)}a(t)^n/n!$，即所求泊松律。
+
+若只假设题面逐点的右侧小区间条件，取普通泊松过程 $N_0$ 并令 $N(t)=N_0(t)+\ind_{\{t\ge1\}}$。在每个固定起点 $t$，只要 $h>0$ 充分小，$(t,t+h]$ 内的增量与 $N_0$ 相同，独立增量也因附加项是确定性的而保留。但跨越 $1$ 的增量额外包含一次确定到达。定理所用的随机连续性排除了这类固定时刻跳跃。
 \q{2.9}{条件次序统计量密度}
 \record{原题 HW6}{相关 2007 期末 3(1) 条件到达时刻}
 \problem{给定泊松过程 $N(t)=n$，求第 $k$ 次到达时刻 $S_k$ 的条件密度，$1\le k<n$。}
-由 2.2，给定 $N(t)=n$，$P(S_k\le x\mid N(t)=n)$ 为 $\mathrm{Bin}(n,x/t)$ 取值至少 $k$ 的概率。逐项求导相邻抵消，得
+\textbf{第一步，将到达时刻的分布函数化为二项尾概率。} 令 $0<x<t$、$p=x/t$。第 $k$ 次到达在 $x$ 或此前发生，当且仅当 $N(x)\ge k$。由 2.2，给定 $N(t)=n$ 以后，$N(x)\sim\mathrm{Bin}(n,p)$，故
 \[
- f_{S_k\mid N(t)=n}(x)=\frac{n!x^{k-1}(t-x)^{n-k}}{(k-1)!(n-k)!\,t^n},\qquad 0<x<t.
+ P(S_k\le x\mid N(t)=n)=\sum_{j=k}^n\binom nj p^j(1-p)^{n-j}.
 \]
+
+\textbf{第二步，逐项求导并化简。} 先对 $p$ 求导，利用 $j\binom nj=n\binom{n-1}{j-1}$ 和 $(n-j)\binom nj=n\binom{n-1}{j}$，得
+\[
+ n\sum_{j=k}^n\binom{n-1}{j-1}p^{j-1}(1-p)^{n-j}
+ -n\sum_{j=k}^{n-1}\binom{n-1}{j}p^j(1-p)^{n-1-j}.
+\]
+在第一和式中令 $i=j-1$，则 $i=k-1,\ldots,n-1$。第二和式恰好消去第一和式中 $i=k,\ldots,n-1$ 的项。乘链式法则给出的 $dp/dx=1/t$，剩下
+\[
+ f_{S_k\mid N(t)=n}(x)=\frac{n}{t}\binom{n-1}{k-1}
+        (x/t)^{k-1}(1-x/t)^{n-k}
+ =\frac{n!x^{k-1}(t-x)^{n-k}}{(k-1)!(n-k)!\,t^n},
+ \qquad 0<x<t.
+\]
+分布函数在 $x=0,t$ 的内侧极限分别为 $0,1$，故端点无原子，区间外的密度为零。
 \q{2.10}{第 $n$ 辆车通过的等待时间}
 \record{原题 HW5}{相关 2020 期末三(1) 由密度求尾概率}
 \problem{公路车流为每分钟 30 辆的泊松流，求从开始观察到第 $n$ 辆车通过观察站所需时间超过 $x$ 秒的概率。}
-每分钟 30 辆即每秒 $1/2$ 辆。从开始观察计时，$S_n>x$ 等价于 $N(x)<n$。对 $x\ge0$，概率为
+\textbf{第一步，统一速率与等待时间的单位。} 令 $N(x)$ 表示开始观察后 $x$ 秒内通过的车辆数。每分钟 $30$ 辆即每秒 $30/60=1/2$ 辆，故对 $x\ge0$，$N(x)\sim\mathrm{Pois}(x/2)$。
+
+\textbf{第二步，用截至 $x$ 秒的车辆数计算。} 若等待时间 $S_n$ 严格超过 $x$ 秒，则截至 $x$ 秒第 $n$ 辆车还未通过。反过来，若截至 $x$ 秒只通过 $0$ 至 $n-1$ 辆车，则 $S_n>x$。因此对 $n\ge1$，
 \[
- e^{-x/2}\sum_{j=0}^{n-1}\frac{(x/2)^j}{j!}
- =\frac1{2^n(n-1)!}\int_x^\infty u^{n-1}e^{-u/2}\,du,
+ \boxed{P(S_n>x)=P(N(x)\le n-1)
+ =\sum_{j=0}^{n-1}P(N(x)=j)
+ =e^{-x/2}\sum_{j=0}^{n-1}\frac{(x/2)^j}{j!}},\qquad x\ge0.
 \]
-后一式由 2.4 的伽马密度得到。$x<0$ 时概率为 1。
+也可将等待时间写成 $n$ 个独立的 $\mathrm{Exp}(1/2)$ 间隔之和。由 2.4 的伽马密度直接积分得
+\[
+ P(S_n>x)=\frac{1}{2^n(n-1)!}\int_x^\infty u^{n-1}e^{-u/2}\,du,\qquad x\ge0.
+\]
+当 $x<0$，因 $S_n\ge0$，所求概率为 $1$。
 \q{2.11}{复合泊松过程的矩}
 \record{原题 HW6；相关 HW3，1.18 伯努利标记}{}
 \problem{复合泊松过程 $X(t)=\sum_{i=1}^{N(t)}Y_i$ 中，$N$ 为速率 $\lambda$ 的泊松过程，$Y_i$ 独立同分布且与 $N$ 独立。求 $\E X(t)$ 和 $\V X(t)$。}
-写 $X(t)=\sum_{i=1}^{N(t)}Y_i$，设标记有有限二阶矩，记均值 $b$、方差 $v$。给定 $N(t)=n$，条件均值为 $nb$，方差为 $nv$。由全期望、全方差公式
-$\E X(t)=\lambda tb$，$\V X(t)=\lambda tv+b^2\lambda t=\lambda t\E Y_1^2$。
+记 $b=\E Y_1$、$v=\V Y_1$，并假定 $\E Y_1^2<\infty$。
+
+\textbf{第一步，固定跳跃次数。} 给定 $N(t)=n$ 后，各标记的联合分布保持原状，因此
+\[
+ \E[X(t)\mid N(t)=n]=nb,\qquad
+ \V[X(t)\mid N(t)=n]=nv.
+\]
+第二式用到了标记间的协方差均为零。当 $n=0$ 时，空和等于零，两式也成立。
+
+\textbf{第二步，对跳跃次数取平均。} 由 $N(t)\sim\mathrm{Pois}(\lambda t)$，它的期望与方差均为 $\lambda t$。全期望公式给出 $\E X(t)=b\E N(t)=\lambda tb$。全方差公式进一步给出
+\[
+ \V X(t)=\E[vN(t)]+\V[bN(t)]
+ =\lambda t(v+b^2)=\lambda t\E Y_1^2.
+\]
+
 \q{2.12}{随机强度下的后验等待时间}
 \record{}{}
 \problem{条件泊松过程的随机速率为 $\Lambda$，分布为 $G$。(1) 给定 $N(t)=n$，求此后首次事件的等待时间分布。(2) 求 $\lim_{h\downarrow0}P(N(h)\ge1)/h$。(3) 求 $\lim_{h\downarrow0}P(N(t+h)-N(t)=1\mid N(t)=n)/h$。}
-令 $L_n(t)=\E[\Lambda^ne^{-t\Lambda}]$。对 $t>0$，给定 $N(t)=n$ 后，强度的后验分布为 $\ell^ne^{-t\ell}dG(\ell)/L_n(t)$，因为似然中 $t^n/n!$ 抵消。
-(1) 在强度给定时未来等待时间为指数律，故 $x\ge0$ 时等待时间分布函数为 $1-L_n(t+x)/L_n(t)$。若求绝对到达时刻，将自变量换为 $x-t$，$x<t$ 时为零。
+记 $L_n(t)=\int_{[0,\infty)}\ell^ne^{-t\ell}\,dG(\ell)$，约定 $\ell^0=1$。当 $t>0$ 且 $P(N(t)=n)>0$ 时，对任意可测集合 $B$，贝叶斯公式给出
+\[
+ P(\Lambda\in B\mid N(t)=n)
+ =\frac{\int_B e^{-t\ell}(t\ell)^n/n!\,dG(\ell)}
+ {\int_{[0,\infty)}e^{-t\ell}(t\ell)^n/n!\,dG(\ell)}
+ =\frac{\int_B\ell^ne^{-t\ell}\,dG(\ell)}{L_n(t)}.
+\]
 
-(2) $(1-e^{-h\Lambda})/h=\int_0^\Lambda e^{-hu}\,du$ 随 $h\downarrow0$ 增至 $\Lambda$，故极限为 $\E\Lambda$，允许无穷。
-(3) 后验平均一次到达概率 $h\ell e^{-h\ell}$ 再除以 $h$，得 $L_{n+1}(t+h)/L_n(t)\to L_{n+1}(t)/L_n(t)$。若 $t=0$ 只需考虑 $n=0$，使用先验即可。
+\textbf{(1) 后验等待时间。} 记等待时间为 $W$。给定 $\Lambda=\ell$，未来增量与已有计数独立，$W>x$ 恰表示未来长度为 $x$ 的区间没有到达，概率为 $e^{-x\ell}$。用后验分布求平均，得到
+\[
+ P(W>x\mid N(t)=n)=\frac{\int_{[0,\infty)}e^{-x\ell}\ell^ne^{-t\ell}\,dG(\ell)}
+ {L_n(t)}=\frac{L_n(t+x)}{L_n(t)},\qquad x\ge0.
+\]
+故分布函数在 $x\ge0$ 时为 $1-L_n(t+x)/L_n(t)$，在 $x<0$ 时为零。若后验给 $\Lambda=0$ 正概率，则该质量对应 $W=\infty$。
+
+\textbf{(2) 原点附近的无条件到达率。} 给定强度时，至少一次到达的概率为 $1-e^{-h\Lambda}$。因此
+\[
+ \frac{P(N(h)\ge1)}{h}
+ =\E\left[\frac{1-e^{-h\Lambda}}h\right]
+ =\E\left[\int_0^\Lambda e^{-hu}\,du\right].
+\]
+当 $h\downarrow0$ 时，积分随之增至 $\Lambda$。由单调收敛定理，所求极限为 $\E\Lambda$，可等于 $+\infty$。
+
+\textbf{(3) 给定已有计数的瞬时到达率。} 给定强度时，恰有一次新到达的概率为 $h\ell e^{-h\ell}$。先按后验求平均，再除以 $h$，得
+\[
+ \frac{P(N(t+h)-N(t)=1\mid N(t)=n)}{h}
+ =\frac{L_{n+1}(t+h)}{L_n(t)}
+ \longrightarrow\frac{L_{n+1}(t)}{L_n(t)}.
+\]
+这里分子由单调收敛定理取极限。$t=0$ 时只有 $n=0$ 可条件化，此时使用先验，(1) 的尾概率为 $\E e^{-x\Lambda}$，(3) 的极限为 $\E\Lambda$。
+
 \q{2.13}{无等待席的单服务员银行}
 \record{}{相关 2007 期末 5 有限容量理发店，允许一人等待}
 \problem{银行只有一名服务员，顾客按速率 $\lambda$ 的泊松流到达，服务时间分布为 $G$，只在服务员空闲时允许顾客进入。求长期 (1) 入内速率，(2) 入内顾客比例，(3) 服务员忙碌时间比例。}
-假设服务时间独立同分布且与输入独立，均值 $b=\int_0^\infty(1-G(x))dx$。从一次服务结束到下一次结束为一个周期，由独立的空闲等待和服务组成，平均长 $1/\lambda+b$。每周期接纳一人，忙碌时间均值为 $b$，故更新报酬定理给出
+设服务时间独立同分布且与到达过程独立，记服务时间均值为 $b=\int_0^\infty(1-G(u))\,du$。
+
+\textbf{第一步，选择更新时点。} 每次服务结束时银行重新空闲。由泊松过程的强马尔可夫性质，从此时到下一位顾客到达的时间 $I$ 服从速率为 $\lambda$ 的指数分布，并与过去独立。该顾客立即进入并接受服务，设其服务时间为 $B$。因此完整周期为 $C=I+B$，各周期独立同分布，且 $\E C=1/\lambda+b$。
+
+\textbf{(1) 入内速率。} 记 $J(t)$ 为截至 $t$ 的已完成周期数，$A(t)$ 为入内人数。每个完整周期恰好接纳一人，未完成周期至多接纳一人。由更新过程强大数律，
 \[
- (1)\ \frac{\lambda}{1+\lambda b},\qquad
- (2)\ \frac{1}{1+\lambda b},\qquad
- (3)\ \frac{\lambda b}{1+\lambda b}.
+ \lim_{t\to\infty}\frac{A(t)}t
+ =\lim_{t\to\infty}\frac{J(t)}t
+ =\frac1{\E C}=\frac{\lambda}{1+\lambda b}.
 \]
-第二式为接纳速率除以输入速率。若 $b=\infty$，周期平均长度趋于无穷，空闲段均值仍有限，三极限分别为 $0,0,1$。
+
+\textbf{(2) 入内顾客比例。} 若 $N(t)$ 为到达总人数，则 $N(t)/t\to\lambda$ 几乎必然成立。对 $A(t)/N(t)=[A(t)/t]/[N(t)/t]$ 取极限，得到 $1/(1+\lambda b)$。
+
+\textbf{(3) 忙碌时间比例。} 把每个周期的忙碌时间 $B$ 作为报酬。若 $b<\infty$，更新报酬定理给出长期忙碌比例为 $\E B/\E C=\lambda b/(1+\lambda b)$。
+
+若 $b=\infty$，对周期长度先截断再应用强大数律，得到平均周期长度发散，因而 $J(t)/t\to0$。入内速率和入内比例于是都趋于零。累计空闲时间至多为前 $J(t)+1$ 个周期的空闲时间之和，除以 $J(t)+1$ 后右端趋于 $1/\lambda$。再乘上 $(J(t)+1)/t\to0$，可知空闲比例趋零，忙碌比例趋一。
+
 \q{2.14}{两点分布的更新计数}
 \record{原题 HW6}{}
 \problem{更新间隔 $X_n$ 取 1、2 的概率分别为 $1/3,2/3$。求 $P(N(t)=k)$，其中 $t=1,2,3$，$k$ 为非负整数。}
-由 $P(N(t)=k)=P(S_k\le t)-P(S_{k+1}\le t)$，其中 $S_k-k\sim\mathrm{Bin}(k,2/3)$，逐行相减得
+令 $S_0=0$，$S_k=X_1+\cdots+X_k$。第 $k$ 次更新已经发生而第 $k+1$ 次尚未发生，恰等价于 $S_k\le t<S_{k+1}$，故
+\[
+ P(N(t)=k)=P(S_k\le t)-P(S_{k+1}\le t).
+\]
+每个间隔为 1 加上一个取值为 0 或 1 的变量，因此 $S_k-k$ 等于前 $k$ 个间隔中出现 2 的次数。
+
+\textbf{$t=1$。} 只有 $X_1=1$ 时才发生更新，而 $S_2\ge2$，故 $P(N(1)=0)=2/3$，$P(N(1)=1)=1/3$。
+
+\textbf{$t=2$。} 首次更新一定发生，而两次更新当且仅当前两个间隔都等于 1，概率为 $(1/3)^2=1/9$。由 $S_3\ge3$，恰一次更新的概率为 $1-1/9=8/9$。
+
+\textbf{$t=3$。} 有 $P(S_1\le3)=1$。第二次更新未发生当且仅当前两个间隔均为 2，故 $P(S_2\le3)=1-(2/3)^2=5/9$。第三次更新须前三个间隔全为 1，故 $P(S_3\le3)=1/27$。依次作差，可得一次、两次和三次的概率分别为 $4/9$、$14/27$ 和 $1/27$。
+
+汇总如下，且因为 $S_k\ge k$，所有 $k>3$ 的概率均为零。
 \[
 \begin{array}{c|cccc}
 t\backslash k&0&1&2&3\\\hline
@@ -113,175 +318,390 @@ t\backslash k&0&1&2&3\\\hline
 3&0&4/9&14/27&1/27
 \end{array}
 \]
-例如 $P(S_2\le3)=1-4/9=5/9$，再减去三次均为 1 的概率 $1/27$，得到 $14/27$。其余概率为零。
+
 \q{2.15}{长期停车密度}
 \record{原题 HW6}{}
 \problem{第一辆车紧靠大门，其后车辆依次停成一列。车长 $X$ 的分布函数为 $1-e^{-x}$（$x\ge0$），相邻车距 $Y$ 在 $[0,1]$ 上均匀。以 $N_x$ 表示门外距离 $x$ 内的车辆数，求 $\lim_{x\to\infty}\E N_x/x$。}
-以每辆车靠门的一端为更新点。第一点在零，随后间距为车长加空隙，按各车独立同分布的模型，均值为 $1+1/2=3/2$。初等更新定理给出 $\lim_{x\to\infty}\E N_x/x=2/3$。若要求整辆车落入范围，计数至多差一辆，极限不变。
+\textbf{第一步，用车辆位置定义更新点。} 从大门向外量距离，取各车靠门的一端作为车辆的位置。第一辆车的位置为 $S_0=0$。设第 $i$ 辆车车长为 $X_i$，它与下一辆车的空隙为 $Y_i$，则第 $n+1$ 辆车的位置为 $S_n=\sum_{i=1}^n(X_i+Y_i)$。采用各车的车长与后方空隙组成的随机向量独立同分布的停车模型，间距 $X_i+Y_i$ 于是独立同分布。由边际分布，
+\[
+ \E(X_i+Y_i)=\int_0^\infty e^{-u}\,du+\int_0^1 y\,dy
+ =1+\frac12=\frac32.
+\]
+
+\textbf{第二步，应用初等更新定理。} 若 $M(x)=\max\{n\ge0:S_n\le x\}$，则靠门端位于 $[0,x]$ 的车辆数为 $N_x=1+M(x)$，其中 1 来自第一辆车。因此
+\[
+ \lim_{x\to\infty}\frac{\E N_x}{x}
+ =\lim_{x\to\infty}\left(\frac1x+\frac{\E M(x)}x\right)
+ =\frac{1}{3/2}=\frac23.
+\]
+若按整辆车均位于 $[0,x]$ 计数，由车辆互不重叠，只有跨越 $x$ 处的车辆可能使计数少一，所求极限仍为 $2/3$。
+
 \q{2.16}{有最小间隔的更新过程}
 \record{相关 HW5，2.10 指数间隔求和}{}
 \problem{更新过程的独立同分布间隔密度为 $f(x)=\rho e^{-\rho(x-\delta)}\ind_{\{x>\delta\}}$，$\delta,\rho>0$。求 $P(N(t)\ge k)$。}
-$X_i=\delta+E_i$，其中 $E_i$ 独立且服从速率 $\rho$ 的指数律。故 $S_k-k\delta$ 为形状 $k$ 的伽马变量。令 $u=t-k\delta$，对 $k\ge1$，
+\textbf{第一步，改写第 $k$ 次更新时刻。} 令 $E_i=X_i-\delta$，由题给密度，$E_i$ 是独立的速率 $\rho$ 指数变量。记 $S_k=\sum_{i=1}^kX_i$，则
 \[
-P(N(t)\ge k)=P(S_k\le t)=
-\begin{cases}0,&u\le0,\\
-1-e^{-\rho u}\sum_{j=0}^{k-1}(\rho u)^j/j!,&u>0.
-\end{cases}
+ P(N(t)\ge k)=P(S_k\le t)
+ =P\left(\sum_{i=1}^k E_i\le t-k\delta\right),\qquad k\ge1.
 \]
-$k=0$ 时概率为 1。
+若 $u=t-k\delta\le0$，因为每个 $E_i>0$ 几乎必然成立，上式为零。
+
+\textbf{第二步，用泊松计数计算和的分布。} 取速率为 $\rho$ 的泊松过程 $M$，其第 $k$ 次到达的时刻与 $\sum_{i=1}^kE_i$ 同分布。对于 $u>0$，第 $k$ 次到达不晚于 $u$，恰当且仅当 $M(u)\ge k$，故
+\[
+ P(N(t)\ge k)=P(M(u)\ge k)
+ =1-P(M(u)\le k-1)
+ =1-e^{-\rho u}\sum_{j=0}^{k-1}\frac{(\rho u)^j}{j!}.
+\]
+$k=0$ 时，$N(t)\ge0$ 恒成立，概率为 1。
+
 \q{2.17}{二阶 Erlang 间隔的更新函数}
 \record{原题 HW6}{}
 \problem{设更新间隔密度为 $\lambda^2xe^{-\lambda x}$（$x\ge0$），求更新函数 $m(t)=\E N(t)$。}
-把速率 $\lambda$ 的泊松过程 $M$ 每两次到达合为一次更新，每个新间隔恰为两个独立指数之和。故 $N(t)=\lfloor M(t)/2\rfloor$。利用 $\E(-1)^{M(t)}=e^{-2\lambda t}$ 得奇数概率为 $(1-e^{-2\lambda t})/2$，于是
+\textbf{第一步，构造更新过程。} 取速率 $\lambda$ 的泊松过程 $M$，其相邻到达间隔 $E_i$ 独立且均服从 $\mathrm{Exp}(\lambda)$。每两次到达记作一次更新，对应更新间隔 $E_{2j-1}+E_{2j}$。不同组使用互不相交的变量，故组间独立。每组在 $x>0$ 处的卷积密度为
 \[
-m(t)=\tfrac12\{\E M(t)-P(M(t)\text{ 为奇数})\}
-=\frac{\lambda t}{2}-\frac{1-e^{-2\lambda t}}4.
+ \int_0^x\lambda e^{-\lambda u}\lambda e^{-\lambda(x-u)}\,du
+ =\lambda^2xe^{-\lambda x},
 \]
+恰为题给密度。于是可在这个构造下取 $N(t)=\lfloor M(t)/2\rfloor$。
+
+\textbf{第二步，处理取整并计算期望。} 对整数 $m$，有 $\lfloor m/2\rfloor=(m-\ind_{\{m\text{ 为奇数}\}})/2$。由泊松概率质量函数，
+\[
+ \E(-1)^{M(t)}=e^{-\lambda t}\sum_{j=0}^\infty\frac{(-\lambda t)^j}{j!}
+ =e^{-2\lambda t}.
+\]
+同一期望也等于偶数概率减去奇数概率，即 $1-2P(M(t)\text{ 为奇数})$。因此
+\[
+ m(t)=\frac{\E M(t)-P(M(t)\text{ 为奇数})}{2}
+ =\frac{\lambda t}{2}-\frac{1-e^{-2\lambda t}}{4}.
+\]
+
 \q{2.18}{观察时刻所在间隔的全寿命}
 \record{相关 HW5，2.1(4)}{相关 2021 期末 3(2) 只求剩余寿命}
 \problem{对时齐泊松过程求时刻 $t$ 所在间隔的全寿命 $\beta_t=S_{N(t)+1}-S_{N(t)}$ 的分布。}
-由 2.6，$\beta_t=V(t)+W(t)$ 为两个独立变量之和。年龄的连续部分在 $(0,t)$ 上密度为 $\lambda e^{-\lambda v}$，在 $t$ 还有原子。卷积给出 $x>0$ 时
+\textbf{第一步，分别求年龄和剩余寿命。} 设 $V=t-S_{N(t)}$、$W=S_{N(t)+1}-t$，则 $\beta_t=V+W$。$W$ 只由 $t$ 以后的增量决定，服从 $\mathrm{Exp}(\lambda)$，并由独立增量性质知它与 $V$ 独立。对 $0\le v<t$，$V>v$ 等价于长度为 $v$ 的截至 $t$ 的区间内无到达，端点取等的事件概率为零。因此 $P(V>v)=e^{-\lambda v}$。年龄在 $(0,t)$ 上有密度 $\lambda e^{-\lambda v}$，且在 $t$ 有质量 $P(N(t)=0)=e^{-\lambda t}$。当 $t=0$，年龄恒为零。
+
+\textbf{第二步，对年龄积分。} 当 $0\le x<t$ 时，若 $V>x$ 则 $\beta_t>x$ 必然成立。若 $V=v\le x$，只需 $W>x-v$，故
 \[
- f_{\beta_t}(x)=\int_0^{\min(x,t)}\lambda^2 e^{-\lambda x}dv+
- \ind_{\{x>t\}}e^{-\lambda t}\lambda e^{-\lambda(x-t)}
- =\lambda e^{-\lambda x}\big[\lambda\min(x,t)+\ind_{\{x>t\}}\big].
+ P(\beta_t>x)=e^{-\lambda x}
+ +\int_0^x e^{-\lambda(x-v)}\lambda e^{-\lambda v}\,dv
+ =e^{-\lambda x}(1+\lambda x).
 \]
-积分后 $x\ge0$ 时分布函数为 $1-e^{-\lambda x}(1+\lambda\min(x,t))$。
+当 $x\ge t$ 时，年龄的连续部分和 $t$ 处的原子都要纳入积分，故
+\[
+ P(\beta_t>x)=\int_0^t e^{-\lambda(x-v)}\lambda e^{-\lambda v}\,dv
+ +e^{-\lambda(x-t)}e^{-\lambda t}
+ =e^{-\lambda x}(1+\lambda t).
+\]
+所以 $\beta_t$ 的分布函数在 $x<0$ 时为零，在 $x\ge0$ 时为 $1-e^{-\lambda x}(1+\lambda\min\{x,t\})$。
+
 \q{2.19}{年龄过程的转移核与极限}
 \record{}{相关 2021 期末 3(2) 泊松流的剩余寿命}
 \problem{设更新间隔的分布函数为 $F$，年龄为 $\delta_t=t-S_{N(t)}$。证明年龄是马尔可夫过程，求转移分布函数 $P(\delta_{s+t}\le y\mid\delta_s=x)$ 及 $\lim_{t\to\infty}P(\delta_t>z)$。}
-设间隔严格为正，$\bar F=1-F$，$U=\sum_{k\ge0}F^{*k}$ 表示更新测度，含零点单位质量。当前年龄为 $x$ 时，当前间隔已超过 $x$，剩余等待的分布为
-$H_x(u)=[F(x+u)-F(x)]/\bar F(x)$，其中 $\bar F(x)>0$。首次更新后各间隔重新独立取样，故给定整个过去的未来律只依赖 $x$，并且与起始时刻无关。
+\textbf{第一步，求下一次更新的条件分布。} 设更新间隔严格为正，记 $\bar F=1-F$。给定截至 $s$ 的更新历史，已结束的间隔均已知，而当前间隔只已知其大于当前年龄 $x=\delta_s$。因此，在 $\bar F(x)>0$ 的状态，下一次更新还需等待的时间 $R$ 满足
+\[
+ P(R>u\mid\delta_s=x,\ \text{截至 }s\text{ 的历史})
+ =\frac{\bar F(x+u)}{\bar F(x)},\qquad u\ge0.
+\]
+其分布函数为 $H_x(u)=[F(x+u)-F(x)]/\bar F(x)$。在下一次更新后，各后续间隔与此前历史及 $R$ 独立，分布仍为 $F$。因此整个未来年龄过程的条件律由 $x$ 决定，年龄过程是时齐马尔可夫过程。
 
-从零开始时，按最后一次更新时刻 $v$ 分解，记
+\textbf{第二步，求转移分布。} 写 $U=\sum_{j\ge0}F^{*j}$ 为更新测度，其中 $F^{*0}$ 是零点单位质量。从年龄零出发，若最后一次更新在 $v\le t$，则年龄等于 $t-v$，且从 $v$ 起的下一间隔须大于 $t-v$。分别对各 $S_j$ 的分布积分，再相加，得到
 \[
- K_0(t,y)=\int_{[0,t]}\ind_{\{t-v\le y\}}\bar F(t-v)\,U(dv).
+ K_0(t,y)=P(\delta_t\le y\mid\delta_0=0)
+ =\int_{[0,t]}\ind_{\{t-v\le y\}}\bar F(t-v)\,U(dv).
 \]
-若未来 $t$ 内未更新，年龄变为 $x+t$，否则按首次更新时刻积分，得到
+从年龄 $x$ 出发，在 $R>t$ 时年龄增长到 $x+t$。在 $R=u\le t$ 时，年龄在时刻 $u$ 归零，余下 $t-u$ 时间适用 $K_0$。因此
 \[
- F(y,t,x)=\ind_{\{x+t\le y\}}\frac{\bar F(x+t)}{\bar F(x)}
- +\int_{(0,t]} K_0(t-u,y)\,dH_x(u).
+ P(\delta_{s+t}\le y\mid\delta_s=x)
+ =\ind_{\{x+t\le y\}}\frac{\bar F(x+t)}{\bar F(x)}
+ +\int_{(0,t]}K_0(t-u,y)\,dH_x(u).
 \]
-当 $F$ 非格点且 $0<\mu=\E X_1<\infty$，对 $g(u)=\ind_{\{u>z\}}\bar F(u)$（$z\ge0$）用关键更新定理。该函数可积且仅在阈值后单调下降，故直接黎曼可积，得到
+
+\textbf{第三步，求长期尾概率。} 对 $z\ge0$，按最后一次更新时刻分解得
 \[
-\lim_{t\to\infty}P(\delta_t>z)=\lim_{t\to\infty}\int_{[0,t]}g(t-v)U(dv)
-=\frac1\mu\int_z^\infty\bar F(u)\,du.
+ P(\delta_t>z)=\int_{[0,t]}g(t-v)\,U(dv),
+ \qquad g(u)=\ind_{\{u>z\}}\bar F(u).
 \]
-$z<0$ 时为 1。一般分布的极限未必存在，例如间隔恒为 1 时年龄是 $t-\lfloor t\rfloor$，取 $z=1/2$ 即见振荡。
+若 $F$ 非格点且 $\mu=\E X_1\in(0,\infty)$，则 $g$ 在 $[0,z]$ 为零，在 $(z,\infty)$ 单调不增且可积，因此直接黎曼可积。由关键更新定理，
+\[
+ \lim_{t\to\infty}P(\delta_t>z)
+ =\frac1\mu\int_0^\infty g(u)\,du
+ =\frac1\mu\int_z^\infty\bar F(u)\,du.
+\]
+若 $z<0$，尾概率恒为 1。题设若不限制间隔分布，极限未必存在。例如间隔恒为 1 时，$\delta_t=t-\lfloor t\rfloor$，以 $z=1/2$ 为例，沿整数时刻尾概率为 0，沿 $t=n+3/4$ 时尾概率为 1。
+
 \q{2.20}{更新方程解的线性增长}
 \record{相关 HW6，2.15 初等更新定理}{}
 \problem{设 $A(t)=a(t)+\int_0^t A(t-x)dF(x)$，其中 $a$ 有界非减、$a(0)=0$，$a^*=\lim_{t\to\infty}a(t)$，更新间隔均值 $\mu<\infty$。证明 $A(t)/t\to a^*/\mu$。}
-对局部有界解迭代得 $A(t)=\int_{[0,t]}a(t-u)U(du)$，因为余项绝对值不超过 $\sup_{[0,t]}|A|P(S_n\le t)\to0$。由 $a(0)=0$ 及单调性，$0\le a\le a^*$。给定 $\varepsilon>0$ 取 $b$ 使 $a(b)>a^*-\varepsilon$，则 $t>b$ 时
+\textbf{第一步，展开更新方程。} 设间隔严格为正且 $A$ 是局部有界的解。记 $S_n$ 为第 $n$ 次更新时刻，$U=\sum_{j\ge0}F^{*j}$ 为含零点单位质量的更新测度。逐次代入方程 $n$ 次，得到
 \[
-(a^*-\varepsilon)U([0,t-b])\le A(t)\le a^*U([0,t]).
+ A(t)=\sum_{j=0}^{n-1}\int_{[0,t]}a(t-u)\,dF^{*j}(u)
+ +\int_{[0,t]} A(t-u)\,dF^{*n}(u).
 \]
-由初等更新定理 $U([0,t])=1+\E N(t)\sim t/\mu$，两端除以 $t$ 后先令 $t\to\infty$ 再令 $\varepsilon\downarrow0$ 得 $A(t)/t\to a^*/\mu$。
+最后一项的绝对值至多为 $\sup_{0\le r\le t}|A(r)|\,P(S_n\le t)$。由强大数律，$S_n/n\to\mu>0$ 几乎必然成立，故对每个固定的 $t$，这个上界趋于零。又因为 $a$ 非减且 $a(0)=0$，所以 $a\ge0$，可以对和应用单调收敛定理。于是
+\[
+ A(t)=\int_{[0,t]}a(t-u)\,U(du).
+\]
+
+\textbf{第二步，用更新测度夹住 $A(t)$。} 给定 $\varepsilon>0$，由 $a(t)\to a^*$ 选取 $b\ge0$，使 $a(r)\ge a^*-\varepsilon$ 对所有 $r\ge b$ 成立。对于 $t>b$，当 $0\le u\le t-b$ 时有 $t-u\ge b$。利用被积函数非负且处处至多为 $a^*$，得
+\[
+ (a^*-\varepsilon)U([0,t-b])\le A(t)\le a^*U([0,t]).
+\]
+
+\textbf{第三步，利用初等更新定理。} 因为 $U([0,r])=1+\E N(r)$，故 $U([0,r])/r\to1/\mu$。对固定的 $b$，再乘以 $(t-b)/t\to1$，可知 $U([0,t-b])/t\to1/\mu$。将上述不等式除以 $t$ 并取上下极限，得到
+\[
+ \frac{a^*-\varepsilon}{\mu}
+ \le\liminf_{t\to\infty}\frac{A(t)}{t}
+ \le\limsup_{t\to\infty}\frac{A(t)}{t}
+ \le\frac{a^*}{\mu}.
+\]
+令 $\varepsilon\downarrow0$，即得 $A(t)/t\to a^*/\mu$。
 \q{2.21}{独立删点与时间缩放}
 \record{相关 HW3，1.18 独立筛选}{}
 \problem{更新间隔分布为 $F$，每个事件独立地以概率 $1-q$ 删除，并将时间单位扩大为 $1/q$ 倍。证明所得事件流仍是更新过程，间隔分布为 $F(x;q)=\sum_{n\ge1}(1-q)^{n-1}qF^{*n}(x/q)$。}
-每点独立保留的概率为 $q\in(0,1]$。从上个保留点起到下个保留点所需原间隔数 $K$ 满足 $P(K=n)=q(1-q)^{n-1}$。各段使用互不重叠的独立间隔，给定各段长度后独立，而段长也独立同分布。按题给公式将一个新间隔写成 $qS_K$（以 $1/q$ 为新时间单位），故新间隔独立同分布，
+设原间隔为 $T_1,T_2,\ldots$，依次给原事件加上独立的保留标记，每个标记为保留的概率为 $q$，并且标记与间隔序列独立。以零时刻为起点，令 $K_j$ 为从上一保留点到第 $j$ 个保留点经历的原间隔数。对任意正整数 $k_1,\ldots,k_m$，事件 $K_j=k_j$（$1\le j\le m$）要求每一段先删去 $k_j-1$ 个点，再保留最后一个点，因而
 \[
-F(x;q)=\sum_{n\ge1}q(1-q)^{n-1}F^{*n}(x/q).
+ P(K_1=k_1,\ldots,K_m=k_m)=\prod_{j=1}^m (1-q)^{k_j-1}q.
 \]
-因此新流仍为更新过程。
+所以各段长独立同分布。用 $M_j=\sum_{i=1}^j K_i$ 表示第 $j$ 个保留点的原编号，并令 $M_0=0$。以原来 $1/q$ 个时间单位作为一个新单位后，第 $j$ 段的数值长度为
+\[
+ W_j=q\sum_{i=M_{j-1}+1}^{M_j}T_i .
+\]
+给定全部段长，各段所用的原间隔指标互不重合，且第 $j$ 段的条件分布函数为 $F^{*K_j}(x/q)$。再对段长求平均，利用它们的独立性，
+\[
+ P(W_1\le x_1,\ldots,W_m\le x_m)
+ =\prod_{j=1}^m\left[\sum_{n=1}^\infty(1-q)^{n-1}qF^{*n}(x_j/q)\right].
+\]
+联合分布分解成相同形式的边缘分布的乘积，故缩放后的间隔独立同分布，所得过程是间隔分布为题给 $F(x;q)$ 的更新过程。
 \q{2.22}{删点后的拉普拉斯变换}
 \record{}{}
 \problem{沿用 2.21，令 $\phi(s)$ 为原间隔的拉普拉斯变换，求 $F(x;q)$ 对应的拉普拉斯变换。}
-给定 $K=n$，$\E e^{-sqS_n}=\phi(sq)^n$。几何级数求和得到
-$\phi(s,q)=\sum_{n\ge1}q(1-q)^{n-1}\phi(sq)^n=q\phi(sq)/[1-(1-q)\phi(sq)]$。
+令 $T_i$ 为原间隔，$K$ 为到下一个保留点所经历的原间隔数。由 2.21，新间隔为 $W=q(T_1+\cdots+T_K)$，且 $K$ 与原间隔序列独立。因此给定 $K=n$，可对 $n$ 个原间隔分别取拉普拉斯变换，
+\[
+ \E(e^{-sW}\mid K=n)=\prod_{j=1}^n\E(e^{-sqT_j})=\phi(sq)^n.
+\]
+再使用 $K$ 的几何分布，
+\[
+ \begin{aligned}
+ \phi(s,q)&=\sum_{n=1}^\infty (1-q)^{n-1}q\phi(sq)^n\\
+ &=q\phi(sq)\sum_{m=0}^\infty[(1-q)\phi(sq)]^m
+ =\frac{q\phi(sq)}{1-(1-q)\phi(sq)}.
+ \end{aligned}
+\]
+当 $s\ge0$ 时，$0<\phi(sq)\le1$，公比小于 1。特别地，$\phi(0,q)=1$，而 $q=1$ 时上式退化为原变换 $\phi(s)$。
 \q{2.23}{前 r 个失效时刻}
 \record{}{}
 \problem{$n$ 个独立零件从零时刻同时工作，寿命均为速率 $\lambda$ 的指数变量。按失效先后排序，求 $X_{(1)},X_{(2)},\ldots,X_{(r)}$ 的联合密度，$1\le r\le n$。}
-在 $0<x_1<\cdots<x_r$ 上，按次序挑选 $r$ 个零件有 $n!/(n-r)!$ 种。其余 $n-r$ 个均须活到 $x_r$ 以后。相乘得
+寿命分布连续，故几乎必然没有并列。取 $0<x_1<\cdots<x_r$，先固定依次失效的零件编号 $a_1,\ldots,a_r$。让零件 $a_j$ 在 $x_j$ 附近长度为 $dx_j$ 的小区间内失效，密度因子为 $\lambda e^{-\lambda x_j}$。每个其余零件的寿命须超过最后一个失效时刻 $x_r$，其生存概率为 $e^{-\lambda x_r}$。由各寿命独立，该编号序列对应的联合密度贡献为
 \[
-f(x_1,\ldots,x_r)=\frac{n!}{(n-r)!}\lambda^r
-\exp\left[-\lambda\left(\sum_{j=1}^rx_j+(n-r)x_r\right)\right].
+ \left(\prod_{j=1}^r\lambda e^{-\lambda x_j}\right)
+ (e^{-\lambda x_r})^{n-r}.
 \]
+第一名有 $n$ 种选择，第二名有 $n-1$ 种，依此类推，第 $r$ 名有 $n-r+1$ 种。这些编号序列互斥，密度贡献相同，故
+\[
+ f(x_1,\ldots,x_r)
+ =\frac{n!}{(n-r)!}\lambda^r
+ \exp\left[-\lambda\left(\sum_{j=1}^r x_j+(n-r)x_r\right)\right],
+ \qquad 0<x_1<\cdots<x_r.
+\]
+在此有序区域外，联合密度取零。当 $r=n$ 时，没有尚存零件，生存概率因子为 $1$。
 \q{2.24}{连续失效之间的间隔}
 \record{}{}
 \problem{沿用 2.23，令 $Y_1=X_{(1)},Y_i=X_{(i)}-X_{(i-1)}$（$2\le i\le n$）。判断 $Y_1,\ldots,Y_n$ 是否独立、是否同分布，给出证明。}
-令 $x_j=\sum_{i=1}^j y_i$，三角变换的雅可比为 1。上式中 $y_i$ 的系数为 $r-i+1+n-r=n-i+1$，故联合密度变为
-$\prod_{i=1}^r[(n-i+1)\lambda e^{-(n-i+1)\lambda y_i}\ind_{\{y_i>0\}}]$。间隔相互独立，第 $i$ 个为速率 $(n-i+1)\lambda$ 的指数律，$r\ge2$ 时不同分布。
+在 2.23 中取 $r=n$。从间隔到失效时刻的逆变换为 $x_j=y_1+\cdots+y_j$。因此时刻严格递增等价于每个 $y_i>0$。变换的雅可比矩阵为下三角矩阵，对角元均为 $1$，其行列式等于 $1$。对指数中的和重新排列，
+\[
+ \sum_{j=1}^n x_j
+ =\sum_{j=1}^n\sum_{i=1}^j y_i
+ =\sum_{i=1}^n(n-i+1)y_i,
+\]
+因为 $y_i$ 从 $x_i$ 开始一直出现在 $x_n$ 中。再把 $n!\lambda^n$ 写成 $\prod_{i=1}^n[(n-i+1)\lambda]$，便有
+\[
+ f_{Y_1,\ldots,Y_n}(y_1,\ldots,y_n)
+ =\prod_{i=1}^n\left[(n-i+1)\lambda\,
+ e^{-(n-i+1)\lambda y_i}\ind_{\{y_i>0\}}\right].
+\]
+每个因子都在正半轴积分为 $1$，故它就是相应的边缘密度，联合密度的乘积形式证明各间隔相互独立。第 $i$ 个间隔服从速率 $(n-i+1)\lambda$ 的指数分布。$n\ge2$ 时速率不同，故不同分布。$n=1$ 时只有一个间隔。
 \q{2.25}{条件间距、随机条件均值与联合密度}
 \record{部分 HW6 (1)(4)}{相关 2007 期末 3(1) 给定计数后的条件独立性}
 \problem{对时齐泊松流，(1) 给定 $N(t)=n$，判断 $S_1,S_2-S_1,\ldots,S_n-S_{n-1}$ 是否独立、同分布并证明。(2) 求 $\E(S_1\mid N(t))$ 的分布律。(3) 用前两问求 $\E(S_k\mid N(t))$ 的分布律。(4) 给定 $N(t)=n$，求 $S_i,S_k$ 的联合密度，$1\le i<k\le n$。}
-(1) 给定 $N(t)=n$，由 2.5，前 $n$ 个间距在正坐标和小于 $t$ 的区域有密度 $n!/t^n$。固定任一间距 $d$，其余区域体积为 $(t-d)^{n-1}/(n-1)!$，故各边缘密度均为 $n(1-d/t)^{n-1}/t$，$0<d<t$。$n\ge2$ 时任两个间距分别大于 $t/2$ 的概率均正，同时发生概率为零，故不独立。$n=1$ 时只有一个间距。
+设泊松流速率为 $\lambda$ 并先取 $t>0$，记 $D_j=S_j-S_{j-1}$，其中 $S_0=0$。
 
-(2) $N(t)=0$ 时，从 $t$ 起再等一次指数时间。若 $n\ge1$，用间距均值，故 $Z_1=\E(S_1\mid N(t))$ 在 $t+1/\lambda$ 的质量为 $\pi_0(\lambda t)$，在 $t/(n+1)$ 的质量为 $\pi_n(\lambda t)$，$n\ge1$。
-
-(3) 若 $n<k$，从 $t$ 起还需 $k-n$ 次到达。故 $Z_k=\E(S_k\mid N(t))$ 的分布为
+\textbf{(1) 求条件边缘密度与检验独立性。}
+给定 $N(t)=n\ge1$，由 2.5，$(S_1,\ldots,S_n)$ 在 $0<s_1<\cdots<s_n<t$ 上的条件密度为 $n!/t^n$。由 $s_j=\sum_{\ell=1}^j d_\ell$ 可知，间距变换的雅可比行列式为 $1$，因而 $(D_1,\ldots,D_n)$ 在 $d_j>0,\ \sum_j d_j<t$ 上仍有该常密度。固定 $D_j=d\in(0,t)$，其余 $n-1$ 个间距之和小于 $t-d$。将它们取累加和，得到有序的 $n-1$ 个坐标，其区域体积等于边长为 $t-d$ 的立方体体积除以 $(n-1)!$，因为每种严格排序划分出相同体积。故
 \[
-P(Z_k=z_n)=\pi_n(\lambda t),\quad
-z_n=\begin{cases}
-t+(k-n)/\lambda,&0\le n<k,\\
-kt/(n+1),&n\ge k.
-\end{cases}
+ f_{D_j\mid N(t)=n}(d)
+ =\frac{n!}{t^n}\frac{(t-d)^{n-1}}{(n-1)!}
+ =\frac{n}{t}(1-d/t)^{n-1},\qquad 0<d<t.
 \]
-这里取 $t>0$。当 $t=0$ 时 $Z_k=k/\lambda$ 几乎必然成立。
+各间距同分布。由密度积分得到 $P(D_j>u\mid N(t)=n)=(1-u/t)^n$（$0\le u\le t$）。当 $n\ge2$，任取两个间距，它们各自超过 $t/2$ 的条件概率均为 $2^{-n}$，但二者同时超过 $t/2$ 时总和会超过 $t$，其条件概率为零，所以各间距不独立。$n=1$ 时只有一个间距，$n=0$ 时没有需要比较的间距。
 
-(4) 给定 $S_i=x,S_k=y$ 的位置，三个区间中分别还要排列 $i-1,k-i-1,n-k$ 个点。将 2.5 的常密度乘三个有序区域体积得
+\textbf{(2) 求 $\E(S_1\mid N(t))$ 的分布律。}
+利用 (1) 的尾概率，当 $n\ge1$ 时，
+\[
+ \E(D_j\mid N(t)=n)=\int_0^t(1-u/t)^n\,du=\frac{t}{n+1}.
+\]
+当 $n=0$ 时，$S_1=t+W$，其中 $W$ 是从 $t$ 起等候的第一次到达时间。由独立增量，$P(W>u\mid N(t)=0)=e^{-\lambda u}$，故 $\E(W\mid N(t)=0)=1/\lambda$。于是 $Z_1=\E(S_1\mid N(t))$ 在 $t+1/\lambda$ 处的质量为 $\pi_0(\lambda t)$，在 $t/(n+1)$ 处的质量为 $\pi_n(\lambda t)$（$n\ge1$）。
+
+\textbf{(3) 求 $\E(S_k\mid N(t))$ 的分布律。}
+若 $n\ge k$，则 $S_k=\sum_{j=1}^k D_j$。条件期望的线性性给出 $\E(S_k\mid N(t)=n)=kt/(n+1)$。若 $n<k$，则从 $t$ 起还要等 $k-n$ 次到达，未来过程与 $N(t)$ 独立，每次等待的均值为 $1/\lambda$。因此
+\[
+ z_n=\E(S_k\mid N(t)=n)=
+ \begin{cases}
+ t+(k-n)/\lambda,&0\le n<k,\\
+ kt/(n+1),&n\ge k .
+ \end{cases}
+\]
+前一组值严格大于 $t$，后一组值严格小于 $t$，且两组内部均严格递减，所以 $P(\E(S_k\mid N(t))=z_n)=\pi_n(\lambda t)$。若 $t=0$，则计数恒为零，相应的条件均值为常数 $k/\lambda$，其中 $k=1$ 即得 (2) 的情形。
+
+\textbf{(4) 积分求两个时刻的联合密度。}
+在给定 $N(t)=n$ 的有序区域中固定第 $i$ 个坐标为 $x$，第 $k$ 个坐标为 $y$，其中 $0<x<y<t$。其余点分成三组，分别有 $i-1$ 个落在 $(0,x)$、$k-i-1$ 个落在 $(x,y)$、$n-k$ 个落在 $(y,t)$。长度为 $a$ 的区间放置 $m$ 个有序坐标，体积为 $a^m/m!$，由立方体按 $m!$ 个坐标次序等分得到。三个区域独立限定各自的坐标，故用其体积积对常密度 $n!/t^n$ 积分，得到
 \[
  f_{i,k\mid n}(x,y)=
  \frac{n!\,x^{i-1}(y-x)^{k-i-1}(t-y)^{n-k}}
- {t^n(i-1)!(k-i-1)!(n-k)!},\quad 0<x<y<t.
+ {t^n(i-1)!(k-i-1)!(n-k)!},\qquad 0<x<y<t.
 \]
+其余区域密度为零。某组无点时，其体积因子按 $1$ 计。
 \q{2.26}{两个到达时刻与条件等待}
 \record{部分 HW6 (1)(3)}{相关 2007 期末 3(1)(2) 将第二坐标改为剩余时间}
 \problem{对速率 $\lambda$ 的时齐泊松过程，$S_0=0$。(1) 求 $(S_2,S_5)$ 联合密度。(2) 求 $\E(S_1\mid N(t)\ge1)$。(3) 给定 $N(t)=1$ 求 $(S_1,S_2)$ 的联合密度。}
-(1) $S_2$ 和 $S_5-S_2$ 独立，分别为形状 2、3 的伽马变量。联合密度为 $f_{S_2,S_5}(x,y)=\lambda^5x(y-x)^2e^{-\lambda y}/2$，$0<x<y$。
+\textbf{(1) 从两段等待时间换元。}
+记 $U=S_2$ 和 $V=S_5-S_2$。前者是前两个指数间隔之和，后者是接着三个指数间隔之和。两段取自互不重叠的间隔，故相互独立。由指数间隔之和的伽马密度，
+\[
+ f_U(u)=\lambda^2u e^{-\lambda u},\qquad
+ f_V(v)=\frac{\lambda^3v^2}{2}e^{-\lambda v},\qquad u,v>0.
+\]
+对于 $(S_2,S_5)=(x,y)$，逆变换为 $(u,v)=(x,y-x)$，雅可比行列式为 $1$，且 $u,v>0$ 对应于 $0<x<y$。因此
+\[
+ f_{S_2,S_5}(x,y)=f_U(x)f_V(y-x)=\frac{\lambda^5}{2}x(y-x)^2e^{-\lambda y},\qquad 0<x<y.
+\]
+其余区域密度为零。
 
-(2) $N(t)\ge1$ 即 $S_1\le t$，故
-$\E(S_1\mid N(t)\ge1)=\int_0^t x\lambda e^{-\lambda x}dx/(1-e^{-\lambda t})=1/\lambda-t/(e^{\lambda t}-1)$。
+\textbf{(2) 对截断后的指数分布取均值。}
+取 $t>0$。事件 $N(t)\ge1$ 等价于 $S_1\le t$，其概率为 $1-e^{-\lambda t}$。因此条件密度是在 $(0,t)$ 上把原指数密度除以此概率。分部积分得
+\[
+ \int_0^t x\lambda e^{-\lambda x}\,dx
+ =[-x e^{-\lambda x}]_0^t+\int_0^t e^{-\lambda x}\,dx
+ =-t e^{-\lambda t}+\frac{1-e^{-\lambda t}}{\lambda}.
+\]
+故 $\E(S_1\mid N(t)\ge1)=1/\lambda-t/(e^{\lambda t}-1)$。
 
-(3) 给定 $N(t)=1$，唯一的点在 $(0,t)$ 均匀分布，之后的 $S_2-t$ 为与它独立的指数变量。故联合密度为 $\lambda e^{-\lambda(y-t)}/t$，$0<x<t<y$。
+\textbf{(3) 分别考察 $t$ 前后的到达。}
+给定 $N(t)=1$，对 $0<x<t$，唯一的点落在 $(0,x]$ 的条件概率为
+\[
+ \frac{P(N(x)=1)P(N(t)-N(x)=0)}{P(N(t)=1)}
+ =\frac{\lambda x e^{-\lambda x}e^{-\lambda(t-x)}}{\lambda t e^{-\lambda t}}
+ =\frac{x}{t}.
+\]
+所以 $S_1$ 的条件密度为 $1/t$。在该条件下，$S_2$ 就是 $t$ 之后的第一次到达。独立增量说明 $t$ 后的过程与 $t$ 前的到达位置及计数独立，故 $S_2-t$ 与 $S_1$ 在此条件下独立，且 $P(S_2-t>u\mid N(t)=1)=e^{-\lambda u}$。将这两个密度相乘，并将第二坐标平移回 $S_2$，得到
+\[
+ f_{S_1,S_2\mid N(t)=1}(x,y)=\frac{\lambda}{t}e^{-\lambda(y-t)},\qquad 0<x<t<y.
+\]
+其余区域密度为零。
 \q{2.27}{两股独立泊松流}
 \record{部分 HW5 (1)}{}
 \problem{两股独立时齐泊松流 $N_i$ 速率为 $\lambda_i$，第 $n$ 次到达时刻为 $S_n^{(i)}$，$S_0^{(i)}=0$。(1) 证明叠加流为速率 $\lambda_1+\lambda_2$ 的时齐泊松流。(2) 求 $N_1(S_1^{(2)}),N_1(S_2^{(2)})$ 的分布律。(3) 求 $S^{(1)}_{N_2(t)}$ 的密度。}
-(1) 记 $L=\lambda_1+\lambda_2$。叠加流初值为零，任意不交区间的计数由相互独立的两组增量分别相加，仍独立。长度 $h$ 内的母函数相乘为 $e^{Lh(z-1)}$，故是速率 $L$ 的时齐泊松流。
-
-(2) 给定第二股第 $r$ 次到达时刻 $u$，第一股的计数服从参数 $\lambda_1u$ 的泊松律。按伽马密度混合，对 $r=1,2$ 和 $k\ge0$，
+\textbf{(1) 验证叠加后的增量性质。}
+令 $N=N_1+N_2$，记 $L=\lambda_1+\lambda_2$。显然 $N(0)=0$。对一组互不相交的时间区间，同一股流在各区间的增量独立，两股流又彼此独立。因此把同一区间内的两个增量相加，所得各区间的增量仍彼此独立。对长度为 $h$ 的区间，两个增量分别服从参数 $\lambda_1h$ 和 $\lambda_2h$ 的泊松律，其和的母函数为
 \[
- P(N_1(S_r^{(2)})=k)=\int_0^\infty\pi_k(\lambda_1u)
- \frac{\lambda_2^ru^{r-1}e^{-\lambda_2u}}{(r-1)!}\,du
- =\binom{k+r-1}{k}\Big(\frac{\lambda_1}L\Big)^k\Big(\frac{\lambda_2}L\Big)^r.
+ e^{\lambda_1h(z-1)}e^{\lambda_2h(z-1)}=e^{Lh(z-1)}.
 \]
-即 $r=1$ 为从零起的几何律，$r=2$ 时组合因子为 $k+1$。
+这就是参数 $Lh$ 的泊松母函数，且只依赖区间长度。故叠加流为速率 $L$ 的时齐泊松流。
 
-(3) 记 $Z=S^{(1)}_{N_2(t)}$。当 $N_2(t)=0$ 时 $Z=0$，故 $P(Z=0)=e^{-\lambda_2t}$。对正整数下标再混合，得正半轴密度
+\textbf{(2) 以第二股流的到达时刻为条件。}
+对 $r=1,2$，令 $U=S_r^{(2)}$。由于第一股流与 $U$ 独立，给定 $U=u$ 后，$N_1(U)$ 服从参数 $\lambda_1u$ 的泊松律。另一方面，$U$ 是第二股流的前 $r$ 个指数间隔之和，密度为 $\lambda_2^ru^{r-1}e^{-\lambda_2u}/(r-1)!$（$u>0$）。对任意 $k\ge0$，
 \[
- f_Z(x)=e^{-\lambda_2t-\lambda_1x}\sum_{k=1}^\infty
- \frac{(\lambda_2t)^k\lambda_1^kx^{k-1}}{k!(k-1)!},\quad x>0.
+ \begin{aligned}
+ P(N_1(U)=k)
+ &=\int_0^\infty \frac{(\lambda_1u)^k e^{-\lambda_1u}}{k!}
+ \frac{\lambda_2^ru^{r-1}e^{-\lambda_2u}}{(r-1)!}\,du\\
+ &=\frac{\lambda_1^k\lambda_2^r}{k!(r-1)!}
+ \frac{(k+r-1)!}{L^{k+r}}
+ =\binom{k+r-1}{k}\left(\frac{\lambda_1}{L}\right)^k
+ \left(\frac{\lambda_2}{L}\right)^r.
+ \end{aligned}
 \]
-此部分积分为 $1-e^{-\lambda_2t}$，完整分布须包括零点原子。
+第二行用了换元 $v=Lu$ 后的伽马积分。$r=1$ 时组合因子为 $1$，是从零起的几何律。$r=2$ 时组合因子为 $k+1$，最后一个因子为 $(\lambda_2/L)^2$。
+
+\textbf{(3) 以第二股流在 $t$ 的计数为条件。}
+记 $Z=S^{(1)}_{N_2(t)}$。当 $N_2(t)=0$ 时，$Z=S_0^{(1)}=0$。当 $N_2(t)=k\ge1$ 时，由两股流独立，$Z$ 仍服从第一股流的第 $k$ 次到达时刻分布，即速率为 $\lambda_1$、形状为 $k$ 的伽马分布，取值严格为正。因此
+\[
+ \begin{aligned}
+ P(Z=0)&=e^{-\lambda_2t},\\
+ f_Z(x)&=\sum_{k=1}^\infty\pi_k(\lambda_2t)
+ \frac{\lambda_1^k x^{k-1}e^{-\lambda_1x}}{(k-1)!}\\
+ &= e^{-\lambda_2t-\lambda_1x}\sum_{k=1}^\infty
+ \frac{(\lambda_2t)^k\lambda_1^kx^{k-1}}{k!(k-1)!},\qquad x>0 .
+ \end{aligned}
+\]
+每个伽马密度在正半轴上积分为 $1$，故正半轴密度的积分为 $1-e^{-\lambda_2t}$。完整分布由该密度和零点的概率质量共同给出。
 \q{2.28}{几何批量的复合泊松流}
 \record{相关 HW6，2.11 复合泊松过程}{}
 \problem{令 $X(t)=\sum_{j=1}^{N(t)}\rho_j$，其中 $N$ 是速率 $\lambda$ 的泊松流，独立批量 $\rho_j$ 与 $N$ 独立，$P(\rho_j=k)=p(1-p)^{k-1}$，$k\ge1$。求 $X(t)$ 的母函数和均值。}
-每批的母函数为 $\sum_{k\ge1}p(1-p)^{k-1}z^k=pz/[1-(1-p)z]$。给定批数后取幂，再代入泊松母函数，得
+先求一批人数的母函数。对 $0\le z\le1$，按几何级数求和，
 \[
-\E z^{X(t)}=\exp\left\{\lambda t\left(\frac{pz}{1-(1-p)z}-1\right)\right\},
-\qquad \E X(t)=\lambda t/p,
+ g(z)=\E z^{\rho_j}=\sum_{k=1}^\infty p(1-p)^{k-1}z^k
+ =pz\sum_{m=0}^\infty[(1-p)z]^m=\frac{pz}{1-(1-p)z}.
 \]
-其中均值由在 $z=1$ 求导得到。
+给定 $N(t)=n$ 后，各批仍独立，故总人数的条件母函数为 $g(z)^n$，其中 $n=0$ 时空和为零、母函数为 $1$。用泊松概率对 $n$ 求平均，
+\[
+ G_t(z)=\E z^{X(t)}
+ =e^{-\lambda t}\sum_{n=0}^\infty \frac{(\lambda t g(z))^n}{n!}
+ =\exp\left\{\lambda t\left[\frac{pz}{1-(1-p)z}-1\right]\right\}.
+\]
+因为 $g(1)=1$ 且 $g'(z)=p/[1-(1-p)z]^2$，取 $z$ 从左趋于 $1$ 时的导数得
+\[
+ \E X(t)=G_t'(1^-)=\lambda t\, g'(1)=\frac{\lambda t}{p}.
+\]
+这里母函数的左导数等于期望，因为 $G_t'(z)=\sum_{k\ge1}kP(X(t)=k)z^{k-1}$，可用单调收敛令 $z\uparrow1$。
 \q{2.29}{前两次到达与固定时刻计数}
 \record{相关 HW5，2.2 条件分配；HW6，2.26}{相关 2020 小测 1 第 3(1) 条件计数}
 \problem{对速率 $\lambda$ 的泊松过程，任给实数 $x$、非负整数 $n$ 及 $t>0$，分别求 (1) $P(S_1\le x,N(t)=n)$ 和 (2) $P(S_2\le x,N(t)=n)$。}
-对 $r=1,2$，设 $P_r=P(S_r\le x,N(t)=n)$。$x\le0$ 时两者均为零。若 $0<x\le t$，由 2.2，给定 $N(t)=n$ 后需 $\mathrm{Bin}(n,x/t)\ge r$。记 $u=x/t$，则
+记 $P_r=P(S_r\le x,N(t)=n)$（$r=1,2$）。当 $x\le0$ 时，到达时刻几乎必然严格为正，故 $P_1=P_2=0$。当 $x>0$ 时，$S_r\le x$ 等价于 $N(x)\ge r$，从而
 \[
- P_1=\pi_n(\lambda t)[1-(1-u)^n],\qquad
- P_2=P_1-\pi_n(\lambda t)nu(1-u)^{n-1}\quad(n\ge1).
+ P_r=\pi_n(\lambda t)P(N(x)\ge r\mid N(t)=n).
 \]
-$n=0$ 时两者为零，端点取 $0^0=1$。若 $x>t$，另计独立增量，令 $a=\lambda(x-t)$，则
+据 $x$ 和 $t$ 的先后位置分别求条件概率。
+
+\textbf{当 $0<x\le t$ 时。}
+令 $u=x/t$。由 2.2，给定 $N(t)=n$，前段计数 $N(x)$ 服从 $\mathrm{Bin}(n,u)$。第一问用总概率减去零次到达的概率，第二问再减去恰好一次的概率。对于 $n\ge1$，
 \[
-\frac{P_1}{\pi_n(\lambda t)}=
-\begin{cases}1-e^{-a},&n=0,\\1,&n\ge1,\end{cases}
-\quad
-\frac{P_2}{\pi_n(\lambda t)}=
-\begin{cases}1-(1+a)e^{-a},&n=0,\\1-e^{-a},&n=1,\\1,&n\ge2.\end{cases}
+ \begin{aligned}
+ P_1&=\pi_n(\lambda t)[1-(1-u)^n],\\
+ P_2&=\pi_n(\lambda t)[1-(1-u)^n-nu(1-u)^{n-1}].
+ \end{aligned}
+\]
+$n=0$ 时，因 $N(x)\le N(t)=0$，两式的联合概率均为零。$x=t$ 时在二项概率中取 $0^0=1$，等价于直接代入 $N(x)=n$。
+
+\textbf{当 $x>t$ 时。}
+令 $M=N(x)-N(t)$，$a=\lambda(x-t)$。独立增量给出 $M\sim\mathrm{Pois}(a)$，且 $M$ 与 $N(t)$ 独立。给定 $N(t)=n$，要达到第 $r$ 次到达，新的区间内须有 $M\ge r-n$ 个点。若 $r\le n$，这个条件已经满足。若还差一次，所需概率为 $1-P(M=0)=1-e^{-a}$。若还差两次，则为 $1-P(M=0)-P(M=1)=1-(1+a)e^{-a}$。所以
+\[
+ P_1=\pi_n(\lambda t)\begin{cases}
+ 1-e^{-a},&n=0,\\ 1,&n\ge1,
+ \end{cases}
+ \qquad
+ P_2=\pi_n(\lambda t)\begin{cases}
+ 1-(1+a)e^{-a},&n=0,\\ 1-e^{-a},&n=1,\\ 1,&n\ge2 .
+ \end{cases}
 \]
 \q{2.30}{固定时刻与全路径上的跳跃}
 \record{相关 HW5，2.3(4) 随机连续性}{}
 \problem{令 $N$ 为速率 $\lambda$ 的泊松过程，$D(t)=\lim_{n\to\infty}[N(t)-N(t-1/n)]$。(1) 证明 $P(D(1)\in\{0,1\})=1$。(2) 求 $P(D(t)\in\{0,1\}\text{ 对所有 }t>0)$。}
-(1) $D_n=N(1)-N(1-1/n)$ 非负且递减，$P(D_n\ge1)=1-e^{-\lambda/n}\to0$。由递减连续性，极限几乎必然为零，所以题给并集概率为 1。
+\textbf{(1) 在固定时刻取极限。}
+记 $D_n(1)=N(1)-N(1-1/n)$。随着 $n$ 增大，区间 $(1-1/n,1]$ 缩小，故 $D_n(1)$ 是非负且不增的整数序列，极限存在。又因长度为 $1/n$ 的区间计数服从参数 $\lambda/n$ 的泊松分布，
+\[
+ P(D_n(1)\ge1)=1-e^{-\lambda/n}.
+\]
+事件 $\{D_n(1)\ge1\}$ 随 $n$ 递减，其交集就是 $\{D(1)\ge1\}$。由概率的递减连续性，$P(D(1)\ge1)=\lim_{n\to\infty}(1-e^{-\lambda/n})=0$，故 $D(1)=0$ 几乎必然成立，所求概率为 $1$。
 
-(2) 在概率为 1 的事件上，所有指数间隔均严格为正，且强大数定律给出 $S_k/k\to1/\lambda$，每个有界区间只有有限个到达点。对这样一条路径，任意 $t>0$ 都有
-$\lim_n[N(t)-N(t-1/n)]=\ind_{\{t\in\{S_1,S_2,\ldots\}\}}$。故按原式对每个 $t$ 允许取 0 或 1，概率为 1。若要求同一个 $i$ 对所有 $t$ 成立，则概率为 0，因为 $S_1/2$ 与 $S_1$ 处的极限分别为 0 和 1。
+\textbf{(2) 在同一条样本路径上分析所有时刻。}
+设 $T_j=S_j-S_{j-1}$ 为到达间隔。由于每个 $T_j$ 几乎必然严格为正，可数个事件 $\{T_j>0\}$ 的交集仍有概率 $1$。又由强大数定律，
+\[
+ \frac{S_k}{k}=\frac{1}{k}\sum_{j=1}^k T_j\longrightarrow \frac{1}{\lambda}>0
+ \qquad\text{几乎必然}.
+\]
+因此在同一个概率为 $1$ 的事件上，所有到达时刻严格递增且趋于无穷，每个有界区间内的到达数有限。
+
+固定这样一条路径，任取 $t>0$。若 $t$ 之前已有到达，则严格早于 $t$ 的最后一个到达时刻与 $t$ 之间相隔一段正时间。选足够大的 $n$，令 $1/n$ 小于该间隔，区间 $(t-1/n,t]$ 就只可能包含恰好发生在 $t$ 的到达。若 $t$ 之前没有到达，则只需选 $n>1/t$。因此这条路径上对每一个 $t>0$ 都有
+\[
+ D(t)=\ind_{\{t\in\{S_1,S_2,\ldots\}\}}\in\{0,1\}.
+\]
+这里路径的概率为 $1$ 的条件先于 $t$ 的选择，故题目所求的全路径事件概率为 $1$。
