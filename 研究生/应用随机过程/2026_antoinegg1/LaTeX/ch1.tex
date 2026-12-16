@@ -1,0 +1,238 @@
+\chap{1}{预备知识与随机过程的基本概念}
+\q{1.1}{从可列可加性到容斥公式}
+\record{部分 HW1 (1)–(3)}{}
+\problem{从概率公理证明 (1) $P(\varnothing)=0,P(A^c)=1-P(A)$，(2) 有限互斥事件的并满足可加性，(3) $P(A\cup B)=P(A)+P(B)-P(AB),P(A-B)=P(A)-P(AB)$，(4) 若 $B\subset A$，则 $P(A-B)=P(A)-P(B),P(B)\le P(A)$，(5) 证明 $n$ 个事件的容斥公式与 $P(\bigcup_i A_i)\le\sum_iP(A_i)$。}
+(1) 在 $\Omega$ 后接可列个空集，由可列可加性和非负性知 $P(\varnothing)=0$。再分解 $\Omega=A\sqcup A^c$ 得 $P(A^c)=1-P(A)$。
+(2) 有限个互斥事件后补空集，即得 $P(\bigcup_{i=1}^n A_i)=\sum_iP(A_i)$。
+
+(3) 由 $A=(A-B)\sqcup AB$ 得 $P(A-B)=P(A)-P(AB)$。再用 $A\cup B=(A-B)\sqcup B$ 得 $P(A\cup B)=P(A)+P(B)-P(AB)$。
+(4) 若 $B\subset A$，前式中 $AB=B$，故 $P(A)-P(B)=P(A-B)\ge0$。
+
+(5) 展开 $\ind_{\cup A_i}=1-\prod_i(1-\ind_{A_i})$ 后取期望，得
+\[
+P(\cup A_i)=\sum_{k=1}^n(-1)^{k+1}\sum_{i_1<\cdots<i_k}P(A_{i_1}\cdots A_{i_k}).
+\]
+又 $\ind_{\cup A_i}\le\sum_i\ind_{A_i}$，取期望即得并集界。
+\q{1.2}{等概率事件与包含关系}
+\record{相关 HW1，1.5 事件独立性}{}
+\problem{设 $P(A)=P(B), AB\subset C$。(1) 求 $P(A\bar B),P(AB),P(C)$。(2) 题目要求证明对任意事件 $D$，$A,\bar B,D$ 相互独立，$AB,\bar C,D$ 也相互独立。}
+(1) 记 $p=P(A)=P(B),u=P(AB)$。由并集概率至多为 1 及 $AB\subset C$，
+\[
+P(A\bar B)=p-u,\qquad (2p-1)^+\le u\le p,\qquad u\le P(C)\le1.
+\]
+原条件无法唯一确定三个值。在无原子空间中，可将 $AB,A-B,B-A,(A\cup B)^c$ 的概率依次取为 $u,p-u,p-u,1-2p+u$，再给 $AB$ 补入适量的点组成 $C$，故界可达。
+
+(2) 原命题不成立。取均匀空间 $\{1,2,3,4\}$，$A=\{1,2\},B=\{1,3\},C=\{1,4\},D=A$。则 $A,D$ 不独立，且 $AB$ 与 $\bar C$ 互斥而概率都为正。两组均不相互独立。
+\q{1.3}{两个集合生成的域}
+\record{原题 HW1}{}
+\problem{设 $A,B$ 为样本空间 $\Omega$ 中的事件。写出由集合族 $\{A,B\}$ 生成的 $\sigma$ 域的所有元素。}
+设 $D_1=AB,D_2=A\bar B,D_3=\bar AB,D_4=\bar A\bar B$。全部元素为
+$\{\bigcup_{j\in J}D_j:J\subseteq\{1,2,3,4\}\}$，含空并。每个块均由交与补得到，所有块的并又构成包含 $A,B$ 的 $\sigma$ 域。若有 $k$ 个非空块，恰有 $2^k$ 个元素。
+\q{1.4}{五类区间生成同一个 Borel 域}
+\record{原题 HW1}{}
+\problem{令 $\mathcal A_1,\ldots,\mathcal A_5$ 依次为实轴上 $(-\infty,a],(a,b],(a,b),[a,b),[a,b]$ 型的全体区间。(1) 证 $\{x\le a\}=\bigcap_{n\ge1}\{x<a+1/n\}$，$\{x<a\}=\bigcup_{n\ge1}\{x\le a-1/n\}$。(2) 证前两族互相包含于对方生成的域，因而生成同一域。(3) 证五族都生成 Borel 域。}
+(1) $x\le a$ 当且仅当对每个 $n$ 有 $x<a+1/n$，而 $x<a$ 当且仅当某个 $n$ 满足 $x\le a-1/n$。这给出所求交与并。
+
+(2) 由 $(a,b]=(-\infty,b]\setminus(-\infty,a]$ 和 $(-\infty,b]=\bigcup_{m>-b}(-m,b]$（$m$ 取正整数）得前两族互相生成。
+(3) 其余各族均由 Borel 集组成。开区间、左闭右开区间都可将左端点送至 $-\infty$，得到开射线，再用 (1) 得闭射线。闭区间同理直接生成闭射线。开射线生成所有开区间，任何开集为可数个有理端点开区间的并，故五族生成 $\mathcal B(\R)$。
+\q{1.5}{对独立事件做集合运算}
+\record{原题 HW1}{}
+\problem{已知事件 $A,B,C$ 相互独立，证明 $A\cup B,A-B,AB$ 各自与 $C$ 独立。}
+相互独立给出 $P(ABC)=P(AB)P(C)$。从 $P(AC)$ 中减去它，得 $P((A-B)C)=[P(A)-P(AB)]P(C)$。将 $P(AC)+P(BC)$ 减去它，得 $P((A\cup B)C)=P(A\cup B)P(C)$。
+\q{1.6}{分布函数与事件列极限}
+\record{部分 HW1 (1)(2)}{}
+\problem{已知 $F(x)=P(X\le x)$，$a<b$。用 $F$ 表示 (1) $a<X\le b,X>a,X=a,X\ge a$ 的概率，(2) $X<a,a\le X<b,a<X<b,a\le X\le b$ 的概率。(3) 令 $A_{2n}=(1/4,1/2+1/(2n)]$，$A_{2n+1}=(1/3,1/3+1/(2n+1)]$，$n\ge1$，求 $\bigcap_n\bigcup_{k\ge n}A_k$ 与 $\bigcup_n\bigcap_{k\ge n}A_k$ 的概率。}
+记 $F(u-)=P(X<u)$，在 (3) 中按 $X$ 落入区间理解。对 $a<b$，依题序有
+\[
+\begin{aligned}
+(1)\ &F(b)-F(a),\quad 1-F(a),\quad F(a)-F(a-),\quad 1-F(a-).\\
+(2)\ &F(a-),\quad F(b-)-F(a-),\quad F(b-)-F(a),\quad F(b)-F(a-).
+\end{aligned}
+\]
+(3) 偶数项递减至 $(1/4,1/2]$，奇数项递减至空集。无限多次出现的点集为前者，最终一直出现的点集为空。因此所求为 $F(1/2)-F(1/4)$ 和 $0$。有限个起始项不影响结果。
+\q{1.7}{随机变量运算的可测性}
+\record{部分 HW1 和、积、最大值}{}
+\problem{设 $X,Y$ 是随机变量，$X$ 离散。证明 $X+Y,X-Y,XY,X/Y$（$Y\ne0$）、$X\wedge Y,X\vee Y$ 也是随机变量。}
+对题中六种运算分别取 $h(x,y)=x+y,x-y,xy,x/y,\min(x,y),\max(x,y)$。固定 $x$ 后均为 $y$ 的 Borel 函数（商在 $y=0$ 处可补定为零）。若 $X$ 的可数值域为 $S$，则
+$\{h(X,Y)\le t\}=\bigcup_{x\in S}(\{X=x\}\cap\{h(x,Y)\le t\})$ 可测。一般情形也可直接用二维 Borel 映射的复合。
+\q{1.8}{独立性在可测变换下保持}
+\record{部分 HW1 和、积}{}
+\problem{设 $X,Y,Z$ 相互独立，$X$ 离散。证明 $X+Y,X-Y,XY,X/Y$（$Y\ne0$）各自与 $Z$ 独立。}
+互相独立给出 $P(X\in A,Y\in B,Z\in C)=P((X,Y)\in A\times B)P(Z\in C)$。对固定 $C$ 用单调类定理从矩形推广到所有二维 Borel 集，取 $h^{-1}(D)$ 即得 $h(X,Y)$ 与 $Z$ 独立。依次取上题的和、差、积、商即可。
+\q{1.9}{上极限与下极限}
+\record{}{}
+\problem{设 $\{X_n\}$ 是随机变量列。证明 $\limsup_n X_n=\inf_n\sup_{k\ge n}X_k$ 与 $\liminf_n X_n=\sup_n\inf_{k\ge n}X_k$ 都是随机变量。}
+$\{\sup_{k\ge n}X_k>t\}=\bigcup_{k\ge n}\{X_k>t\}$，下确界用小于号同理。再对 $n$ 取一次下确界或上确界，仍可测。极限可能取无穷值，故一般按扩展实值随机变量理解。
+\q{1.10}{几乎处处收敛的尾事件判据}
+\record{}{}
+\problem{设 $X,X_n$ 为随机变量。(1) 证 $\{X_n\to X\}=\bigcap_{m\ge1}\bigcup_{n\ge1}\bigcap_{k\ge n}\{|X_k-X|<1/m\}$。(2) 讨论几乎必然收敛与对每个 $m$ 有 $\lim_{n\to\infty}P(\bigcup_{k\ge n}\{|X_k-X|\ge1/m\})=0$ 的等价性。原式在 $P$ 前另印有 $\sum_{k=n}^\infty$。}
+(1) 对每个 $m$，存在 $n$ 使所有 $k\ge n$ 满足 $|X_k-X|<1/m$，正是逐点收敛的定义。依次将三个量词写成 $\bigcap_m\bigcup_n\bigcap_{k\ge n}$ 即得题式。
+
+(2) 令 $D_{mn}=\bigcup_{k\ge n}\{|X_k-X|\ge1/m\}$。不收敛事件为 $\bigcup_m\bigcap_n D_{mn}$，其概率为零等价于对每个 $m$，$\lim_nP(D_{mn})=0$，这里用了递减连续性。原书概率前多出的求和号应删去。若按尾和理解则不成立，例如取 $U$ 在 $(0,1)$ 均匀，$X_k=\ind_{\{U<1/k\}},X=0$，虽几乎处处收敛，尾事件概率 $1/n$ 的级数却发散。
+\q{1.11}{条件全概率公式}
+\record{原题 HW3}{}
+\problem{设 $\{B_n\}$ 为样本空间的可数分割，$P(B_nC)>0$。证明 $P(A\mid C)=\sum_nP(B_n\mid C)P(A\mid B_nC)$。}
+将 $AC$ 分成互斥的 $AB_nC$，则
+$P(A\mid C)=\sum_n P(AB_nC)/P(C)=\sum_nP(B_n\mid C)P(A\mid B_nC)$。
+\q{1.12}{分布变换与逆变换}
+\record{}{}
+\problem{(1) 连续随机变量 $X$ 的分布函数为 $F$，证 $F(X)$ 服从 $[0,1]$ 均匀分布。(2) 给定任意分布函数 $F$ 及 $U\sim U[0,1]$，证 $F^{-1}(U)$ 的分布函数为 $F$。}
+(1) 对 $0<u<1$ 令 $b=\sup\{x:F(x)\le u\}$。连续性和两端极限给出 $F(b)=u$，故 $P(F(X)\le u)=P(X\le b)=u$。这也涵盖 $F$ 有平坦段的情况。
+
+(2) 取广义逆 $Q(u)=\inf\{x:F(x)\ge u\}$。由右连续性 $Q(u)\le x$ 等价于 $u\le F(x)$，所以 $P(Q(U)\le x)=F(x)$。
+\q{1.13}{伯努利试验中的相容与独立}
+\record{相关 HW3，1.18 伯努利和}{}
+\problem{设 $X_1,\ldots,X_n$ 为独立同分布的伯努利变量，取 1 和 0 的概率为 $p,q=1-p$。令 $A=\{X_1+X_2=0\},B=\{X_2+X_3=2\},C=\{X_2+X_3=1\}$。判断 $A,B$ 是否相容、独立，$A,C$ 是否相容，并求 $P(\sum_{i=1}^n X_i=k)$，$0\le k\le n$。}
+$A$ 要求 $X_2=0$，$B$ 要求 $X_2=1$，故互斥。$P(A)P(B)=q^2p^2$，仅 $p=0,1$ 时独立。$AC$ 对应前三位 $001$，概率 $q^2p$，在非退化时相容。退化时该交集为零概率，是否为空还依赖样本空间。任选 $k$ 位为 1，其余为 0，共 $\binom nk$ 种互斥排列，故和取 $k$ 的概率为 $\binom nkp^kq^{n-k}$。
+\q{1.14}{尾概率求矩}
+\record{相关 HW11，4.15 尾积分}{}
+\problem{对非负整数值 $N$ 证明 $\E N=\sum_{n\ge1}P(N\ge n)=\sum_{n\ge0}P(N>n)$。设 $X\ge0$，分布函数为 $F$，求证 $\E X=\int_0^\infty(1-F(x))dx$ 及 $\E X^n=\int_0^\infty nx^{n-1}(1-F(x))dx$，$n\ge1$。}
+对每个样本点，非负整数 $N$ 等于它跨过的整数阈值数，故 \[N=\sum_{n\ge1}\ind_{\{N\ge n\}}=\sum_{n\ge0}\ind_{\{N>n\}}.\]取期望即得两尾和。又 $X^r=\int_0^\infty rx^{r-1}\ind_{\{X>x\}}\,dx$，由非负性用 Tonelli 定理得 $\E X^r=\int_0^\infty rx^{r-1}(1-F(x))\,dx$。取 $r=1$ 即为均值。
+\q{1.15}{截断正态}
+\record{原题 HW2}{}
+\problem{设 $X\sim N(\mu,\sigma^2)$。求给定 $X\ge0$ 的条件密度，并在 $\mu=2,\sigma=1$ 时计算 $\E(X\mid X\ge0)$。}
+将原密度在非负半轴上归一化，得 $f(x\mid X\ge0)=\ind_{\{x\ge0\}}\varphi((x-\mu)/\sigma)/[\sigma\Phi(\mu/\sigma)]$。令 $z=(x-\mu)/\sigma$，利用 $z\varphi(z)=-\varphi'(z)$ 得条件均值为 $\mu+\sigma\varphi(\mu/\sigma)/\Phi(\mu/\sigma)$。题给参数下为 $2+\varphi(2)/\Phi(2)\approx2.05525$。
+\q{1.16}{均匀样本排序}
+\record{相关 HW6，2.9、2.25 条件次序统计量}{}
+\problem{$X_1,\ldots,X_n$ 独立同分布于 $(0,t)$ 上的均匀分布，求顺序统计量 $X_{(1)}\le\cdots\le X_{(n)}$ 的联合密度。}
+原联合密度在立方体 $(0,t)^n$ 为 $t^{-n}$。每组严格有序坐标对应 $n!$ 个等密度排列，每个置换的雅可比绝对值为 1。重合概率为零，故密度为 $n!t^{-n}\ind_{\{0<x_1<\cdots<x_n<t\}}$。
+\q{1.17}{指数样本的次序统计量与竞争}
+\record{相关 HW6，2.26 到达时刻密度}{}
+\problem{设 $X_i$ 独立且服从速率 $\lambda_i$ 的指数律，$X_{(i)}$ 为顺序统计量。(1)(2) 当各速率均为 $\lambda$，求 $(X_{(n)},X_{(1)})$ 的联合密度与各 $X_{(i)}$ 的密度。(3) 求 $X_1+X_2$ 的分布函数。(4) $n\ge3$ 时求 $(X_{(2)},X_{(3)})$ 的联合密度。(5) 对 $t>0$，证 $P(X_1<X_2\mid\min(X_1,X_2)=t)=\lambda_1/(\lambda_1+\lambda_2)$。}
+记 $f_i(x)=\lambda_i e^{-\lambda_i x},F_i(x)=1-e^{-\lambda_i x},S_i(x)=1-F_i(x)$，$x>0$。同率时省去下标。
+
+(1) 最大值为 $u$、最小值为 $v$，选这两项的标号有 $n(n-1)$ 种，余项均居中。故 $n\ge2$ 时联合密度为 $n(n-1)f(u)f(v)[F(u)-F(v)]^{n-2}$，$0<v<u$。若 $n=1$ 两者相等，分布集中在对角线。
+
+(2) 选出第 $i$ 项的标号及其前面 $i-1$ 个标号，得密度
+$\frac{n!}{(i-1)!(n-i)!}F(x)^{i-1}f(x)S(x)^{n-i}$。
+
+(3) 对 $t\ge0$ 积分 $\int_0^t f_1(x)F_2(t-x)\,dx$ 得和的分布函数
+\[
+\begin{cases}
+1-(\lambda_2 e^{-\lambda_1t}-\lambda_1 e^{-\lambda_2t})/(\lambda_2-\lambda_1),&\lambda_1\ne\lambda_2,\\
+1-(1+\lambda t)e^{-\lambda t},&\lambda_1=\lambda_2=\lambda .
+\end{cases}
+\]
+(4) 设前三名依次为 $i,j,k$。第一名小于 $x$，其余未入前三的均大于 $y$，故在 $0<x<y$ 上第二、三名的联合密度是
+$\sum_{i,j,k\text{ 互异}}F_i(x)f_j(x)f_k(y)\prod_{\ell\notin\{i,j,k\}}S_\ell(y)$。
+
+(5) 在 $t$ 处由第一项先到的密度为 $f_1(t)S_2(t)$，除以最小值密度 $f_1(t)S_2(t)+f_2(t)S_1(t)$ 即得 $\lambda_1/(\lambda_1+\lambda_2)$。
+\q{1.18}{泊松次伯努利试验}
+\record{原题 HW3}{}
+\problem{独立同分布的伯努利变量 $X_i$ 成功概率 $0<p<1$，$N\sim\mathrm{Pois}(\lambda)$ 与它们独立。求 $\xi=\sum_{i=1}^NX_i$ 的分布、均值和方差。}
+给定 $N=n$，和为二项分布，故母函数为 $\E(1-p+ps)^N=e^{\lambda p(s-1)}$。比较系数得 $P(\xi=k)=e^{-\lambda p}(\lambda p)^k/k!$，均值和方差均为 $\lambda p$。
+\q{1.19}{独立泊松变量的和与分配}
+\record{原题 HW2}{相关 2019 期末 4(1)、2020 小测 1 第 3(1)、2021 期末 3(1) 泊松和的条件分配}
+\problem{设 $N_1,N_2,N_3$ 独立，$N_i\sim\mathrm{Pois}(\lambda_i)$。令 $S=N_1+N_2$。(1) 求 $P(S=n)$。(2) 求 $P(N_1=k\mid S=n)$。(3) 证明 $S$ 与 $N_3$ 独立。(4) 求 $\E(N_1\mid S),\E(S\mid N_1)$。}
+令 $S=N_1+N_2,L=\lambda_1+\lambda_2$。(1) 母函数相乘得 $e^{L(s-1)}$，故 $P(S=n)=e^{-L}L^n/n!$。
+(2) 用 $P(N_1=k)P(N_2=n-k)$ 除以上式，得 $\binom nk(\lambda_1/L)^k(\lambda_2/L)^{n-k}$（$L>0$）。
+(3) $S$ 是独立于 $N_3$ 的向量 $(N_1,N_2)$ 的函数，故与 $N_3$ 独立。
+(4) 由二项均值和独立性，$\E(N_1\mid S)=S\lambda_1/L$，$\E(S\mid N_1)=N_1+\lambda_2$。若 $L=0$ 则两者均为零。
+\q{1.20}{指示变量的条件期望}
+\record{相关 HW3，1.28 塔式法则}{}
+\problem{对事件 $A,B,C$ 的指标，证明 (1) $\E I_A=\E\E(I_A\mid I_B)$，(2) $\E(I_A\mid I_B)=\E[\E(I_A\mid I_B,I_C)\mid I_B]$，(3) $\E(I_A\mid I_B)=\E[\E(I_A\mid I_B)\mid I_B,I_C]$。}
+令 $\mathcal G=\sigma(I_B)\subseteq\mathcal H=\sigma(I_B,I_C)$，$U=I_A$。条件期望定义中取全集得 $\E U=\E\E(U\mid\mathcal G)$。对任意 $G\in\mathcal G$，$\E[\ind_G\E(U\mid\mathcal H)]=\E[\ind_G U]$，按唯一性得 $\E[\E(U\mid\mathcal H)\mid\mathcal G]=\E(U\mid\mathcal G)$。后者已是 $\mathcal H$ 可测，再给定 $\mathcal H$ 保持不变。
+\q{1.21}{全方差公式}
+\record{原题 HW2}{}
+\problem{设 $X,Y$ 为离散随机变量，$\V(X\mid Y)=\E[(X-\E(X\mid Y))^2\mid Y]$。证明 $\V X=\E[\V(X\mid Y)]+\V[\E(X\mid Y)]$。}
+设 $X$ 二阶可积，$m=\E(X\mid Y)$。展开平方得 $\V(X\mid Y)=\E(X^2\mid Y)-m^2$。取期望加上 $\V m=\E m^2-(\E X)^2$，消去 $\E m^2$ 即得 $\V X$。
+\q{1.22}{严格纪录的次数和越线时刻}
+\record{相关 HW3，3.13 严格纪录链}{}
+\problem{设 $X_0=0$，$X_1,X_2,\ldots$ 非负且独立同分布。若 $X_j>\max_{i<j}X_i$ 称第 $j$ 次创纪录。(1) 求截至 $n$ 的纪录次数 $N_n$ 的均值与方差。(2) 令 $T_y=\min\{n\ge1:X_n>y\}$，求 $P(T_y=n)$，$n=2,3$。}
+题设允许并列和零值。令 $F$ 为共同分布函数，$I_j$ 为第 $j$ 次打破纪录的指标。给定本次值 $x>0$，以前各次均须小于 $x$，故
+\[
+u_j=\E I_j=\int_{(0,\infty)}F(x-)^{j-1}\,dF(x),\quad
+v_{ij}=\E I_i I_j=\int_{0<x<z} F(x-)^{i-1}F(z-)^{j-i-1}\,dF(x)dF(z).
+\]
+第二式把第 $i$ 次之前和两次纪录之间的观测分别计数。因此
+$\E N_n=\sum_{j=1}^nu_j$，$\V N_n=\sum_j u_j(1-u_j)+2\sum_{i<j}(v_{ij}-u_i u_j)$。
+若分布连续，前 $j$ 项的相对秩排列等可能，逐次插入的秩序列与排列一一对应，故各插入秩独立且在 $1,\ldots,j$ 上均匀。此时均值为 $\sum_{j=1}^n1/j$，方差为 $\sum_{j=1}^n(1/j-1/j^2)$。
+
+(2) 前 $n-1$ 次均未超过 $y$，第 $n$ 次超过，故 $P(T_y=n)=F(y)^{n-1}[1-F(y)]$，分别取 $n=2,3$ 即可。
+\q{1.23}{二维正态的极坐标}
+\record{}{}
+\problem{设 $X,Y$ 独立且均为标准正态，令 $X=\rho\cos\theta,Y=\rho\sin\theta$，$\rho\ge0,0\le\theta\le2\pi$。求 $(\rho,\theta)$ 的联合密度并证明两者独立。}
+代入 $x=r\cos\theta,y=r\sin\theta$，雅可比绝对值为 $r$，故联合密度为 $re^{-r^2/2}/(2\pi)$，$r>0,0\le\theta<2\pi$。两个因子 $re^{-r^2/2}$ 与 $1/(2\pi)$ 在各自区间上积分均为 1，故半径和角度独立。
+\q{1.24}{指数变量的和与比}
+\record{}{}
+\problem{$X,Y$ 独立且均为速率 1 的指数变量，令 $U=X+Y,V=X/Y$。求 $(U,V)$ 的联合密度和两个边缘密度。}
+反解 $x=uv/(1+v),y=u/(1+v)$，雅可比绝对值为 $u/(1+v)^2$。所以 $u,v>0$ 时 $f_{U,V}=ue^{-u}/(1+v)^2$。分别积分得 $f_U(u)=ue^{-u}$ 和 $f_V(v)=(1+v)^{-2}$。
+\q{1.25}{二项与正态卷积}
+\record{原题 HW2}{}
+\problem{设独立的 $X\sim B(n,p)$ 与 $Y\sim N(\mu,\sigma^2)$，求 $Z=X+Y$ 的密度。}
+给定 $X=k$ 时 $Z$ 服从 $N(\mu+k,\sigma^2)$，对各可能平移量加权得
+\[
+ f_Z(z)=\sum_{k=0}^n\binom nk p^k(1-p)^{n-k}\frac1\sigma\varphi\!\left(\frac{z-\mu-k}{\sigma}\right).
+\]
+\q{1.26}{由条件二项律反推泊松律}
+\record{原题 HW2}{}
+\problem{独立非负整数变量 $X,Y$ 的质量 $f(i),g(j)$ 各项为正，且 $X\mid X+Y=l\sim B(l,p)$。(1) 令 $\alpha=p/(1-p)$，证明存在 $\theta>0$ 使 $X,Y$ 分别服从参数 $\theta\alpha,\theta$ 的泊松律。(2) 设各自母函数为 $F,G$，$w=vp+(1-p)u$，原书要求证 $F(u)F(v)=F(w)G(w)$ 及 $G(1/(1-p))=1/f(0)$。}
+(1) 所有质量为正，故 $0<p<1$。记 $\alpha=p/(1-p)$。固定总数 $i+j+1$，比较 $X=i+1$ 与 $X=i$ 的条件概率，得到
+\[
+\frac{(i+1)f(i+1)}{f(i)}=\alpha\frac{(j+1)g(j+1)}{g(j)}.
+\]
+两边分别仅依赖 $i,j$，故均为常数 $\alpha\theta>0$。递推并归一化得 $f(i)=e^{-\alpha\theta}(\alpha\theta)^i/i!$，$g(j)=e^{-\theta}\theta^j/j!$。
+
+(2) 对 $v^Xu^Y$ 先给定总数取期望，令 $w=pv+(1-p)u$，得
+$F(v)G(u)=\E w^{X+Y}=F(w)G(w)$。原书左端若写为 $F(u)F(v)$，一般应将 $F(u)$ 改为 $G(u)$。由泊松母函数 $G(1/(1-p))=e^{\theta\alpha}=1/f(0)$。
+\q{1.27}{联合母函数分解}
+\record{原题 HW2}{}
+\problem{非负整数值向量 $(X,Y)$ 的联合母函数为 $\phi_{X,Y}(s,t)=\E s^Xt^Y$，边缘母函数分别为 $\phi_X,\phi_Y$。证明独立当且仅当对 $|s|,|t|<1$ 有 $\phi_{X,Y}(s,t)=\phi_X(s)\phi_Y(t)$。}
+独立时联合质量等于边缘质量之积，由绝对收敛将双重级数分解即得 $\phi_{X,Y}(s,t)=\phi_X(s)\phi_Y(t)$。反之，在原点比较 $s^it^j$ 系数，得 $P(X=i,Y=j)=P(X=i)P(Y=j)$，即独立。
+\q{1.28}{嵌套信息下的预测}
+\record{原题 HW3}{相关 2007 期末 1(1)(3) 离散条件期望}
+\problem{对离散随机向量 $(X,Y,Z)$，设 $\E|X|<\infty$，证 $\E[\E(X\mid Y,Z)\mid Y]=\E(X\mid Y)=\E[\E(X\mid Y)\mid Y,Z]$，并说明直观意义。}
+给定 $Y=y$，把细分预测按 $P(Z=z\mid Y=y)$ 加权，得
+$\sum_{z,x}xP(X=x,Z=z\mid Y=y)=\E(X\mid Y=y)$，可积性保证换序。反向先作粗预测 $\E(X\mid Y)$，给定 $(Y,Z)$ 后它已知，故仍为自身。前者把额外信息平均掉，后者保留已有预测。
+\q{1.29}{独立增量导出马尔可夫性}
+\record{相关 HW3，3.19(1) 随机游走}{部分 2019 期末 2(1)、2021 期末 2(1) 的单位步长特例}
+\problem{设 $\{X_t:t\ge0\}$ 为取整数值的独立增量过程，证明它是马尔可夫过程。}
+按增量独立于此前历史的定义（例如初值为常数的独立增量过程），记 $\mathcal F_s=\sigma(X_u:u\le s)$，$p_{st}(k)=P(X_t-X_s=k)$。对 $s<t$，
+\[
+P(X_t=j\mid\mathcal F_s)=\sum_i\ind_{\{X_s=i\}}p_{st}(j-i)=p_{st}(j-X_s).
+\]
+右端只依赖当前值，故为马尔可夫过程。
+\q{1.30}{中心化独立和}
+\record{相关 HW9，4.1(1) 中心化随机游走}{相关 2020 小测 2 第 2(1)、2021 期末随机游走鞅题 (1)}
+\problem{独立同分布的 $X_n$ 满足 $\E X_n=0,\E|X_n|<\infty$。令 $S_n=\sum_{k=1}^n X_k$，证明部分和为鞅。}
+取 $\mathcal F_n=\sigma(X_1,\ldots,X_n)$。$S_n$ 适应且 $\E|S_n|\le n\E|X_1|$。由独立性 $\E(S_{n+1}\mid\mathcal F_n)=S_n+\E X_{n+1}=S_n$，故为鞅。
+\q{1.31}{零初值自回归过程}
+\record{}{相关 2007 期末 4(2)(3) 一阶自回归与预测}
+\problem{设 $\varepsilon_n$ 独立同分布于 $N(0,\sigma^2)$，$X_0=0,X_n=aX_{n-1}+\varepsilon_n,|a|<1$。(1) 求 $\V X_n$、$m\ge n$ 时相关系数 $\rho_{nm}$ 及方差极限。(2) 求 $\E(X_n\mid X_1,\ldots,X_{n-1})$ 和 $\E(X_4\mid X_1,X_2)$。}
+展开 $X_n=\sum_{j=1}^na^{n-j}\varepsilon_j$。独立性给出
+\[
+V_n=\V X_n=\sigma^2\frac{1-a^{2n}}{1-a^2}\longrightarrow\frac{\sigma^2}{1-a^2}.
+\]
+$m\ge n\ge1$ 时 $X_m=a^{m-n}X_n+\sum_{j=n+1}^ma^{m-j}\varepsilon_j$，余项独立于过去且均值为零，故 $\rho_{nm}=a^{m-n}\sqrt{V_n/V_m}$。同一分解给出 $\E(X_n\mid X_1,\ldots,X_{n-1})=aX_{n-1}$ 及 $\E(X_4\mid X_1,X_2)=a^2X_2$。
+\q{1.32}{三类过程的二阶特征}
+\record{}{}
+\problem{设 $X_1(t)=Y_1+2tY_2$，$Y_1,Y_2$ 独立标准正态。$X_2(t)=\xi\cos(\omega t+\phi)$，$\omega>0$，$\xi\sim N(0,\sigma^2)$ 与 $\phi\sim U[0,2\pi]$ 独立。$X_3(t)=\sum_{k\in\mathbb Z}\xi_ke^{\mathrm i\lambda_kt}$，$\lambda_k>0$，$\xi_k$ 均值零、两两正交，$\E\xi_k^2=\sigma_k^2>0$。求三个过程的均值、方差、协方差函数，以及 $X_1$ 的一维和二维分布。}
+三个过程均值均为零。令 $s,t$ 为两个时刻。
+
+(1) 展开乘积，独立交叉项期望为零，得 $R_1(s,t)=1+4st$，$D_1(t)=1+4t^2$。$X_1(t)\sim N(0,1+4t^2)$。二维向量为独立正态的线性变换，故为中心正态，协方差矩阵对角为 $D_1(s),D_1(t)$，非对角为 $1+4st$。$s=t$ 时两坐标重合。
+
+(2) 将两个余弦积化和差，对均匀相位积分后含 $2\phi$ 的项消失，故 $R_2(s,t)=\sigma^2\cos(\omega(s-t))/2$，$D_2(t)=\sigma^2/2$。
+
+(3) 采用复协方差 $\E[X(s)\overline{X(t)}]$。对实正交系数并假设 $\sum_k\sigma_k^2<\infty$，有限部分和交叉项消失，均方取极限得
+$R_3(s,t)=\sum_k\sigma_k^2e^{\mathrm i\lambda_k(s-t)}$，$D_3(t)=\sum_k\sigma_k^2$。若缺少可和性，部分和的二阶矩无界，不能保证所求有限。若采用不取共轭的乘积矩则指数中改为 $s+t$。
+\q{1.33}{时间反演与越阈指标}
+\record{相关 HW11，5.2 时间反演}{相关 2021 期末布朗运动题 (2) 缩放变换}
+\problem{设 $B$ 是独立增量过程，$B(s+t)-B(s)\sim N(0,t)$。(1) 令 $X_1(t)=tB(1/t)$（零时取零），证明独立增量性并求一、二维分布。(2) 对固定 $x\in\R$，令 $X_2(t)=\ind_{\{B(t)\ge x\}}$，求均值和协方差函数。}
+按 $B(0)=0$ 的标准布朗运动理解。仅指定增量律时可加任意常数，故一维律还需初值。
+
+(1) $Z_t=tB(1/t)$ 为中心高斯过程，$\Cov(Z_s,Z_t)=st\min(1/s,1/t)=\min(s,t)$。对不交区间 $a<b\le c<d$，两增量协方差为 $b-b-a+a=0$，联合高斯给出任意多个不交增量独立。$Z_t\sim N(0,t)$，$0<s<t$ 时二维密度为
+$\varphi(x/\sqrt s)\varphi((y-x)/\sqrt{t-s})/\sqrt{s(t-s)}$。
+
+(2) 记 $p_t=\bar\Phi(x/\sqrt t)$，即指标期望。给定 $B_s=u$ 后用独立增量，得
+\[
+R(s,t)=\int_x^\infty\frac{\varphi(u/\sqrt s)}{\sqrt s}\bar\Phi\!\left(\frac{x-u}{\sqrt{t-s}}\right)du-p_sp_t,\quad 0<s<t.
+\]
+交换时刻用对称性，$R(t,t)=p_t(1-p_t)$。零时指标恒为 $\ind_{\{0\ge x\}}$，与各时刻协方差为零。
+\q{1.34}{共享泊松分量}
+\record{相关 HW2，1.19 独立泊松和}{}
+\problem{设独立的 $N_i\sim\mathrm{Pois}(\lambda_i)$，$i=1,2,3$。令 $X=N_1+N_3,Y=N_2+N_3$，求联合分布律。}
+给定共同部分 $N_3=k$，另两项必须分别等于 $i-k,j-k$。独立相乘后对允许的 $k$ 求和，得对非负整数 $i,j$，
+\[
+P(X=i,Y=j)=e^{-(\lambda_1+\lambda_2+\lambda_3)}
+\sum_{k=0}^{\min(i,j)}\frac{\lambda_1^{i-k}\lambda_2^{j-k}\lambda_3^k}{(i-k)!(j-k)!k!}.
+\]
