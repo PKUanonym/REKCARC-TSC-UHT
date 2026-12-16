@@ -1,0 +1,779 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,xeCJK,geometry,xcolor,hyperref}
+\geometry{margin=23mm,headheight=16pt}
+\setCJKmainfont[BoldFont=Heiti SC]{Songti SC}
+\setCJKsansfont{Heiti SC}
+\definecolor{sea}{HTML}{086560}
+\definecolor{ink}{HTML}{213B58}
+\definecolor{note}{HTML}{BE2026}
+\hypersetup{colorlinks=true,linkcolor=sea,pdftitle={应用随机过程 · 历年试题解答 2019–2021}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.18}\raggedbottom\emergencystretch=2em
+\newcommand{\E}{\mathbb E}\newcommand{\V}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathcal F}
+\newcommand{\paper}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}\markright{应用随机过程\quad #1}}
+\newcounter{question}
+\newcommand{\q}[3]{\par\vskip 0pt plus 9\baselineskip\penalty-100\vskip 0pt plus -9\baselineskip\vskip 9\baselineskip\penalty9999\vskip -9\baselineskip\vskip 0pt\relax\stepcounter{question}%
+  % 书签随标题换页，跳转位置在题号上方。
+  \subsection*{\raisebox{\baselineskip}[0pt][0pt]{\pdfbookmark[2]{#1 #2}{q\thequestion}}%
+    \color{sea}#1\quad #2}%
+  {\color{ink}\textbf{题干}\quad #3\par}\nobreak\textbf{解答}\quad\ignorespaces}
+\newcommand{\refq}[1]{\par{\small\color{note}\textbf{关联练习}\quad #1\par}}
+\newcommand{\remark}[1]{{\color{note}#1}}
+\pagestyle{myheadings}\markright{应用随机过程\quad 历年试题解答}
+\begin{document}
+{\Huge\bfseries 应用随机过程}\par
+{\LARGE\color{sea}历年试题解答\quad 2019--2021}\par
+\bigskip
+本册对应清华大学计算机系课程攻略「研究生／应用随机过程」目录中的 7 份资料。题干依原卷重排，保留条件和小问。题号旁的 PDF 书签可直接定位解答。
+\renewcommand{\contentsname}{试卷索引}\tableofcontents
+\bigskip
+{\large\bfseries\color{sea}阅读说明}\par
+2019 年期末和四份小测按试卷作答。2020、2021 年期末是手写回忆版，年份沿用文件名。红字说明缺失条件、可辨认的不同读法及与林元烈《应用随机过程》章末练习的联系。回忆版给出的教材页码按八章本核对。2021 年回忆页出现两次第 5 题，按原位置和主题区分。\par
+记 $p_t(x)=(2\pi t)^{-1/2}\exp(-x^2/(2t))$，$\Phi$ 是标准正态分布函数。$B_t$ 表示标准布朗运动，$N_t$ 表示速率 $\lambda$ 的时齐泊松过程。分布用行向量，矩阵的行对应出发状态。随机游走中 $q=1-p$。除另有说明外，滤过取题设过程的自然滤过。\par
+本册由实验版 GPT-6.3 Astra 与 GPT-6.2 Sol 协作整理，供学习、复核与勘误使用。
+\paper{2019 年期末}
+\q{1}{四状态链的路径、分布与时间平均}{给定转移矩阵和初始分布
+\[
+P=\frac16\begin{pmatrix}2&2&2&0\\3&3&0&0\\0&0&3&3\\0&2&2&2\end{pmatrix},\qquad \nu=(1/2,1/2,0,0).
+\]
+(1) 求 $P(X_1=3,X_2=4,X_3=2)$。(2) 求不变分布。(3) 对任意初始分布 $\mu$ 求 $\lim_n\mu P^n$。(4) 对 $f=(2.1,1.4,0.7,4.2)$ 求 $n^{-1}\sum_{k=0}^{n-1}f(X_k)$ 的极限。}
+(1) 对初态使用全概率公式，再用马尔可夫性去掉给定未来一步时无关的历史。由矩阵中第 3 列，
+\[
+ P(X_1=3)=\sum_{i=1}^4\nu_i p_{i3}
+ =\frac12\cdot\frac13+\frac12\cdot0=\frac16 .
+\]
+给定 $X_1=3$，第二步到 4 的概率为 $p_{34}$。再给定 $X_2=4$，第三步到 2 的概率为 $p_{42}$。所以
+\[
+ P(X_1=3,X_2=4,X_3=2)
+ =P(X_1=3)p_{34}p_{42}
+ =\frac16\cdot\frac12\cdot\frac13=\boxed{\frac1{36}}.
+\]
+
+(2) 设 $\pi=(a,b,c,d)$。逐列写出 $\pi P=\pi$，并加上概率和为 1 的条件，
+\[
+ \begin{aligned}
+ a&=a/3+b/2,& b&=a/3+b/2+d/3,\\
+ c&=a/3+c/2+d/3,& d&=c/2+d/3,\\
+ a+b+c+d&=1.
+ \end{aligned}
+\]
+第一式给出 $b=4a/3$，第四式给出 $d=3c/4$。代入第三式得
+$c/2=a/3+c/4$，所以 $c=4a/3$、$d=a$，也满足第二式。归一化得到
+$a(1+4/3+4/3+1)=1$，因此
+\[
+ \boxed{\pi=(3,4,4,3)/14}.
+\]
+
+(3) 每条边均有正概率的有向环 $1\to3\to4\to2\to1$ 经过所有状态，因此任意两态相通。又因为 $p_{11}=1/3>0$，状态 1 有概率在一步返回，周期为 1。不可约链中各态周期相同，故整条链非周期。有限不可约非周期链的极限定理给出 $(P^n)_{ij}\to\pi_j$。对任意初始分布 $\mu$，逐坐标有
+\[
+ (\mu P^n)_j=\sum_{i=1}^4\mu_i (P^n)_{ij}
+ \longrightarrow \sum_{i=1}^4\mu_i\pi_j=\pi_j .
+\]
+
+(4) 记 $L_n(i)=\sum_{k=0}^{n-1}\mathbf1_{\{X_k=i\}}$。由有限不可约链的遍历定理，对任意初始分布，$L_n(i)/n\to\pi_i$ 几乎必然。状态只有四个，故可在同一个概率为 1 的事件上对四项取极限，
+\[
+ \frac1n\sum_{k=0}^{n-1}f(X_k)
+ =\sum_{i=1}^4 f(i)\frac{L_n(i)}n
+ \longrightarrow\frac{3(2.1)+4(1.4)+4(0.7)+3(4.2)}{14}
+ =\boxed{1.95}.
+\]
+\refq{3.7、3.20、4.22}
+\q{2}{整数轴上的随机游走}{独立同分布步长 $\xi_j=\pm1$ 的概率分别为 $p,q$，$X_0=0,X_n=\sum_{j=1}^n\xi_j$。(1) 证时齐马氏性。(2) 证明常返当且仅当 $p=1/2$，判断此时是否正常返。}
+(1) 写 $\F_n=\sigma(X_0,\ldots,X_n)$。由 $X_{n+1}=X_n+\xi_{n+1}$，且 $\xi_{n+1}$ 独立于 $\sigma(\xi_1,\ldots,\xi_n)\supseteq\F_n$，对任意整数 $j$ 有
+\[
+ P(X_{n+1}=j\mid\F_n)
+ =p\mathbf1_{\{j=X_n+1\}}+q\mathbf1_{\{j=X_n-1\}}.
+\]
+条件概率只依赖 $X_n$，于是 $X$ 是马氏链。转移律不含 $n$，故为时齐链。
+
+(2) 设 $T_0=\inf\{n\ge1:X_n=0\}$，$r=P_0(T_0<\infty)$。从 0 出发，每次回到 0 后，由强马尔可夫性，再返回一次的概率仍是 $r$。因此至少返回 $k$ 次的概率为 $r^k$。以两种方式计算访问 0 的总次数的期望（含时刻 0），得到
+\[
+ \sum_{n=0}^\infty P_0(X_n=0)=\sum_{k=0}^\infty r^k.
+\]
+所以 0 常返等价于左端级数发散。由平移不变性，各状态有相同的返回性质。
+
+奇数步后位置为奇数。第 $2m$ 步回到 0 恰好要求 $m$ 步向右、$m$ 步向左。若 $0<p<1$，使用 Stirling 公式得
+\[
+ P_0(X_{2m}=0)=\frac{(2m)!}{(m!)^2}(pq)^m
+ \sim \frac{\sqrt{4\pi m}(2m/e)^{2m}}{2\pi m(m/e)^{2m}}(pq)^m
+ =\frac{(4pq)^m}{\sqrt{\pi m}}.
+\]
+由于 $4pq=1-(2p-1)^2$，当 $p=1/2$ 时级数按 $\sum_m m^{-1/2}$ 发散，当 $p\ne1/2$ 时可与收敛的几何级数比较。若 $p=0$ 或 $p=1$，游走只朝单一方向移动，返回概率为零。故恰在 $p=1/2$ 时常返。
+
+当 $p=1/2$ 时，链不可约。假如它正常返，便存在不变概率 $\pi$。其平衡方程为 $2\pi_j=\pi_{j-1}+\pi_{j+1}$，所以相邻项之差 $\pi_{j+1}-\pi_j$ 与 $j$ 无关。写作 $\pi_j=A+Bj$。若 $B\ne0$，则在整数轴一端必出现负值，故 $B=0$。若 $A>0$，则总和无穷大，若 $A=0$，则总和为零。故不变概率不存在，常返只能是\textbf{零常返}。
+\refq{1.29、3.12、3.19}
+\q{3}{由停留时间反推两状态链}{连续时间时齐链取值 $0,1$，首次离开初态的时刻为 $\tau$。从 0、1 出发的生存概率分别为 $e^{-\lambda t},e^{-\mu t}$。(1) 求 $Q$ 及 $p_{00},p_{11}$ 的前进方程。(2) 求全部转移概率。}
+(1) 记 $r_0=\lambda$、$r_1=\mu$。从状态 $i$ 出发，在 $h$ 内至少跳一次的概率为 $1-e^{-r_i h}=r_i h+O(h^2)$。首次跳跃必到另一状态 $1-i$。由强马尔可夫性，给定首次跳跃时刻不超过 $h$，剩余时间内再跳一次的概率至多为 $1-e^{-r_{1-i}h}=O(h)$。因此两次及以上跳跃的概率为 $O(h^2)$，从而
+\[
+ q_{i,1-i}=\lim_{h\downarrow0}\frac{p_{i,1-i}(h)}{h}=r_i,
+ \qquad q_{ii}=-r_i.
+\]
+故 $Q=\begin{pmatrix}-\lambda&\lambda\\\mu&-\mu\end{pmatrix}$。由向前方程 $P'(t)=P(t)Q$，再用 $p_{01}=1-p_{00}$、$p_{10}=1-p_{11}$，得到
+\[
+ \begin{aligned}
+ p_{00}'&=-\lambda p_{00}+\mu p_{01}=\mu-(\lambda+\mu)p_{00},\\
+ p_{11}'&=\lambda p_{10}-\mu p_{11}=\lambda-(\lambda+\mu)p_{11},
+ \end{aligned}
+ \qquad p_{00}(0)=p_{11}(0)=1.
+\]
+
+(2) 令 $c=\lambda+\mu$。若 $c>0$，用积分因子 $e^{ct}$ 求解第一式，
+\[
+ e^{ct} p_{00}(t)-1=\mu\int_0^t e^{cu}\,du
+ =\frac{\mu}{c}(e^{ct}-1).
+\]
+因此 $p_{00}(t)=\mu/c+(\lambda/c)e^{-ct}$。同样对第二式积分得
+$p_{11}(t)=\lambda/c+(\mu/c)e^{-ct}$。再用每行和为 1，得到
+\[
+ \boxed{P(t)=\frac1c\begin{pmatrix}
+ \mu+\lambda e^{-ct}&\lambda(1-e^{-ct})\\
+ \mu(1-e^{-ct})&\lambda+\mu e^{-ct}
+ \end{pmatrix}}.
+\]
+若 $c=0$，由于速率非负，$\lambda=\mu=0$，两态均吸收，故 $P(t)=I$。
+\refq{6.1、6.2}
+\q{4}{用泊松计数驱动离散链}{设离散时齐链 $Y$ 的转移矩阵为 $\widehat P$，独立于 $N$，令 $X_t=Y_{N_t}$。(1) 对 $0<s<t,0\le i\le j$ 求 $P(N_s=i\mid N_t=j)$。(2) 证 $X$ 是时齐马氏链，求 $Q,P(t)$。(3) 证 $Y$ 的不变分布也是 $X$ 的不变分布。}
+(1) 事件 $\{N_s=i,N_t=j\}$ 等于 $\{N_s=i,N_t-N_s=j-i\}$。由独立平稳增量，对 $0\le i\le j$ 有
+\[
+ \begin{aligned}
+ P(N_s=i\mid N_t=j)
+ &=\frac{P(N_s=i)P(N_t-N_s=j-i)}{P(N_t=j)}\\
+ &=\frac{e^{-\lambda s}(\lambda s)^i/i!\,
+ e^{-\lambda(t-s)}[\lambda(t-s)]^{j-i}/(j-i)!}
+ {e^{-\lambda t}(\lambda t)^j/j!}\\
+ &=\binom ji(s/t)^i(1-s/t)^{j-i}.
+ \end{aligned}
+\]
+故条件分布为 $\operatorname{Bin}(j,s/t)$。
+
+(2) 给定截至 $s$ 的泊松计数轨迹，以及已观测的 $Y_0,\ldots,Y_{N_s}$，记这些信息生成的 $\sigma$ 域为 $\mathcal G_s$。它包含 $X$ 截至 $s$ 的自然滤过 $\F_s^X$。在 $\{N_s=n\}$ 上，给定未来计数增量 $N_{s+h}-N_s=k$，有 $X_{s+h}=Y_{n+k}$。因为 $N$ 与 $Y$ 独立，$Y$ 自身具有马尔可夫性，所以给定这些信息后，$Y_{n+k}=j$ 的概率为 $(\widehat P^k)_{Y_n,j}$。另一方面，未来计数增量独立于 $\mathcal G_s$，且服从 $\operatorname{Pois}(\lambda h)$。按 $k$ 求和，
+\[
+ P(X_{s+h}=j\mid\mathcal G_s)
+ =e^{-\lambda h}\sum_{k=0}^\infty
+ \frac{(\lambda h)^k}{k!}(\widehat P^k)_{X_s,j}.
+\]
+右端是 $X_s$ 的函数。对 $\F_s^X$ 再取条件期望，右端保持不变，且转移律仅依赖时间差 $h$，从而 $X$ 是时齐马氏链。
+
+由条件概率式读出半群，矩阵指数与级数表示一致，因为 $\widehat P$ 与 $I$ 可交换，
+\[
+ P(h)=e^{-\lambda h}\sum_{k=0}^\infty\frac{(\lambda h)^k}{k!}\widehat P^k
+ =e^{\lambda h(\widehat P-I)}.
+\]
+任一矩阵元素上，$k\ge2$ 的项之和至多为泊松增量达到 2 的概率，为 $O(h^2)$。因此保留 $k=0,1$ 并展开 $e^{-\lambda h}$，可得
+\[
+ P(h)=I+\lambda h(\widehat P-I)+O(h^2)
+ \quad\text{（逐元素）},\qquad \boxed{Q=\lambda(\widehat P-I)}.
+\]
+特别地，$q_{ij}=\lambda\widehat p_{ij}$（$i\ne j$），$q_{ii}=-\lambda(1-\widehat p_{ii})$。
+
+(3) 由 $\widehat\pi\widehat P=\widehat\pi$ 可归纳得 $\widehat\pi\widehat P^k=\widehat\pi$，其中 $k=0$ 时 $\widehat P^0=I$。所有元素与权重非负，可以逐元素换序。于是对任意 $h\ge0$，
+\[
+ \widehat\pi P(h)=
+ e^{-\lambda h}\sum_{k=0}^\infty\frac{(\lambda h)^k}{k!}
+ \widehat\pi\widehat P^k
+ =\widehat\pi e^{-\lambda h}e^{\lambda h}=\widehat\pi.
+\]
+\refq{2.2、6.1}
+\q{5}{布朗运动、二次变差与加权伊藤积分}{设 $f\in C^1$，$X_t=\int_0^tf(s)dB_s,\ Y_t=\int_0^tf(s)B_s\,dB_s$。(1) 求 $B_s+B_t$ 的分布，$0<s<t$。(2) 对 $[0,t]$ 的分割证明增量平方和均方趋于 $t$。(3) 求 $X_t$ 的分布。(4) 用 $f(t)B_t^2$ 和普通积分表示 $Y_t$。}
+(1) 由布朗运动的独立增量，$B_s$ 和 $B_t-B_s$ 独立，分别服从 $N(0,s)$ 和 $N(0,t-s)$。于是 $B_s+B_t=2B_s+(B_t-B_s)$ 是两个独立正态变量之和，均值为零，方差为 $4s+t-s$。故
+\[
+ \boxed{B_s+B_t\sim N(0,t+3s)}.
+\]
+
+(2) 令 $h_k=t_{k+1}-t_k$、$D_k=B_{t_{k+1}}-B_{t_k}$，且 $V=\sum_{k=0}^{n-1}D_k^2$。由 $D_k\sim N(0,h_k)$，有 $\E D_k^2=h_k$ 和 $\E D_k^4=3h_k^2$，所以 $\V(D_k^2)=2h_k^2$。各 $D_k^2$ 独立，故 $\E V=\sum_k h_k=t$，并且
+\[
+ \E|V-t|^2=\V(V)=2\sum_{k=0}^{n-1}h_k^2
+ \le 2\max_{0\le k<n}h_k\sum_{k=0}^{n-1}h_k
+ =2t\max_{0\le k<n}h_k.
+\]
+所以最大段长趋于零时，$V$ 均方收敛于 $t$。
+
+\remark{原卷以最小段长定义网格，按字面命题不成立。}例如固定首段为 $[0,t/2]$，把 $[t/2,t]$ 均分成 $n-1$ 段，则最小段长趋于零。但首段一项使 $\E|V-t|^2\ge 2(t/2)^2=t^2/2$。将原卷的 $\min$ 改为 $\max$，即得上面证明的结论。
+
+(3) 固定 $t$，取最大段长趋零的一列分割，在每段 $(t_k,t_{k+1}]$ 上以常数 $f(t_k)$ 逼近 $f$，记阶梯函数为 $f_n$。连续性保证 $f_n$ 在 $L^2([0,t])$ 中收敛到 $f$。相应的伊藤积分和为
+\[
+ X_t^{(n)}=\sum_{k=0}^{n-1}f(t_k)D_k,\qquad
+ X_t^{(n)}\sim N(0,v_n),\qquad
+ v_n=\sum_{k=0}^{n-1}f(t_k)^2 h_k\longrightarrow\int_0^t f(s)^2\,ds.
+\]
+这里正态性来自各布朗增量独立，方差极限来自黎曼和。伊藤等距给出 $\E|X_t^{(n)}-X_t|^2=\int_0^t|f_n(s)-f(s)|^2\,ds\to0$，故 $X_t^{(n)}$ 依分布收敛到 $X_t$。其特征函数 $\exp(-u^2v_n/2)$ 收敛到均值为零、方差为 $\int_0^t f(s)^2\,ds$ 的正态特征函数。因此
+\[
+ \boxed{X_t\sim N\!\left(0,\int_0^t f(s)^2\,ds\right)}.
+\]
+若积分方差为零，则 $X_t=0$ 几乎必然。
+
+(4) 对 $g(s,x)=f(s)x^2$ 用伊藤公式。偏导数为 $g_s=f'(s)x^2$、$g_x=2f(s)x$、$g_{xx}=2f(s)$，故
+\[
+ d\!\left(f(s)B_s^2\right)
+ =\left(f'(s)B_s^2+f(s)\right)ds+2f(s)B_s\,dB_s .
+\]
+从 0 积分到 $t$，由于 $B_0=0$，左端为 $f(t)B_t^2$。整理得到
+\[
+ \boxed{Y_t=\frac12\left[f(t)B_t^2-
+ \int_0^t\big(f'(s)B_s^2+f(s)\big)\,ds\right]}.
+\]
+\remark{原卷末式中的 $f'(s)dB_s^2$ 应为 $f'(s)B_s^2\,ds$，它来自伊藤公式中的时间偏导项。}
+\refq{5.1、5.21、7.7、7.9、7.12、7.13}
+\paper{2020 年小测 1\quad 11 月 10 日}
+\q{1}{对称结构与不变分布}{四状态时齐链的转移矩阵为 $P=\frac1{12}\begin{pmatrix}3&3&3&3\\4&0&4&4\\4&4&0&4\\3&3&3&3\end{pmatrix}$，求不变分布。}
+把不变分布写作行向量 $\pi$，则 $\pi=\pi P$ 且 $\sum_{i=1}^4\pi_i=1$。因为 $P$ 的第 1、4 列相同，乘积 $\pi P$ 的第 1、4 个分量相等，故设 $\pi_1=\pi_4=a$。再写出第 2、3 个分量的平衡方程
+\[
+ \pi_2=\frac{a}{2}+\frac{\pi_3}{3},\qquad
+ \pi_3=\frac{a}{2}+\frac{\pi_2}{3}.
+\]
+两式相减得 $\pi_2-\pi_3=-\frac13(\pi_2-\pi_3)$，故 $\pi_2=\pi_3=b$。代回有 $b=a/2+b/3$，即 $b=3a/4$。由 $2a+2b=1$ 求得
+\[
+ \boxed{\pi=\tfrac1{14}(4,3,3,4)}.
+\]
+所得分量均为正。第 1、4 个平衡方程的右端均为 $a/2+2b/3=a$，故此向量满足全部平衡方程。任意状态都能一步到达 1，而从 1 又能一步到达任意状态，故链不可约，不变概率分布唯一。
+\refq{3.7}
+\q{2}{每步可能归零的链}{在非负整数上，$p_{i,i+1}=p,\ p_{i0}=1-p$，其余为零，$0<p<1$。令 $T_0=\inf\{n\ge1:X_n=0\}$。(1) 求从 0 出发 $T_0$ 的分布。(2) 判断是否正常返。}
+\textbf{(1)} 在 $X_0=0$ 条件下，$T_0=n$ 等价于路径的前 $n-1$ 步依次上升至 $1,2,\ldots,n-1$，第 $n$ 步从 $n-1$ 回到 0。这是因为在首次归零前，每一步唯一可取的非零转移就是上升一格。由马氏性，把沿路径的转移概率相乘可得
+\[
+ \boxed{P_0(T_0=n)=p^{n-1}(1-p),\qquad n\ge1.}
+\]
+这里 $n=1$ 对应第一步留在 0，概率为 $1-p$。
+
+\textbf{(2)} 同理，$P_0(T_0>k)=p^k$，因为前 $k$ 步都必须上升。由于 $p^k\to0$，首次返回几乎必然发生。由离散尾和公式，
+\[
+ \E_0T_0=\sum_{k\ge0}P_0(T_0>k)=\frac1{1-p}<\infty.
+\]
+从任意状态可用概率 $1-p>0$ 的一步转移到 0，从 0 可用概率 $p^j>0$ 的连续 $j$ 步上升到达任意 $j\ge1$。因此链不可约，0 正常返；由不可约链的常返类型一致性，全链正常返。
+\refq{3.8、3.12}
+\q{3}{条件计数与连续时间强大数律}{对速率 $\lambda>0$ 的泊松流，(1) 给定 $N_t=j$ 求 $N_s=i$ 的概率，$0<s<t,0\le i\le j$。(2) 用强大数律证明 $N_t/t\to\lambda$ 几乎必然。}
+\textbf{(1)} 在事件 $N_s=i$ 上，$N_t=j$ 等价于 $N_t-N_s=j-i$。由于 $N_s$ 与 $N_t-N_s$ 独立，且分别服从参数为 $\lambda s$ 和 $\lambda(t-s)$ 的泊松分布，有
+\[
+\begin{aligned}
+ P(N_s=i\mid N_t=j)
+ &=\frac{P(N_s=i)P(N_t-N_s=j-i)}{P(N_t=j)}\\
+ &=\frac{e^{-\lambda t}(\lambda s)^i[\lambda(t-s)]^{j-i}/[i!(j-i)!]}
+ {e^{-\lambda t}(\lambda t)^j/j!}\\
+ &=\boxed{\binom ji(s/t)^i(1-s/t)^{j-i}}.
+\end{aligned}
+\]
+
+\textbf{(2)} 令 $Y_k=N_k-N_{k-1}$。泊松过程具有平稳独立增量，故 $Y_k$ 独立同分布且 $\E Y_k=\lambda$。由 $N_0=0$ 及强大数律，在一个概率为 1 的事件上，
+\[
+ \frac{N_n}{n}=\frac1n\sum_{k=1}^nY_k\longrightarrow\lambda .
+\]
+在此事件上固定一条单调的计数路径。对任意实数 $t\ge1$，令 $n=\lfloor t\rfloor$，由 $n\le t<n+1$ 得
+\[
+ \frac{N_n}{n+1}\le\frac{N_t}{t}\le\frac{N_{n+1}}n .
+\]
+左端等于 $(N_n/n)n/(n+1)$，右端等于 $[N_{n+1}/(n+1)](n+1)/n$，均趋于 $\lambda$。夹逼即得 $N_t/t\to\lambda$ 几乎必然。
+\refq{2.2、4.21}
+\paper{2020 年小测 2\quad 12 月 8 日}
+\q{1}{三时刻密度与最大值}{对标准布朗运动，(1) 给定 $0<r<s<t$，求 $(B_r,B_s,B_t)$ 联合密度。(2) 固定 $t>0$，证明 $M_t=\max_{0\le u\le t}B_u$ 是连续型随机变量并求密度。}
+\textbf{(1)} 对 $h>0$，记 $p_h(u)=(2\pi h)^{-1/2}\exp[-u^2/(2h)]$。标准布朗运动从零出发，因此
+\[
+ (B_r,\ B_s-B_r,\ B_t-B_s)
+\]
+的三个分量独立，依次具有密度 $p_r,p_{s-r},p_{t-s}$。从位置 $(x,y,z)$ 转换为增量 $(x,y-x,z-y)$，其雅可比矩阵为下三角矩阵且对角元均为 1。因此所求的联合密度在 $\R^3$ 上为
+\[
+ \boxed{f(x,y,z)=p_r(x)p_{s-r}(y-x)p_{t-s}(z-y)}.
+\]
+
+\textbf{(2)} 对 $a>0$，令 $\tau_a=\inf\{u\ge0:B_u=a\}$。由路径连续性，$\{M_t\ge a\}=\{\tau_a\le t\}$。在 $\tau_a$ 之后把路径关于水平线 $a$ 反射。由强马尔可夫性，首次到达后的增量是独立于此前路径的标准布朗运动，因此对这些增量变号保持路径分布。反射把 $\{\tau_a\le t,B_t<a\}$ 对应到 $\{B_t>a\}$，后一事件中的路径必已到过 $a$。又因 $P(B_t=a)=0$，可得
+\[
+ P(M_t\ge a)=P(B_t\ge a)+P(B_t>a)
+ =2[1-\Phi(a/\sqrt t)] .
+\]
+令 $a\downarrow0$ 得 $P(M_t>0)=1$，而 $M_t\ge0$。在 $x>0$，由尾概率的连续性，分布函数为 $2\Phi(x/\sqrt t)-1$，在 $x\le0$ 则为 0。此分布函数可写为下列函数从 $-\infty$ 到 $x$ 的积分，故 $M_t$ 为连续型随机变量，密度为
+\[
+ \boxed{f_{M_t}(x)=2p_t(x)\mathbf1_{\{x>0\}}}.
+\]
+\refq{5.1、5.4、5.20}
+\q{2}{随机游走的两个鞅与平均退出时间}{设 $X_k$ 为独立同分布的单位步长，取 $1,-1$ 的概率为 $p,q$。从零开始令 $S_n=\sum_{k=1}^nX_k$，$L_n=S_n-n(p-q),Q_n=L_n^2-n[1-(p-q)^2]$。(1) 证明 $L,Q$ 为鞅。(2) 设整数 $a<0<b$，$T$ 为 $S_n$ 首达任一边界的时刻。证明 $p=1/2$ 时 $\E T=|a|b$。}
+\textbf{(1)} 取自然滤过 $\F_n=\sigma(X_1,\ldots,X_n)$，$\F_0$ 为平凡 $\sigma$-代数。记 $m=p-q$、$v=1-m^2$，以及 $\eta_{n+1}=X_{n+1}-m$。由 $\E X_{n+1}=m$、$X_{n+1}^2=1$ 知 $\E\eta_{n+1}=0$、$\E\eta_{n+1}^2=v$，并且 $\eta_{n+1}$ 独立于 $\F_n$。$L_n$ 和 $Q_n$ 都是前 $n$ 个步长的函数，在固定 $n$ 时均有界，故二者适应且可积。由 $L_{n+1}=L_n+\eta_{n+1}$，
+\[
+\begin{aligned}
+ \E(L_{n+1}\mid\F_n)&=L_n,\\
+ \E(Q_{n+1}\mid\F_n)
+ &=L_n^2+2L_n\E(\eta_{n+1}\mid\F_n)
+   +\E(\eta_{n+1}^2\mid\F_n)-(n+1)v\\
+ &=L_n^2+v-(n+1)v=Q_n .
+\end{aligned}
+\]
+因此 $L$ 和 $Q$ 都是关于 $\F_n$ 的鞅。
+
+\textbf{(2)} 当 $p=1/2$ 时，$m=0$、$v=1$，故两个鞅分别为 $S_n$ 和 $S_n^2-n$。事件 $\{T\le n\}$ 由前 $n$ 步决定，所以 $T$ 是停时。令 $T_n=T\wedge n$，由有界停时的可选停止定理，
+\[
+ \E S_{T_n}=0,\qquad
+ \E S_{T_n}^2-\E T_n=0.
+\]
+因为步长为 $\pm1$，过程到达整数边界前始终在 $(a,b)$ 内，故 $S_{T_n}\in[a,b]$。于是 $\E T_n\le\max(a^2,b^2)$。由 $T_n\uparrow T$ 和单调收敛定理，$\E T\le\max(a^2,b^2)<\infty$，从而 $T<\infty$ 几乎必然。此时 $S_{T_n}\to S_T$ 几乎必然且始终有界，故有界收敛给出 $\E S_T=0$ 和 $\E S_T^2=\E T$。
+
+最后，$S_T\in\{a,b\}$，所以 $(S_T-a)(S_T-b)=0$。展开并取期望，得
+\[
+ \E S_T^2=(a+b)\E S_T-ab=-ab,
+ \qquad\boxed{\E T=-ab=|a|b}.
+\]
+\refq{4.1、4.3。此处为无漂移情形，不能直接在含 $p-q$ 的分母中代零。}
+\paper{2020 年期末\quad 回忆版}
+\remark{回忆页只保留部分题意。下文按所记教材页码还原命题，缺少数据时给一般式。}
+\q{一}{四状态链}{转移矩阵 $P=\frac16\begin{pmatrix}2&2&2&0\\0&0&3&3\\3&3&0&0\\0&2&2&2\end{pmatrix}$。(1) 求三个指定时刻的路径概率。(2) 给定四个函数值，求遍历平均。}
+(1) 设初始分布为行向量 $\nu$，即 $P(X_0=r)=\nu_r$。按起点分解，$P(X_1=i)=\sum_r\nu_r p_{ri}=(\nu P)_i$。再按时间顺序使用条件概率乘法公式和马氏性，得到
+\[
+ P(X_1=i,X_2=j,X_3=k)
+ =P(X_1=i)P(X_2=j\mid X_1=i)P(X_3=k\mid X_2=j)
+ =(\nu P)_i p_{ij}p_{jk}.
+\]
+若末两时刻要求取同一个指定状态 $j$，代入 $k=j$。若只要求 $X_2=X_3$ 而未指定共同状态，则对 $j$ 求和。\remark{回忆页缺初始分布和指定状态，无法代入原题数值。}
+
+(2) 令平稳分布为 $\pi=(a,b,c,d)$。由 $\pi P=\pi$ 的第一、第四列分别得到 $a=a/3+c/2$、$d=b/2+d/3$，所以 $c=4a/3$、$b=4d/3$。代入第二列 $b=a/3+c/2+d/3$ 得 $4d/3=a+d/3$，即 $d=a$。归一化条件 $a+b+c+d=1$ 给出 $a=d=3/14$、$b=c=4/14$，代入第三列也满足等式。闭合通路 $1\to2\to4\to3\to1$ 经过全部状态且每条边概率为正，所以链不可约。由有限不可约链的遍历定理，每个状态 $r$ 的访问比例几乎必然收敛到 $\pi_r$。因此
+\[
+ \frac1n\sum_{k=1}^n f(X_k)
+ =\sum_{r=1}^4 f(r)\frac1n\sum_{k=1}^n\mathbf1_{\{X_k=r\}}
+ \xrightarrow{\mathrm{a.s.}}\frac{3f(1)+4f(2)+4f(3)+3f(4)}{14}.
+\]
+回忆页记作 $f(r)=x_r$，代入即得 $(3x_1+4x_2+4x_3+3x_4)/14$。
+\refq{3.7、4.22。相同矩阵见 2021 小测 1 第 2 题。}
+\q{二}{Stirling 公式与常返}{按教材第 101 页例 5，证明整数轴单位步长游走常返当且仅当 $p=1/2$。}
+设向右概率为 $p$，向左概率为 $q=1-p$。从原点出发，每步改变位置的奇偶性，因此 $p_{00}^{(2m+1)}=0$。在第 $2m$ 步回到原点恰须走 $m$ 步向右、$m$ 步向左，故 $p_{00}^{(2m)}=\binom{2m}{m}(pq)^m$。当 $0<p<1$ 时，由 Stirling 公式，
+\[
+ \binom{2m}{m}
+ \sim\frac{\sqrt{4\pi m}(2m/e)^{2m}}
+ {2\pi m(m/e)^{2m}}
+ =\frac{4^m}{\sqrt{\pi m}},
+ \qquad
+ p_{00}^{(2m)}\sim\frac{(4pq)^m}{\sqrt{\pi m}}.
+\]
+若 $p=q=1/2$，则 $4pq=1$，返回概率和与 $\sum_{m\ge1}m^{-1/2}$ 同敛散，因而发散。若 $0<p<1$ 且 $p\ne1/2$，则 $4pq=1-(2p-1)^2<1$，和式由公比为 $4pq$ 的几何级数控制，因而收敛。按常返判据，前一种情形下原点常返，后一种情形下原点暂留。端点 $p=0$ 与 $p=1$ 对应单方向运动，出发后永不返回。平移起点不改变返回概率，所以结论对整数轴上每个状态成立。
+\refq{3.12、3.19，2019 年期末第 2 题}
+\q{三}{泊松到达与总等待时间}{(1) 求第 $n$ 次到达时刻 $S_n$ 的密度。(2) 依教材第 50 页例 1，顾客按泊松流到站，车在 $t$ 时开出，求所有顾客总等待时间的期望。}
+(1) 设 $N_x$ 为强度 $\lambda>0$ 的泊松过程，$n\ge1$。事件 $S_n>x$ 等价于截至 $x$ 时刻至多到达 $n-1$ 次。对 $x\ge0$，
+\[
+ P(S_n>x)=P(N_x\le n-1)
+ =e^{-\lambda x}\sum_{k=0}^{n-1}\frac{(\lambda x)^k}{k!}.
+\]
+对右边取负导数时，指数项贡献从 $k=0$ 到 $n-1$ 的和，幂次项贡献从 $k=0$ 到 $n-2$ 的和，两者相减只剩最高次项。因此
+\[
+ f_{S_n}(x)=\frac{\lambda^n x^{n-1}e^{-\lambda x}}{(n-1)!}
+ \quad(x>0),
+ \qquad f_{S_n}(x)=0\quad(x<0).
+\]
+
+(2) 顾客 $k$ 在 $S_k\le t$ 时到达，贡献等待时间 $t-S_k$。在任意时刻 $0\le s<t$，等待的人数是 $N_s$。把每位顾客的等待区间长度写成指示函数的积分，得到
+\[
+ W_t=\sum_{k=1}^{N_t}(t-S_k)
+ =\int_0^t\sum_{k\ge1}\mathbf1_{\{S_k\le s\}}\,ds
+ =\int_0^tN_s\,ds.
+\]
+由 Tonelli 定理和 $N_s\sim\mathrm{Pois}(\lambda s)$，
+\[
+ \E W_t=\int_0^t\E N_s\,ds=\int_0^t\lambda s\,ds=\frac{\lambda t^2}{2}.
+\]
+\refq{2.4、2.5、2.10}
+\q{四}{转移概率的一致连续性与向前方程}{(1) 证明标准时齐连续时间链的 $p_{ij}(t)$ 在 $[0,\infty)$ 一致连续。(2) 有限状态时证明 Kolmogorov 向前方程。}
+(1) 任取两个非负时刻，写成 $t$ 和 $t+h$，其中 $h\ge0$。用 Chapman--Kolmogorov 方程先走 $h$ 再走 $t$，再利用 $\sum_kp_{ik}(h)=1$，可得
+\[
+ p_{ij}(t+h)-p_{ij}(t)
+ =\sum_{k\ne i}p_{ik}(h)\bigl[p_{kj}(t)-p_{ij}(t)\bigr].
+\]
+因两项转移概率均在 $[0,1]$ 中，绝对值至多为 $\sum_{k\ne i}p_{ik}(h)=1-p_{ii}(h)$。标准性保证 $p_{ii}(h)\to1$（$h\downarrow0$），且上界与 $t$ 无关，故 $p_{ij}$ 在整个 $[0,\infty)$ 上一致连续。
+
+(2) 设状态空间有限。取 $A=\int_0^\varepsilon P(s)\,ds$，按分量积分。由 $P(s)\to I$，有 $A/\varepsilon\to I$，故取充分小的 $\varepsilon>0$ 后 $A$ 可逆。由半群性，
+\[
+ P(t)A=\int_0^\varepsilon P(t+s)\,ds=\int_t^{t+\varepsilon}P(u)\,du.
+\]
+右端按分量可微，在 $t=0$ 取右导数。右乘 $A^{-1}$ 后求导，即得
+\[
+ P'(t)=\bigl[P(t+\varepsilon)-P(t)\bigr]A^{-1}
+       =P(t)\bigl[P(\varepsilon)-I\bigr]A^{-1}.
+\]
+取 $t=0$，因 $P(0)=I$，生成矩阵为 $Q=P'(0+)=[P(\varepsilon)-I]A^{-1}$。代回得向前方程 $P'(t)=P(t)Q$，即
+\[
+ p'_{ij}(t)=\sum_kp_{ik}(t)q_{kj},\qquad p_{ij}(0)=\delta_{ij}.
+\]
+\refq{6.23、6.26}
+\q{五}{鞅判定与下鞅收敛}{(1) 回忆页仅写“证一个东西是鞅”。(2) 证明教材定理 4.4.1，若下鞅满足 $\sup_n\E|X_n|<\infty$，则几乎必然收敛到可积随机变量。}
+(1) \remark{回忆页未记下待证过程及所用滤过。} 对给定候选过程 $M$，应依次验证 $M_n$ 对 $\F_n$ 可测、$\E|M_n|<\infty$，以及 $\E(M_{n+1}-M_n\mid\F_n)=0$。例如，若给出的是可积适应过程 $Y$，可以将每步的条件漂移减掉，令
+\[
+ M_n=Y_n-\sum_{k=1}^n\E(Y_k-Y_{k-1}\mid\F_{k-1}).
+\]
+各补偿项可积且对 $\F_n$ 可测。其增量是 $Y_{n+1}-Y_n$ 减去该增量对 $\F_n$ 的条件期望，故条件增量期望为零，所得 $M$ 是鞅。
+
+(2) 设 $C=\sup_n\E|X_n|<\infty$。固定有理数 $a<b$，令 $Z_k=(X_k-a)^+$。映射 $x\mapsto(x-a)^+$ 凸且单调不减，所以条件 Jensen 不等式及下鞅条件给出
+\[
+ \E(Z_k\mid\F_{k-1})
+ \ge(\E(X_k\mid\F_{k-1})-a)^+\ge Z_{k-1}.
+\]
+从首次出现 $X_i\le a$ 时开始持有 $Z$，到随后首次出现 $X_j\ge b$ 时结束本次持有，再等下一次 $X_i\le a$。记 $U_n$ 为至 $n$ 时完成的上穿数，$H_k$ 为区间 $k-1$ 到 $k$ 内的持有指标，因其由截至 $k-1$ 的观测决定，故对 $\F_{k-1}$ 可测。一次完整持有从 $Z_i=0$ 到 $Z_j\ge b-a$，未完成持有的末值也非负。因此逐路径有
+\[
+ (b-a)U_n\le\sum_{k=1}^nH_k(Z_k-Z_{k-1}).
+\]
+由于 $1-H_k\ge0$，由下鞅性质，$\E[(1-H_k)(Z_k-Z_{k-1})]\ge0$。把持有与未持有的增量加起来恰好是 $Z_n-Z_0$，所以
+\[
+ (b-a)\E U_n\le \E Z_n-\E Z_0\le C+|a|.
+\]
+令 $n\to\infty$，由单调收敛定理，$\E U_\infty\le(C+|a|)/(b-a)$，故 $U_\infty<\infty$ 几乎必然。有理数对可数，因而所有有理区间的上穿次数同时有限。若某条这样的路径有 $\liminf X_n<\limsup X_n$，可在二者之间选有理数 $a<b$，再交替找到低于 $a$ 与高于 $b$ 的时刻，从而产生无限次上穿，矛盾。因此 $X_n$ 几乎必然在扩展实数上有极限 $X_\infty$。最后由 Fatou 引理，
+\[
+ \E|X_\infty|\le\liminf_{n\to\infty}\E|X_n|\le C.
+\]
+故 $X_\infty$ 几乎必然有限且可积。
+\refq{4.10、4.12、4.23}
+\q{六}{二次变差与随机积分}{(1) 证定理 5.2.3。(2) 解教材 7.12(2)。(3) 回忆页积分的被积函数有涂改，求其分布。}
+(1) 固定 $t>0$。对任一分割 $0=t_0<t_1<\cdots<t_n=t$，记 $h_k=t_k-t_{k-1}$、$Y_k=B_{t_k}-B_{t_{k-1}}$，以及网格宽度 $|\mathcal P|=\max_k h_k$。由独立增量性质，$Y_k$ 相互独立且 $Y_k\sim N(0,h_k)$。正态矩公式给出 $\E Y_k^2=h_k$、$\E Y_k^4=3h_k^2$，所以 $\operatorname{Var}(Y_k^2)=2h_k^2$。利用 $\sum_k h_k=t$ 及独立性，
+\[
+ \E\left[\left(\sum_{k=1}^nY_k^2-t\right)^2\right]
+ =\sum_{k=1}^n\operatorname{Var}(Y_k^2)
+ =2\sum_{k=1}^n h_k^2\le 2t|\mathcal P|.
+\]
+网格宽度趋于零时，右端趋于零，故布朗运动的平方增量和均方收敛到 $t$。
+
+(2) 按回忆页提示使用伊藤公式。函数 $g(x)=x^3$ 满足 $g'(x)=3x^2$、$g''(x)=6x$。由于 $B_0=0$，伊藤公式在 $[0,t]$ 上给出
+\[
+ B_t^3=3\int_0^tB_s^2\,dB_s+3\int_0^t B_s\,ds.
+\]
+其中 $\int_0^t\E B_s^4\,ds=\int_0^t3s^2\,ds=t^3<\infty$，所以随机积分在 $L^2$ 中有定义。移项即得 $\int_0^t B_s^2\,dB_s=B_t^3/3-\int_0^t B_s\,ds$。
+
+(3) \remark{积分的被积函数有涂改，下面分别按可辨认的两种读法计算。}
+若读作 $\int_0^t s\,dB_s$，左端点和 $\sum_k t_{k-1}(B_{t_k}-B_{t_{k-1}})$ 是独立正态变量的线性组合，均值为零，方差为 $\sum_k t_{k-1}^2 h_k$。当网格宽度趋于零，伊藤等距给出左端点和的均方收敛，方差和趋于 $\int_0^t s^2\,ds=t^3/3$。因此随机积分服从 $N(0,t^3/3)$。
+
+若读作 $I=\int_0^t sB_s\,dB_s$，对函数 $(s,x)\mapsto sx^2$ 应用伊藤公式，得到
+\[
+ d(sB_s^2)=(B_s^2+s)\,ds+2sB_s\,dB_s,
+ \qquad I=\frac12\left(tB_t^2-\int_0^t B_s^2\,ds-\frac{t^2}{2}\right).
+\]
+可以从右端计算特征函数。对于 $t>0$，取等距分割，令 $h=t/n$ 及 $G_k=(B_{kh}-B_{(k-1)h})/\sqrt h$，这些 $G_k$ 相互独立且服从 $N(0,1)$。记 $G=(G_1,\ldots,G_n)^\top$，$L_{kj}=\mathbf1_{\{j\le k\}}$，$J$ 为各项均等于 $1$ 的 $n$ 阶矩阵。由 $B_{kh}=\sqrt h\sum_{j\le k}G_j$，
+\[
+ tB_t^2-h\sum_{k=1}^n B_{kh}^2
+ =G^\top(thJ-h^2L^\top L)G.
+\]
+布朗路径连续，故右端点和 $h\sum_k B_{kh}^2$ 几乎必然趋于 $\int_0^t B_s^2\,ds$。设矩阵 $thJ-h^2L^\top L$ 的特征值为 $\lambda_{n1},\dots,\lambda_{nn}$。正交变换保持标准正态向量的联合分布，所以该二次型与 $\sum_j\lambda_{nj}G_j^2$ 同分布。由正态平方的特征函数及有界收敛定理，
+\[
+ \E e^{iuI}=e^{-iut^2/4}
+ \lim_{n\to\infty}\prod_{j=1}^n(1-iu\lambda_{nj})^{-1/2}.
+\]
+每个平方根取从 $u=0$ 时的值 $1$ 连续延拓的分支。这个特征函数唯一确定该读法下的分布。两种读法在 $t=0$ 时都退化为常数 $0$。
+\refq{5.21、7.7、7.9、7.12}
+\q{七}{漂移布朗运动先到上界的概率}{按教材第 196 页定理 5.6.2，设 $X_t=x+B_t+\mu t$，$-b<x<a$。(1) 证明 $V_t=e^{-2\mu X_t}$ 为鞅。(2) 求先到 $a$ 再到 $-b$ 所涉及的首达概率。}
+(1) 对任意 $h>0$，以布朗运动的自然滤过为 $\F_t$。增量 $B_{t+h}-B_t$ 独立于 $\F_t$ 且服从 $N(0,h)$，从而
+\[
+ \E(V_{t+h}\mid\F_t)
+ =V_t e^{-2\mu^2h}\E e^{-2\mu(B_{t+h}-B_t)}
+ =V_t e^{-2\mu^2h}e^{2\mu^2h}=V_t.
+\]
+同一正态矩母函数给出 $\E|V_t|=e^{-2\mu x}<\infty$。又 $V_t$ 是 $X_t$ 的连续函数，故适应于 $\F_t$，从而是鞅。
+
+(2) 记 $T_y=\inf\{t\ge0:X_t=y\}$，$T=T_a\wedge T_{-b}$。令 $\eta=P(B_1+\mu>a+b)>0$。若 $T>n$ 且下一单位时间的净位移超过 $a+b$，路径必在 $n+1$ 前到达 $a$ 或 $-b$。由增量独立性得 $P(T>n+1)\le(1-\eta)P(T>n)$，迭代后知 $T<\infty$ 几乎必然。
+
+若 $\mu\ne0$，用有界停止时刻 $T\wedge n$ 对 $V$ 应用可选停止定理。因 $X_{T\wedge n}\in[-b,a]$，可用有界收敛取 $n\to\infty$。记 $p=P_x(T_a<T_{-b})$，连续性保证 $X_T$ 只取 $a$ 或 $-b$，故
+\[
+ e^{-2\mu x}=\E V_T=pe^{-2\mu a}+(1-p)e^{2\mu b}.
+\]
+解得
+\[
+ p=\frac{e^{2\mu b}-e^{-2\mu x}}{e^{2\mu b}-e^{-2\mu a}}.
+\]
+若 $\mu=0$，对位置鞅 $X$ 使用同样的停止与极限，得 $x=pa-(1-p)b$，故 $p=(x+b)/(a+b)$。
+
+进一步要求命中 $a$ 后还在有限时间内命中 $-b$ 时，强马氏性给出
+\[
+ P_x(T_a<T_{-b}<\infty)=p\,P_a(T_{-b}<\infty).
+\]
+对 $c>a$，从 $a$ 出发在区间 $(-b,c)$ 先达下界的概率为
+\[
+ P_a(T_{-b}<T_c)=
+ \begin{cases}
+ \dfrac{e^{-2\mu a}-e^{-2\mu c}}{e^{2\mu b}-e^{-2\mu c}},&\mu\ne0,\\[4pt]
+ \dfrac{c-a}{c+b},&\mu=0.
+ \end{cases}
+\]
+当 $c\to\infty$，事件 $\{T_{-b}<T_c\}$ 递增到 $\{T_{-b}<\infty\}$，因为连续路径在任何有限首达时间之前有有限最大值。取极限得
+$P_a(T_{-b}<\infty)=\exp[-2\max(\mu,0)(a+b)]$。
+\remark{教材第 196 页将事件写为 $T_a<T_{-b}<\infty$，式（5.6.2）右端给出的是 $p$。当 $\mu>0$ 且要求随后有限时到达下界时，须计入上面的额外因子。}
+\refq{5.11、5.12、5.17、5.23}
+\paper{2021 年小测 1\quad 11 月 2 日}
+\q{1}{联合密度与条件期望（10 分）}{设二维随机向量 $(X,Y)$ 的联合概率密度为
+\[
+ f(x,y)=\begin{cases}24(1-x)y,&0<y<x<1,\\0,&\text{其他}.\end{cases}
+\]
+(1)（5 分）求 $X$ 的概率密度 $f_X(x)$。
+(2)（5 分）固定 $x\in(0,1)$，求在 $X=x$ 的条件下 $Y$ 的条件期望 $\E(Y\mid X=x)$。}
+(1) 固定 $0<x<1$ 时，联合密度仅在 $0<y<x$ 上非零。对 $y$ 积分得
+\[
+ f_X(x)=24(1-x)\int_0^x y\,dy=12x^2(1-x),\qquad 0<x<1.
+\]
+其余 $x$ 可取 $f_X(x)=0$。归一化可由 $\int_0^1 12(x^2-x^3)\,dx=1$ 验证。
+
+(2) 在 $0<x<1$ 时 $f_X(x)>0$，由条件密度公式，
+\[
+ f_{Y\mid X=x}(y)=\frac{f(x,y)}{f_X(x)}
+ =\begin{cases}2y/x^2,&0<y<x,\\0,&\text{其他}.\end{cases}
+\]
+故 $\E(Y\mid X=x)=\int_0^x y\cdot (2y/x^2)\,dy=\boxed{2x/3}$。
+\refq{1.24、2.25（由联合密度求边缘密度或条件密度）。}
+
+\q{2}{四状态链的路径概率与遍历平均（15 分）}{设 $X=\{X_n:n\ge0\}$ 是取值于 $S=\{1,2,3,4\}$ 的离散时间参数时齐马氏链，转移矩阵为
+\[
+ P=\begin{pmatrix}
+ 1/3&1/3&1/3&0\\
+ 0&0&1/2&1/2\\
+ 1/2&1/2&0&0\\
+ 0&1/3&1/3&1/3
+ \end{pmatrix}.
+\]
+(1)（5 分）若 $P(X_0=1)=P(X_0=2)=1/2$，$P(X_0=3)=P(X_0=4)=0$，计算 $P(X_1=3,X_2=2,X_3=4)$。
+(2)（10 分）给定 $f(1)=2.8$，$f(2)=2.1$，$f(3)=0.7$，$f(4)=4.2$，求 $\lim_{n\to\infty}n^{-1}\sum_{k=0}^{n-1}f(X_k)$。}
+(1) 对 $X_0$ 使用全概率公式得 $P(X_1=3)=\tfrac12\cdot\tfrac13+\tfrac12\cdot\tfrac12=5/12$。由马氏性，指定后两步的条件概率分别为 $p_{32}$ 和 $p_{24}$，所以
+\[
+ P(X_1=3,X_2=2,X_3=4)=\frac5{12}\cdot\frac12\cdot\frac12=\boxed{\frac5{48}}.
+\]
+
+(2) 由正概率环路 $1\to2\to4\to3\to1$，链有限且不可约。设不变分布为 $\pi=(a,b,c,d)$。方程 $\pi P=\pi$ 的第 1、4 列分别给出 $a=a/3+c/2$ 与 $d=b/2+d/3$，故 $c=4a/3$、$b=4d/3$。第 2 列给出 $b=a/3+c/2+d/3=a+d/3$，所以 $d=a$。结合归一化条件得到 $\pi=(3,4,4,3)/14$。遍历定理给出任意初始分布下几乎必然有
+\[
+ \lim_{n\to\infty}\frac1n\sum_{k=0}^{n-1}f(X_k)
+ =\sum_{i=1}^{4}\pi_i f(i)
+ =\frac{3(2.8)+4(2.1)+4(0.7)+3(4.2)}{14}
+ =\boxed{2.3}.
+\]
+\refq{3.1、3.7、4.22。}
+
+\q{3}{每步可能回零的马氏链（10 分）}{设 $X=\{X_n:n\ge0\}$ 是取非负整数值的离散时间参数时齐马氏链。对任意 $i\ge0$，$p_{i,i+1}=p$，其中 $0<p<1$，$p_{i0}=1-p$，其余 $p_{ij}=0$。问马氏链 $X$ 是否常返，并说明理由。}
+从任意 $i$ 可一步到 $0$，从 $0$ 可连续 $j$ 步加一到 $j$，所以链不可约。由 $0$ 出发，令 $T_0^+=\inf\{n\ge1:X_n=0\}$。前 $n$ 步一直避开 $0$ 当且仅当每一步都加一，故 $P_0(T_0^+>n)=p^n$。令 $n\to\infty$，得到 $P_0(T_0^+<\infty)=1$，所以 $0$ 常返；不可约性给出全链常返。进一步，
+\[
+ \E_0 T_0^+ = \sum_{n=0}^\infty P_0(T_0^+>n)=\frac1{1-p}<\infty,
+\]
+故该链为正常返链。
+\refq{3.1（首次返回时间）、3.12（返回概率判别）。}
+
+\q{4}{泊松过程的乘积矩与强大数律（15 分）}{假设 $N=\{N_t:t\ge0\}$ 是强度参数为 $\lambda>0$ 的泊松过程。
+(1)（5 分）对任意 $0<s<t$，求 $\E(N_sN_t)$。
+(2)（10 分）利用强大数律证明 $P(\lim_{t\to\infty}N_t/t=\lambda)=1$。}
+(1) 写 $N_t=N_s+D$，其中 $D=N_t-N_s$ 独立于 $N_s$，且 $\E D=\lambda(t-s)$。泊松分布的方差等于均值，因此
+\[
+ \E(N_sN_t)
+ =\E N_s^2+\E N_s\,\E D
+ =\lambda s+(\lambda s)^2+\lambda^2s(t-s)
+ =\boxed{\lambda s+\lambda^2st}.
+\]
+
+(2) 令 $Z_k=N_k-N_{k-1}$，$k\ge1$。平稳独立增量保证 $Z_k$ 独立同分布，均值为 $\lambda$。由强大数律，
+\[
+ \frac{N_n}{n}=\frac1n\sum_{k=1}^n Z_k\longrightarrow\lambda
+ \qquad\text{几乎必然}.
+\]
+在该收敛且计数路径单调的概率为 1 的事件上，取 $n=\lfloor t\rfloor\ge1$。由 $N_n\le N_t\le N_{n+1}$ 得
+$N_n/(n+1)\le N_t/t\le N_{n+1}/n$。两端均趋于 $\lambda$，夹逼得到所求连续时间极限。
+\refq{2.3、4.21。}
+
+\paper{2021 年小测 2\quad 12 月 7 日}
+\q{1}{Kolmogorov 向前方程（8 分）}{设连续参数时齐马氏链 $X=\{X_t:t\ge0\}$ 的状态空间 $S$ 有限，转移概率矩阵 $P(t)=(p_{ij}(t))_{i,j\in S}$ 在 $t=0$ 处右连续。写出 $P(t)$ 满足的 Kolmogorov 向前微分方程并证明。}
+方程为
+\[
+ P'(t)=P(t)Q,\qquad P(0)=I,\qquad Q=P'(0+),
+ \qquad p'_{ij}(t)=\sum_{k\in S}p_{ik}(t)q_{kj}.
+\]
+先由 $P(0)=I$ 及右连续性知 $P(h)\to I$。半群性质给出 $P(t+h)=P(t)P(h)$，从而 $P$ 处处右连续。对 $t>0$，有 $P(t)-P(t-h)=P(t-h)(P(h)-I)\to0$，因为随机矩阵 $P(t-h)$ 的元素有界，故 $P$ 在正时间也左连续。
+
+为证明生成矩阵存在，取充分小的 $u>0$，使 $H=\int_0^u P(s)\,ds$ 可逆。这样的 $u$ 存在，因为 $H/u\to I$。由半群关系，
+\[
+ (P(h)-I)H=\int_u^{u+h}P(s)\,ds-\int_0^hP(s)\,ds.
+\]
+两边除以 $h$，再右乘 $H^{-1}$。由连续性知 $h\downarrow0$ 时极限为 $(P(u)-I)H^{-1}$，即 $Q$。最后由
+\[
+ \frac{P(t+h)-P(t)}h=P(t)\frac{P(h)-I}h,\qquad
+ \frac{P(t)-P(t-h)}h=P(t-h)\frac{P(h)-I}h
+\]
+可知右导数及 $t>0$ 时的左导数都等于 $P(t)Q$。
+\refq{6.1、6.2（由生成矩阵求转移概率）。}
+
+\q{2}{布朗桥联合密度与布朗运动最大值（18 分）}{设 $B=\{B_t:t\ge0\}$ 是一维零初值标准布朗运动。
+(1)（9 分）任给 $0<s<t<1$，求给定 $B_1=0$ 条件下 $(B_s,B_t)$ 的条件概率密度。
+(2)（9 分）取定 $t>0$，定义 $M_t=\max_{0\le s\le t}B_s$。证明 $M_t$ 是连续型随机变量并求其概率密度。}
+(1) 增量 $B_s$、$B_t-B_s$、$B_1-B_t$ 相互独立，方差依次为 $s,t-s,1-t$。从 $(B_s,B_t,B_1)$ 到这三个增量的变换的雅可比绝对值为 1。因此 $(B_s,B_t,B_1)$ 在 $(x,y,z)$ 处的密度为 $p_s(x)p_{t-s}(y-x)p_{1-t}(z-y)$。用连续的条件密度版本，在 $z=0$ 处分子除以 $B_1$ 的边缘密度 $p_1(0)$ 得
+\[
+ f_{B_s,B_t\mid B_1=0}(x,y)
+ =\frac{\exp\!\left[-\tfrac12\left(\frac{x^2}{s}
+               +\frac{(y-x)^2}{t-s}+\frac{y^2}{1-t}\right)\right]}
+ {2\pi\sqrt{s(t-s)(1-t)}},\qquad x,y\in\R.
+\]
+该密度关于 $x,y$ 的积分为 1，因为三个高斯密度卷积在 0 处等于 $p_1(0)$。
+
+(2) 对 $m>0$，反射原理将 $M_t\ge m$ 且 $B_t<m$ 的路径对应到 $B_t>m$ 的路径。又因为 $B$ 从 0 连续出发，$B_t\ge m$ 必有 $M_t\ge m$。$B_t$ 的正态密度给出 $P(B_t=m)=0$，因此
+\[
+ P(M_t\ge m)=2P(B_t\ge m)=2[1-\Phi(m/\sqrt t)].
+\]
+右侧在 $m>0$ 连续，所以 $M_t$ 在正半轴无原子。令 $m\downarrow0$ 得 $P(M_t>0)=1$。于是分布函数在 $m\le0$ 时为 0，在 $m>0$ 时为 $2\Phi(m/\sqrt t)-1$。它是下列密度的积分，故 $M_t$ 有密度
+\[
+ f_{M_t}(m)=\begin{cases}
+ \sqrt{2/(\pi t)}\,e^{-m^2/(2t)},&m>0,\\
+ 0,&m\le0.
+ \end{cases}
+\]
+\refq{5.1、5.2（布朗桥），5.4、5.15（最大值与反射原理）。}
+
+\q{3}{指数鞅与双边首达概率（24 分）}{设 $Y_0=0$，$\{Y_n:n\ge1\}$ 独立同分布，满足 $P(Y_1=1)=p\in(1/2,1)$，$P(Y_1=-1)=q=1-p$。令 $X_0=0$，$X_n=\sum_{k=1}^nY_k$，$n\ge1$。对 $z\in\mathbb Z$ 令 $\phi(z)=(q/p)^z$，$T_z=\inf\{n\ge0:X_n=z\}$。任取整数 $a<0<b$，令 $T=\min(T_a,T_b)$。
+(1)（8 分）证明 $\{\phi(X_n):n\ge0\}$ 关于 $Y$ 是鞅。
+(2)（8 分）证明 $P(T<+\infty)=1$。
+(3)（8 分）证明 $P(T_a<T_b)=[\phi(b)-\phi(0)]/[\phi(b)-\phi(a)]$。}
+(1) 令 $r=q/p$，$\F_n=\sigma(Y_0,\ldots,Y_n)$。$r^{X_n}$ 为 $\F_n$ 可测，并因 $|X_n|\le n$ 而可积。用 $Y_{n+1}$ 与 $\F_n$ 独立，
+\[
+ \E(r^{X_{n+1}}\mid\F_n)=r^{X_n}(pr+qr^{-1})=r^{X_n}(q+p)=r^{X_n}.
+\]
+故 $\phi(X_n)$ 为鞅。
+
+(2) 由强大数律，$X_n/n\to\E Y_1=p-q>0$ 几乎必然，所以 $X_n\to+\infty$ 几乎必然。从 0 出发且每步只走 $\pm1$，任何最终超过 $b$ 的路径都先到达 $b$，故 $T_b<\infty$ 几乎必然，$T\le T_b$ 也几乎必然有限。
+
+(3) $\{T\le n\}=\bigcup_{k=0}^n\{X_k\in\{a,b\}\}\in\F_n$，故 $T$ 为停时。对有界停时 $T\wedge n$ 使用鞅停止定理，得 $\E[\phi(X_{T\wedge n})]=\phi(0)$。单位步长保证 $X_{T\wedge n}\in[a,b]$，且 $0<r<1$，所以 $0\le\phi(X_{T\wedge n})\le \phi(a)$。由 (2) 及支配收敛，$\E[\phi(X_T)]=\phi(0)$。由于 $a\ne b$ 且 $T$ 几乎必然有限，令 $\alpha=P(T_a<T_b)$，则
+\[
+ \phi(0)=\alpha\phi(a)+(1-\alpha)\phi(b),\qquad
+ \alpha=\boxed{\frac{\phi(b)-\phi(0)}{\phi(b)-\phi(a)}}.
+\]
+\refq{3.9、3.18（双边首达），4.1、4.3（指数鞅与停时）。}
+\paper{2021 年期末回忆卷}
+\q{1}{四状态链的两步概率与极限分布}{设 $X$ 为状态空间 $\{1,2,3,4\}$ 上的时齐马尔可夫链，初始分布为 $(1/3,1/3,1/3,0)$，转移矩阵为
+\[
+P=\begin{pmatrix}
+1/4&1/4&1/4&1/4\\
+1/3&0&1/3&1/3\\
+1/3&1/3&0&1/3\\
+1/4&1/4&1/4&1/4
+\end{pmatrix}.
+\]
+(1) 求 $\mathbb P(X_0=2,X_2=3)$。(2) 对 $i=1,2,3,4$ 求 $\lim_{n\to\infty}\mathbb P(X_n=i)$。}
+(1) 根据中间状态 $X_1$ 分解。从 2 到 3 的两步路径只有经 1 或 4 的概率非零，所以
+\[
+ \mathbb P(X_0=2,X_2=3)=\frac13(P^2)_{23}
+ =\frac13\left(\frac13\frac14+\frac13\frac14\right)=\boxed{\frac1{18}}.
+\]
+(2) 各状态经状态 1 互达，且状态 1 有自环，故链有限、不可约且非周期。设 $\pi P=\pi$。第 1、4 列相同，故 $\pi_1=\pi_4=a$。第 2、3 列分别给出 $\pi_2=a/2+\pi_3/3$、$\pi_3=a/2+\pi_2/3$，两式相减得 $\pi_2=\pi_3=b$。于是 $b=3a/4$，由 $2a+2b=1$ 得
+\[
+ \lim_{n\to\infty}\mathbb P(X_n=i)=\pi_i,\qquad
+ \boxed{\pi=(4,3,3,4)/14}.
+\]
+\refq{3.7、3.20}
+
+\q{2}{随机游走的时齐性与常返性}{设 $\xi_k$ 独立同分布，$\mathbb P(\xi_k=1)=p$，$\mathbb P(\xi_k=-1)=q=1-p$。令 $X_0=0$，$X_n=\sum_{k=1}^n\xi_k$。(1) 证明 $X$ 为时齐马尔可夫链。(2) 用 Stirling 公式证明 $X$ 常返当且仅当 $p=1/2$。}
+\remark{卷面只记下步长的单时刻分布。按随机游走的题意补上步长独立同分布，并将步长与位置分别记为 $\xi_k$ 和 $X_n$。}
+
+(1) 因为 $\xi_{n+1}$ 独立于 $X_0,\ldots,X_n$，
+\[
+ \mathbb P(X_{n+1}=j\mid X_0,\ldots,X_n)
+ =p\,\mathbf 1_{\{j=X_n+1\}}+q\,\mathbf 1_{\{j=X_n-1\}}.
+\]
+右端只依赖当前状态且转移规律与 $n$ 无关。
+
+(2) 奇数步不能回到原点。偶数步返回需要正负步数各为 $m$，故对 $0<p<1$，
+\[
+ p_{00}^{(2m)}=\binom{2m}{m}(pq)^m
+ \sim \frac{(4pq)^m}{\sqrt{\pi m}}.
+\]
+常返的判据为 $\sum_{n\ge0}p_{00}^{(n)}=\infty$，因为由强马尔可夫性，若首次回返概率为 $f$，那么从时刻 0 起访问原点的总次数的期望为 $\sum_{k\ge0}f^k$。当 $p=1/2$ 时，$4pq=1$，返回概率级数按 $m^{-1/2}$ 发散。当 $0<p<1$ 且 $p\ne1/2$ 时，$4pq<1$，级数收敛。$p=0$ 或 $p=1$ 时每一步固定朝同一方向，始终不返回。平移不改变返回概率，故结论对每个状态成立。
+\refq{1.29、3.12、3.19}
+
+\q{3}{泊松计数与下一次到达}{设 $N_t$ 为速率 $\lambda>0$ 的泊松过程，$S_k=\inf\{u:N_u\ge k\}$ 为第 $k$ 次到达时刻。(1) 对 $0<s<t$，求 $\mathbb P(N_s=i\mid N_t=j)$。(2) 求 $S_{N_t+1}-t$ 的分布。}
+(1) 若 $0\le i\le j$，由独立增量可得
+\[
+ \mathbb P(N_s=i\mid N_t=j)
+ =\frac{e^{-\lambda s}(\lambda s)^i/i!\ e^{-\lambda(t-s)}(\lambda(t-s))^{j-i}/(j-i)!}
+ {e^{-\lambda t}(\lambda t)^j/j!}
+ =\binom ji(s/t)^i(1-s/t)^{j-i}.
+\]
+其余 $i$ 的条件概率为 0。
+
+(2) 对 $u\ge0$，等待时间超过 $u$ 当且仅当 $(t,t+u]$ 内无新到达。因此
+\[
+ \mathbb P(S_{N_t+1}-t>u)=\mathbb P(N_{t+u}-N_t=0)=e^{-\lambda u},
+ \qquad \boxed{S_{N_t+1}-t\sim\operatorname{Exp}(\lambda)}.
+\]
+由独立增量，此等待时间亦独立于截至确定时刻 $t$ 的计数历史。
+\refq{2.2，2019 年期末第 4 题（1）}
+
+\q{5}{布朗运动的联合分布与尺度变换}{设 $B$ 为标准布朗运动。(1) 对 $0\le s<t<r$，求 $(B_s,B_t,B_r)$ 的联合分布。(2) 证明当 $\lambda>0$ 时，$X(t)=\lambda^{-1/2}B_{\lambda t}$ 是标准布朗运动。}
+\remark{回忆稿第（2）问的分母看似 $\sqrt t$。按标准布朗运动尺度变换，分母应为 $\sqrt\lambda$。若按 $\sqrt t$ 读，则对 $t>0$ 一维方差为 $\lambda$，与标准布朗运动的方差 $t$ 不符。}
+
+(1) 三个坐标是独立正态变量 $B_s,B_t-B_s,B_r-B_t$ 的线性组合，故联合分布为均值零的三元正态，协方差矩阵为
+\[
+ \begin{pmatrix}s&s&s\\s&t&t\\s&t&r\end{pmatrix}.
+\]
+当 $s>0$，由增量坐标到位置坐标的线性变换的雅可比行列式为 1，故联合密度为 $p_s(x)p_{t-s}(y-x)p_{r-t}(z-y)$。当 $s=0$，首坐标恒为 0，后两个坐标的联合密度为 $p_t(y)p_{r-t}(z-y)$。
+
+(2) $X(0)=0$，路径连续。任取 $0\le u<v$，增量 $\lambda^{-1/2}(B_{\lambda v}-B_{\lambda u})$ 服从 $N(0,v-u)$。互不重叠的时间区间乘以同一正数 $\lambda$ 后仍互不重叠，故 $X$ 有独立增量。以上性质给出标准布朗运动。
+\refq{5.1，2019 年期末第 5 题（1）}
+
+\q{4}{连续时间链的转移概率估计与生灭链}{(1) 设 $P(t)=(p_{ij}(t))$ 为连续时间时齐马尔可夫链的转移函数。回忆稿要求证明 $|p_{ij}(t+s)-p_{ij}(t)|<1-p_{jj}(s)$。(2) 生灭链的生成矩阵为
+\[
+ Q=\begin{pmatrix}
+ -\lambda_0&\lambda_0&0&\cdots\\
+ \mu_1&-\mu_1-\lambda_1&\lambda_1&\cdots\\
+ 0&\mu_2&-\mu_2-\lambda_2&\ddots\\
+ \vdots&\vdots&\ddots&\ddots
+ \end{pmatrix}.
+\]
+求 $P(t)$，给出正常返的充要条件及不变分布。}
+(1) \remark{一般成立的是 $|p_{ij}(t+s)-p_{ij}(t)|\le 1-p_{ii}(s)$。}由 Chapman--Kolmogorov 方程，
+\[
+ p_{ij}(t+s)-p_{ij}(t)
+ =\sum_{k\ne i} p_{ik}(s)\bigl[p_{kj}(t)-p_{ij}(t)\bigr].
+\]
+括号内绝对值至多为 1，取绝对值后求和即得结论。若 0 以速率 $c>0$ 跳入吸收态 1，取 $i=0,j=1$，则原式左边为 $e^{-ct}(1-e^{-cs})>0$（$s>0$），右边为 0。修正估计在该链取 $t=0$ 时可取等。
+
+(2) \remark{卷面未指定具体速率、总跳率上界或爆炸后的行为。以下按不可约、非爆炸的生灭链求解，取 $\mu_0=0$，各存在的相邻边两个方向均有正速率。}
+记 $q_i=\lambda_i+\mu_i$。按从 $i$ 出发的首次跳跃分解，可由下列非负项级数求得转移概率：
+\[
+ \begin{aligned}
+ K_{ij}^{(0)}(t)&=\mathbf 1_{\{i=j\}}e^{-q_it},\\
+ K_{ij}^{(m+1)}(t)&=\int_0^t e^{-q_i u}
+   \sum_{k\ne i}Q_{ik}K_{kj}^{(m)}(t-u)\,du,\qquad
+ p_{ij}(t)=\sum_{m=0}^\infty K_{ij}^{(m)}(t).
+ \end{aligned}
+\]
+这里 $K^{(m)}$ 是截至 $t$ 恰跳 $m$ 次的转移概率，非爆炸保证将其求和即得全部转移概率。有限状态时可写成 $P(t)=e^{tQ}$。若总跳率有界，取 $\nu>0$ 且 $\nu\ge\sup_iq_i$，则由速率 $\nu$ 的泊松时钟和一步矩阵 $I+Q/\nu$ 得
+\[
+ P(t)=e^{-\nu t}\sum_{m=0}^\infty\frac{(\nu t)^m}{m!}(I+Q/\nu)^m.
+\]
+无界率时，上述首次跳跃级数仍然适用。
+
+若有不变概率 $\pi$，对集合 $\{0,\ldots,n\}$ 使用稳态流量平衡。唯一跨越边界的边为 $(n,n+1)$，所以 $\pi_n\lambda_n=\pi_{n+1}\mu_{n+1}$。令
+\[
+ w_0=1,\qquad w_n=\frac{\lambda_0\cdots\lambda_{n-1}}{\mu_1\cdots\mu_n}
+ \quad(n\ge1),\qquad Z=\sum_{n\ge0}w_n .
+\]
+逐项递推得 $\pi_n=\pi_0w_n$。反之，若 $Z<\infty$，则归一化后的权重满足细致平衡。将每条有限跳跃路径与其反向路径配对，沿边使用细致平衡、将各状态的停留时长反序，可得 $\pi_i p_{ij}(t)=\pi_jp_{ji}(t)$。对 $i$ 求和即知 $\pi$ 不变。由不可约非爆炸链的正常返判据，
+\[
+ \boxed{\text{正常返}\ \Longleftrightarrow\ Z<\infty,\qquad \pi_n=w_n/Z.}
+\]
+有限状态时将求和截到最高状态，有限不可约链必正常返。
+\refq{6.5、6.17、6.23，2020 年期末回忆第 4 题，2019 年期末第 4 题}
+
+\q{5}{随机游走的鞅与首次退出}{设 $X_k$ 独立同分布，取值 $+1,-1$ 的概率分别为 $p,q=1-p$，令 $S_0=0$、$S_n=\sum_{k=1}^nX_k$。(1) 证明 $L_n=S_n-n(p-q)$、$Q_n=L_n^2-4npq$ 为鞅。(2) 设 $a<0<b$ 为整数，$T=\inf\{n:S_n\in\{a,b\}\}$。在 $p=q=1/2$ 时证明 $\E T=-ab$。}
+\remark{回忆稿未写第（2）问需要的对称条件及整数边界。例如 $a=-2,b=1,p=1$ 时 $T=1$，而 $-ab=2$。}
+
+(1) 记 $\F_n=\sigma(X_1,\ldots,X_n)$，$\eta_{n+1}=X_{n+1}-(p-q)$。它独立于 $\F_n$，且 $\E\eta_{n+1}=0$、$\E\eta_{n+1}^2=1-(p-q)^2=4pq$。由 $L_{n+1}=L_n+\eta_{n+1}$，
+\[
+ \E(L_{n+1}\mid\F_n)=L_n,\qquad
+ \E(L_{n+1}^2\mid\F_n)=L_n^2+4pq.
+\]
+两个过程在每个固定时刻均可积，故均为鞅。
+
+(2) 对称时 $L_n=S_n$，$Q_n=S_n^2-n$。对有界停时 $T\wedge n$ 应用可选停止定理，
+\[
+ \E S_{T\wedge n}=0,\qquad \E(T\wedge n)=\E S_{T\wedge n}^2
+ \le \max\{a^2,b^2\}.
+\]
+界成立是因为单位步长在首次触边前始终处于两端之间。单调收敛给出 $\E T<\infty$，从而 $T<\infty$ 几乎必然。用有界收敛取极限，得到 $\E S_T=0$、$\E T=\E S_T^2$。由于 $S_T=a$ 或 $b$，有 $S_T^2=(a+b)S_T-ab$，故 $\boxed{\E T=-ab}$。
+\refq{4.1、4.3，2020 年小测 2 第 2 题}
+
+\q{末题}{布朗运动的普通积分与伊藤积分}{设 $B$ 为标准布朗运动。(1) 求 $X(t)=\int_0^t s B_s\,ds$ 的分布。(2) 设 $Y(t)=\int_0^t sB_s\,dB_s$，证明
+\[
+ Y(t)=\frac12\left[tB_t^2-\int_0^t(B_s^2+s)\,ds\right].
+\]}
+\remark{图片左缘裁掉了末题题号。末式的积分上限手写近似 $s$，根据积分变量及终端时刻更正为 $t$。}
+
+(1) $X(t)$ 是高斯 Riemann 和的均方极限。具体地，由 $\E(B_u-B_s)^2=|u-s|$ 和 $\E B_s^2=s$，被积过程 $sB_s$ 在有限区间上一致均方连续，故 Riemann 和均方收敛。各和的均值均为零，方差收敛到积分的方差，故其极限仍为中心正态。由 $\E(B_uB_v)=\min(u,v)$，
+\[
+ \V(X(t))=\int_0^t\int_0^t uv\min(u,v)\,du\,dv
+ =2\int_0^t v\int_0^v u^2\,du\,dv=\frac{2t^5}{15}.
+\]
+因此 $\boxed{X(t)\sim N(0,2t^5/15)}$，$t=0$ 时为 0 处的点质量。
+
+(2) 被积过程适应且 $\E\int_0^t s^2B_s^2\,ds=\int_0^t s^3\,ds<\infty$。由伊藤公式 $d(B_s^2)=2B_s\,dB_s+ds$，进而
+\[
+ d(sB_s^2)=B_s^2\,ds+s\,d(B_s^2)=(B_s^2+s)\,ds+2sB_s\,dB_s.
+\]
+在 $[0,t]$ 上积分并移项即得所求。
+\refq{5.5、7.12、7.13，2019 年期末第 5 题（4）}
+\end{document}
