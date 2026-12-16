@@ -8,7 +8,10 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \emergencystretch=2em\linespread{1.16}\raggedbottom
 \newcommand{\chap}[2]{\clearpage\section*{第 #1 章\quad #2}\addcontentsline{toc}{section}{第 #1 章\quad #2}\markboth{应用随机过程}{第 #1 章\quad #2}}
-\newcommand{\q}[2]{\par\vskip 0pt plus 8\baselineskip\penalty-100\vskip 0pt plus -8\baselineskip\vskip 8\baselineskip\penalty9999\vskip -8\baselineskip\vskip 0pt\relax\subsection*{\color{sea}#1\quad #2}\pdfbookmark[2]{#1 #2}{ex#1}}
+\newcommand{\q}[2]{\par\vskip 0pt plus 8\baselineskip\penalty-100\vskip 0pt plus -8\baselineskip\vskip 8\baselineskip\penalty9999\vskip -8\baselineskip\vskip 0pt\relax
+  % 书签随标题换页，跳转位置在题号上方。
+  \subsection*{\raisebox{\baselineskip}[0pt][0pt]{\pdfbookmark[2]{#1 #2}{ex#1}}%
+    \color{sea}#1\quad #2}}
 \newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
 \newcommand{\V}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\ind}{\mathbf 1}
@@ -29,12 +32,12 @@
 {\Huge\bfseries 应用随机过程}\par
 {\Large\color{sea}章末习题解答 · 8 章 207 题}\par
 \bigskip
-按林元烈《应用随机过程》各章练习题编号编排。题干按原题条件与各小问重新排写，公式沿用各题的局部记号。遇到条件不足或印刷歧义，文中单独说明。$\varphi,\Phi$ 分别表示标准正态密度和分布函数，$\bar\Phi=1-\Phi$。未列出的密度区间取零。
+本册按林元烈《应用随机过程》八章本的章末练习题号编排。初稿和详细推导由 AI 辅助整理，供学习与勘误参考。题干按原题条件与各小问重新排写，公式沿用各题的局部记号。遇到条件不足或印刷歧义，文中单独说明。$\varphi,\Phi$ 分别表示标准正态密度和分布函数，$\bar\Phi=1-\Phi$。未列出的密度区间取零。
 \renewcommand{\contentsname}{章节索引}\tableofcontents
 \bigskip
 {\large\bfseries\color{sea}作业与试卷记录的读法}\par
-作业取自课程目录 HW1--HW12 的作答稿，按题号及实际作答范围标注。考试资料包括 2007 年期末学生整理版、2019 年期末、2020 和 2021 年各两次小测及各一份期末回忆版，共 8 份。年份按归档文件名标注。回忆版题号不清或重复时，以题目内容辅助定位。\par
-“原题”指条件和所求一致，符号可不同。“部分”指覆盖其中若干小问或结论。“相关”指模型、公式或解题步骤有直接联系，旁注说明与原习题的关系。红字仅列出在上述资料中找到的对应记录。题号均按本版教材章末练习编排。\par
+作业记录取自 HW1--HW12 的作答稿，按题号及实际作答范围标注。考试资料包括 2007 年期末学生整理版、2019 年期末、2020 和 2021 年各两次小测及各一份期末回忆版，共 8 份。年份按归档文件名标注。回忆版题号不清或重复时，以题目内容辅助定位。作业稿和 2007 年期末整理版未随本册附上。\par
+“原题”指条件和所求一致，符号可不同。“部分”指覆盖其中若干小问或结论。“相关”指模型、公式或解题步骤有直接联系，旁注说明与原习题的关系。红字仅列出在上述资料中找到的对应记录。\par
 \input{ch1}
 \input{ch2}
 \input{ch3}

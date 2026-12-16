@@ -533,7 +533,7 @@ D=\{(k,l)\in\mathbb Z_{\ge0}^2:(k-1)^++(l-1)^+\le n\},\qquad
 \[
  P(\tau_2=\infty)=\frac{\alpha_1}{4}+\frac{\alpha_2}{3}.
 \]
-在第一跳仍留在 $\{1,2\}$ 的条件下，第一段等待独立于第一跳去向，第二段等待由强马尔可夫性从到达状态重新开始。因此两段等待的速率是 4 和 3，先后顺序对和的分布无影响。给定第二跳会发生，卷积密度为
+给定初态，首跳前的等待时间与首跳去向独立。由强马尔可夫性，若首跳为 $1\to2$，两段等待时间独立，分别服从 $\mathrm{Exp}(4)$、$\mathrm{Exp}(3)$。若首跳为 $2\to1$，两段等待时间也独立，速率顺序相反。两种情形下等待时间之和同分布，故给定 $\tau_2<\infty$，$\tau_2$ 的密度为
 \[
  \int_0^t 4e^{-4u}3e^{-3(t-u)}\,du
  =12e^{-3t}(1-e^{-t}).
@@ -666,7 +666,7 @@ $Z_n$ 对 $\mathcal G_n$ 可测，且 $0<Z_n\le\phi^{-n}$。由 $\phi$ 的定义
  =Z_n\frac{12+7\lambda/5}{12+4\lambda/3}>Z_n
  \qquad(\lambda>0).
 \]
-所以题设过程不是鞅。若将 $n\ge1$ 时的归一化因子改为 $\phi\psi^{n-1}$，第一步条件期望为 1，之后每一步新增的 $\psi$ 由条件变换抵消，就得到关于 $\{\mathcal G_n\}$ 的鞅。
+所以题设过程不是鞅。令 $\widetilde Z_0=1$，$\widetilde Z_n=e^{-\lambda T_{2n}}/(\phi\psi^{n-1})$（$n\ge1$）。则 $\E\widetilde Z_1=\E Z_1=1$。对 $n\ge1$，由 $\widetilde Z_n=(\phi/\psi)^{n-1}Z_n$ 与上式得 $\E[\widetilde Z_{n+1}\mid\mathcal G_n]=\widetilde Z_n$，故 $\{\widetilde Z_n\}$ 是关于 $\{\mathcal G_n\}$ 的鞅。
 \q{6.23}{连续时间转移概率的长时极限}
 \record{相关 HW7，6.26 骨架}{相关 2020 期末四(1)、2021 期末 4(1) 转移概率连续性估计}
 \problem{证明对所有状态 $i,j$，$\lim_{t\to\infty}P_{ij}(t)=\pi_{ij}$ 存在。可利用对每个 $h>0$，$\lim_{n\to\infty}P_{ij}(nh)$ 存在。}

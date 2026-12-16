@@ -498,12 +498,12 @@ $R_n$ 与 $S_n$ 独立，给定 $S_n$ 后取期望，得
 
 \textbf{(2) 展开到二阶并对余项取极限。} 对任意实数 $h$，泰勒公式的积分余项给出
 \[
- f(x+h)-f(x)=h f'(x)+h^2\int_0^1(1-u)f''(x+uh),du.
+ f(x+h)-f(x)=h f'(x)+h^2\int_0^1(1-u)f''(x+uh)\,du.
 \]
 令 $h=\sqrt t\,G$，再取期望并除以 $t$。由 $\E G=0$，线性项的期望为零，得到
 \[
  \frac{\E[f(x+\sqrt t\,G)-f(x)]}{t}
- =\E\!\left[G^2\int_0^1(1-u)f''(x+u\sqrt t\,G),du\right].
+ =\E\!\left[G^2\int_0^1(1-u)f''(x+u\sqrt t\,G)\,du\right].
 \]
 将第一问的分段估计用于一致连续的 $f''$，取相应常数 $\delta'>0$，则 $t\le1$ 时
 \[
