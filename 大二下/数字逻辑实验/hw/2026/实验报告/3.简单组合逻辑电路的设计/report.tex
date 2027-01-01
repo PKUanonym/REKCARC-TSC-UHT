@@ -1,0 +1,247 @@
+\documentclass[12pt, a4paper, oneside]{article}
+\usepackage{amsmath, amsthm, amssymb, bm, color, framed, graphicx, hyperref, mathrsfs, enumitem, geometry, float, fancyvrb}
+\usepackage{ctex}
+
+\title{\textbf{简单组合逻辑电路实验}}
+\author{}
+\date{\today}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\linespread{1.5}
+\definecolor{shadecolor}{RGB}{241, 241, 255}
+\graphicspath{{./assets/}}
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+
+\section*{实验目的}
+
+\begin{enumerate}[itemindent=1em]
+  \item 深入理解用小规模数字集成电路组成组合逻辑电路的分析与设计方法.
+  \item 通过全加运算电路和减法运算电路的设计, 熟悉``补码''的概念以及用``补码''实现减法运算的方法.
+\end{enumerate}
+
+\section*{实验内容}
+
+\begin{enumerate}[itemindent=1em]
+  \item 全加器: 设计一个两位全加运算电路, 实现 $C=A+B$ 的运算 ($A$ 和 $B$ 分别为 $0$\textasciitilde$3$ 的数), 并用数码管显示运算结果, 进位信息用发光二极管指示.
+  \item 补码结果减法器: 设计一个两位减法运算电路, 当 $A \geq B$ 时, 数码管显示出相减的差值; 当 $A < B$ 时, 数码管显示出补码表示的差值, 借位信息用发光二极管指示.
+  \item 原码结果减法器: 设计一个两位减法运算电路, 当 $A \geq  B$ 时显示差值; 当 $A < B$ 时显示出负号及用原码表示的差值, 符号位用发光二极管指示.
+\end{enumerate}
+
+\section*{实验原理及步骤}
+
+\subsection*{实验使用芯片引脚图}
+
+74LS00 的引脚图如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{74ls00.png}
+\end{figure}
+
+74LS04 的引脚图如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{74ls04.png}
+\end{figure}
+
+74LS86 的引脚图如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{74ls86.png}
+\end{figure}
+
+\subsection*{1 位全加器}
+
+1 位全加器的真值表如下:
+
+\begin{table}[H]
+  \centering
+  \scalebox{0.8}{
+  \setlength{\tabcolsep}{10mm}{
+    \begin{tabular}{|c|c|c|c|c|}
+      \hline
+      $A_i$ & $B_i$ & $C_{i-1}$ & $S_i$ & $C_i$ \\
+      \hline
+      0 & 0 & 0 & 0 & 0 \\
+      0 & 0 & 1 & 1 & 0 \\
+      0 & 1 & 0 & 1 & 0 \\
+      0 & 1 & 1 & 0 & 1 \\
+      1 & 0 & 0 & 1 & 0 \\
+      1 & 0 & 1 & 0 & 1 \\
+      1 & 1 & 0 & 0 & 1 \\
+      1 & 1 & 1 & 1 & 1 \\
+      \hline
+    \end{tabular}}}
+\end{table}
+
+观察真值表, 可以得到 $S_i = A_i \oplus B_i \oplus C_{i-1}$.
+
+绘制卡诺图并化简, 可以得到 $C_i = \overline{\overline{C_{i-1}(A_i\oplus B_i)}\cdot \overline{A_i B_i}}$.
+
+因而可以设计 1 位全加器的电路图如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{1位全加器.png}
+\end{figure}
+
+\subsection*{2 位全加器}
+
+使用 2 个 1 位全加器经由串联可以构造出 2 位全加器, 电路图如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{2位全加器.png}
+\end{figure}
+
+\subsection*{补码结果减法器}
+
+在 2 位全加器的基础上, 将 $B=B_1B_0$ 按位取反, 并将进位输入 $C_{-1}$ 输入置为 $1$, 即可实现补码结果减法器. 当 $A < B$ 时, 应有 $C_1=0$; 当 $A \geq B$ 时, 应有 $C_1=1$. 据此设计电路如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{补码减法器.png}
+\end{figure}
+
+\subsection*{原码结果减法器}
+
+在补码结果减法器的基础上, 将补码展示的运算结果转换成原码即可. 对应的真值表如下:
+
+\begin{table}[H]
+  \centering
+  \scalebox{0.8}{
+  \setlength{\tabcolsep}{10mm}{
+    \begin{tabular}{|c|c|c|c|c|c|}
+      \hline
+      Sign & $S_1$ & $S_0$ & Sign$^{\prime}$ & $S_1^{\prime}$ & $S_0^{\prime}$ \\
+      \hline
+      1 & 0 & 1 & 1 & 1 & 1 \\
+      1 & 1 & 0 & 1 & 1 & 0 \\
+      1 & 1 & 1 & 1 & 0 & 1 \\
+      0 & 0 & 0 & 0 & 0 & 0 \\
+      0 & 0 & 1 & 0 & 0 & 1 \\
+      0 & 1 & 0 & 0 & 1 & 0 \\
+      0 & 1 & 1 & 0 & 1 & 1 \\
+      \hline
+    \end{tabular}}}
+\end{table}
+
+观察真值表, 可以得到 $\mathrm{Sign}^{\prime}=\mathrm{Sign}$, $S_0^{\prime}=S_0$, $S_1^{\prime}=\overline{\overline{\mathrm{Sign}\cdot (S_0\oplus S_1)}\cdot \overline{\overline{\mathrm{Sign}}\cdot S_1}}$. 其中 $\mathrm{Sign}^{\prime}=1$ 表负号, $\mathrm{Sign}^{\prime}=0$ 表正号.
+
+据此可以设计电路如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{原码减法器.png}
+\end{figure}
+
+\section*{实验结果}
+
+\subsection*{2 位全加器}
+
+1 位全加器的真值表经实验测量如下:
+
+\begin{table}[H]
+  \centering
+  \scalebox{0.8}{
+  \setlength{\tabcolsep}{10mm}{
+    \begin{tabular}{|c|c|c|c|c|}
+      \hline
+      $A_0$ & $B_0$ & $C_{-1}$ & $S_0$ & $C_0$ \\
+      \hline
+      0 & 0 & 0 & 0 & 0 \\
+      0 & 0 & 1 & 1 & 0 \\
+      0 & 1 & 0 & 1 & 0 \\
+      0 & 1 & 1 & 0 & 1 \\
+      1 & 0 & 0 & 1 & 0 \\
+      1 & 0 & 1 & 0 & 1 \\
+      1 & 1 & 0 & 0 & 1 \\
+      1 & 1 & 1 & 1 & 1 \\
+      \hline
+    \end{tabular}}}
+\end{table}
+
+基于电路级联规律, 2 位全加器的真值表是显然的.
+
+\subsection*{补码结果减法器}
+
+补码结果减法器的真值表如下:
+
+\begin{table}[H]
+  \centering
+  \scalebox{0.8}{
+  \setlength{\tabcolsep}{10mm}{
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+      \hline
+      $A_1A_0$ & $B_1B_0$ & Sign & $S_1S_0$ \\
+      \hline
+      00 & 00 & 0 & 00 \\
+      00 & 01 & 1 & 11 \\
+      00 & 10 & 1 & 10 \\
+      00 & 11 & 1 & 01 \\
+      01 & 00 & 0 & 01 \\
+      01 & 01 & 0 & 00 \\
+      01 & 10 & 1 & 11 \\
+      01 & 11 & 1 & 10 \\
+      10 & 00 & 0 & 10 \\
+      10 & 01 & 0 & 01 \\
+      10 & 10 & 0 & 00 \\
+      10 & 11 & 1 & 11 \\
+      11 & 00 & 0 & 11 \\
+      11 & 01 & 0 & 10 \\
+      11 & 10 & 0 & 01 \\
+      11 & 11 & 0 & 00 \\
+      \hline
+    \end{tabular}}}
+\end{table}
+
+\subsection*{原码结果减法器}
+
+原码结果减法器的真值表如下:
+
+\begin{table}[H]
+  \centering
+  \scalebox{0.8}{
+  \setlength{\tabcolsep}{10mm}{
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+      \hline
+      $A_1A_0$ & $B_1B_0$ & Sign & $S_1S_0$ \\
+      \hline
+      00 & 00 & 0 & 00 \\
+      00 & 01 & 1 & 01 \\
+      00 & 10 & 1 & 10 \\
+      00 & 11 & 1 & 11 \\
+      01 & 00 & 0 & 01 \\
+      01 & 01 & 0 & 00 \\
+      01 & 10 & 1 & 01 \\
+      01 & 11 & 1 & 10 \\
+      10 & 00 & 0 & 10 \\
+      10 & 01 & 0 & 01 \\
+      10 & 10 & 0 & 00 \\
+      10 & 11 & 1 & 01 \\
+      11 & 00 & 0 & 11 \\
+      11 & 01 & 0 & 10 \\
+      11 & 10 & 0 & 01 \\
+      11 & 11 & 0 & 00 \\
+      \hline
+    \end{tabular}}}
+\end{table}
+
+\subsection*{4 位二进制除法器}
+
+我们下面设计一个 4 位二进制除法运算电路, 其中 $A$ 为被除数, $B$ 为除数, $C$ 为商, $D$ 为余数. 设计思路如下:
+
+我们首先定义 $F$ 为错误指示信号, 当输入的除数为 $0$ 时置 $F=1$, 其余情形 $F=0$. 其后, 我们不断令被除数减去除数, 每执行一次减法操作, 商 $C$ 加 $1$, 直到被除数小于除数为止.
+
+逻辑流程图如下:
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{4位除法器.png}
+\end{figure}
+
+\end{document}

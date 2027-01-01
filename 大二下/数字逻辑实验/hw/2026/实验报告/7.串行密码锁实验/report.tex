@@ -1,0 +1,396 @@
+\documentclass[12pt, a4paper, oneside]{article}
+\usepackage{amsmath, amsthm, amssymb, bm, color, framed, graphicx, hyperref, mathrsfs, enumitem, geometry, float, fancyvrb}
+\usepackage[fontset=fandol]{ctex}
+
+\title{\textbf{串行密码锁实验}}
+\author{}
+\date{\today}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\linespread{1.5}
+\definecolor{shadecolor}{RGB}{241, 241, 255}
+\graphicspath{{./assets/}}
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+
+\section*{实验目的}
+
+\begin{enumerate}[itemindent=1em]
+  \item 学习使用状态机来控制电路工作，在不同的状态下完成相应的功能；
+  \item 进一步掌握时序逻辑电路的基本分析和设计方法。
+\end{enumerate}
+
+\section*{实验内容}
+
+本实验设计一个四位十六进制串行密码锁. 输入端 \verb|Code[3:0]| 每次给出一位十六进制数字, 每个 \verb|CLK| 上升沿采集一位, 连续四次输入组成完整的 $16$ 位密码. 输入端 \verb|Mode| 用于选择当前输入流程的功能: 当 \verb|Mode=0| 时, 输入的四位数字被设置为新的用户密码; 当 \verb|Mode=1| 时, 输入的四位数字用于开锁验证.
+
+系统初始用户密码为 \verb|16'h1234|, 管理员密码为 \verb|16'hABCD|. 若用户开锁输入与当前用户密码或管理员密码一致, 输出 \verb|Unlock=1|; 若输入错误, 输出 \verb|Err=1|. 连续三次错误后系统进入报警锁死状态, 此后普通用户密码不能开锁, 只能通过输入管理员密码解除报警并开锁. 本实验还编写测试平台对设置新密码、正确开锁、错误报警、三次失败锁死和管理员解锁进行仿真验证, 并配置管脚约束以便下载到实验板测试.
+
+\section*{实验代码及原理分析}
+
+\subsection*{密码锁状态机}
+
+顶层模块 \verb|lock| 包含四个输入和两个输出. \verb|Code| 为当前输入的十六进制数字, \verb|Mode| 为设置/开锁模式选择, \verb|CLK| 为串行输入采样时钟, \verb|RST| 用于开始新的输入流程. 输出 \verb|Unlock| 表示开锁成功, 输出 \verb|Err| 表示本次输入错误或系统处于报警锁死状态.
+
+\begin{Verbatim}[xleftmargin=1em]
+`timescale 1ns / 1ps
+
+module lock(
+    input wire [3:0] Code,
+    input wire Mode,
+    input wire CLK,
+    input wire RST,
+    output wire Unlock,
+    output wire Err
+);
+
+    localparam [2:0] S0 = 3'd0,
+                     S1 = 3'd1,
+                     S2 = 3'd2,
+                     S3 = 3'd3,
+                     S4 = 3'd4;
+
+    localparam [2:0] FINISH_SET          = 3'd0,
+                     FINISH_UNLOCK       = 3'd1,
+                     FINISH_ADMIN_UNLOCK = 3'd2,
+                     FINISH_FAIL         = 3'd3,
+                     FINISH_LOCKOUT      = 3'd4;
+
+    localparam [15:0] DEFAULT_PASSWORD = 16'h1234;
+    localparam [15:0] ADMIN_PASSWORD = 16'hABCD;
+
+    reg [2:0] state = S0;
+    reg [15:0] token = 16'h0000;
+    reg [15:0] password = DEFAULT_PASSWORD;
+    reg session_mode = 1'b0;
+    reg unlock_result = 1'b0;
+    reg err_result = 1'b0;
+    reg alarm_locked = 1'b0;
+    reg [1:0] fail_count = 2'd0;
+    reg [2:0] finish_kind;
+
+    wire [15:0] full_code = {token[15:4], Code};
+    wire admin_match = (full_code == ADMIN_PASSWORD);
+    wire user_match = (full_code == password);
+    wire any_match = admin_match || user_match;
+    wire lockout_on_third_fail = (fail_count == 2'd2);
+    wire [1:0] digit_index = 2'd3 - state[1:0];
+    wire finish_unlock = (finish_kind == FINISH_UNLOCK) ||
+                         (finish_kind == FINISH_ADMIN_UNLOCK);
+    wire finish_error = (finish_kind == FINISH_FAIL) ||
+                        (finish_kind == FINISH_LOCKOUT);
+
+    assign Unlock = unlock_result;
+    assign Err = alarm_locked | err_result;
+\end{Verbatim}
+
+状态 \verb|S0| 至 \verb|S3| 分别对应四位密码的输入过程, \verb|S4| 表示一次输入流程结束. 代码中令
+\[
+  digit\_index = 3 - state[1:0],
+\]
+使第一位输入写入 \verb|token[15:12]|, 第二位写入 \verb|token[11:8]|, 第三位写入 \verb|token[7:4]|, 第四位作为当前 \verb|Code| 与前三位一起组成
+\[
+  full\_code=\{token[15:4], Code\}.
+\]
+这样输入顺序与通常书写的十六进制密码一致, 例如依次输入 $1,2,3,4$ 时得到 \verb|16'h1234|.
+
+\subsection*{输入结束判定逻辑}
+
+当输入第四位时, 组合逻辑 \verb|finish_kind| 根据当前完整密码、当前模式、报警状态和失败次数判断本次输入的结果.
+
+\begin{Verbatim}[xleftmargin=1em]
+    always_comb begin
+        finish_kind = FINISH_FAIL;
+
+        case (1'b1)
+            alarm_locked && admin_match: finish_kind = FINISH_ADMIN_UNLOCK;
+            alarm_locked: finish_kind = FINISH_FAIL;
+            !session_mode: finish_kind = FINISH_SET;
+            any_match: finish_kind = FINISH_UNLOCK;
+            lockout_on_third_fail: finish_kind = FINISH_LOCKOUT;
+            default: finish_kind = FINISH_FAIL;
+        endcase
+    end
+\end{Verbatim}
+
+该判定按优先级进行. 若系统已经锁死, 只有管理员密码能够解除报警并开锁; 若系统锁死且输入不是管理员密码, 本次输入仍然失败. 若未锁死且 \verb|session_mode=0|, 则把当前输入作为新密码保存. 若处于开锁模式并且输入与用户密码或管理员密码匹配, 则开锁成功. 若当前已经有两次失败, 第三次错误会进入锁死状态; 其余不匹配情况均为普通失败.
+
+\subsection*{状态转移与输出保持}
+
+主时序逻辑在 \verb|CLK| 上升沿采集输入. \verb|RST| 为高电平时清空当前输入状态、输入缓存和本次输出结果, 用于开始一次新的输入流程. 已设置的 \verb|password|、失败计数 \verb|fail_count| 和报警锁死标志 \verb|alarm_locked| 不在该复位分支中清除, 因而系统能够在多次输入流程之间保留密码和报警状态.
+
+\begin{Verbatim}[xleftmargin=1em]
+    always_ff @(posedge CLK or posedge RST) begin
+        if (RST) begin
+            state <= S0;
+            token <= 16'h0000;
+            session_mode <= 1'b0;
+            unlock_result <= 1'b0;
+            err_result <= 1'b0;
+        end else begin
+            if (state != S4) begin
+                unlock_result <= 1'b0;
+                err_result <= 1'b0;
+            end
+
+            case (state)
+                S0, S1, S2, S3: begin
+                    token[digit_index * 4 +: 4] <= Code;
+                    state <= state + 3'd1;
+
+                    case (state)
+                        S0: session_mode <= Mode;
+                        S3: begin
+                            unlock_result <= finish_unlock;
+                            err_result <= finish_error;
+                        end
+                        default: ;
+                    endcase
+                end
+                S4: begin
+                    state <= S4;
+                end
+                default: begin
+                    state <= S0;
+                    token <= 16'h0000;
+                    session_mode <= 1'b0;
+                    unlock_result <= 1'b0;
+                    err_result <= 1'b0;
+                end
+            endcase
+        end
+    end
+\end{Verbatim}
+
+在 \verb|S0| 采集第一位密码的同时, 代码将当前 \verb|Mode| 保存到 \verb|session_mode| 中. 因此一次四位输入流程的模式由第一拍决定, 后续三拍即使 \verb|Mode| 变化也不会影响本次判定. 在 \verb|S3| 采集第四位时, 根据 \verb|finish_kind| 更新 \verb|unlock_result| 和 \verb|err_result|. 进入 \verb|S4| 后状态机保持在结束状态, 输出结果保持到下一次 \verb|RST| 开始新流程.
+
+\subsection*{密码、失败计数和报警状态更新}
+
+另一段时序逻辑负责更新跨输入流程保存的状态. 只有在第四位输入完成时, 才根据 \verb|finish_kind| 改变用户密码、失败次数和报警锁死标志.
+
+\begin{Verbatim}[xleftmargin=1em]
+    always_ff @(posedge CLK) begin
+        if (!RST && state == S3) begin
+            case (finish_kind)
+                FINISH_SET: begin
+                    password <= full_code;
+                    fail_count <= 2'd0;
+                end
+                FINISH_UNLOCK: begin
+                    fail_count <= 2'd0;
+                end
+                FINISH_ADMIN_UNLOCK: begin
+                    alarm_locked <= 1'b0;
+                    fail_count <= 2'd0;
+                end
+                FINISH_LOCKOUT: begin
+                    alarm_locked <= 1'b1;
+                    fail_count <= 2'd3;
+                end
+                FINISH_FAIL: begin
+                    if (!alarm_locked) begin
+                        fail_count <= fail_count + 2'd1;
+                    end
+                end
+                default: ;
+            endcase
+        end
+    end
+
+endmodule
+\end{Verbatim}
+
+若本次输入用于设置密码, \verb|password| 被更新为新的 \verb|full_code|, 同时清零失败次数. 若用户或管理员开锁成功, 失败次数也清零. 若发生第三次错误, \verb|alarm_locked| 置为 $1$, \verb|Err| 将持续为 $1$; 此后只有 \verb|FINISH_ADMIN_UNLOCK| 会清除 \verb|alarm_locked|. 这种设计实现了“连续三次输入错误后报警锁死, 管理员密码解除”的功能.
+
+\section*{软件仿真测试平台}
+
+仿真文件 \verb|Lock_tb.sv| 使用三个任务简化测试过程. \verb|reset_session| 产生一次 \verb|RST| 脉冲, 开始新的四位输入流程; \verb|press_digit| 设置一位 \verb|Code| 并产生一个手动时钟脉冲; \verb|enter_code| 连续调用四次 \verb|press_digit|, 按高位到低位输入一个 $16$ 位密码.
+
+\begin{Verbatim}[xleftmargin=1em]
+`timescale 1ns / 1ps
+
+module Lock_tb;
+    reg [3:0] Code;
+    reg Mode;
+    reg CLK;
+    reg RST;
+    wire Unlock;
+    wire Err;
+
+    lock dut (
+        .Code(Code),
+        .Mode(Mode),
+        .CLK(CLK),
+        .RST(RST),
+        .Unlock(Unlock),
+        .Err(Err)
+    );
+
+    task reset_session;
+        begin
+            RST = 1'b1;
+            #5;
+            RST = 1'b0;
+            #5;
+        end
+    endtask
+
+    task press_digit(input [3:0] digit);
+        begin
+            Code = digit;
+            #5;
+            CLK = 1'b1;
+            #5;
+            CLK = 1'b0;
+            #5;
+        end
+    endtask
+
+    task enter_code(input [15:0] value);
+        begin
+            press_digit(value[15:12]);
+            press_digit(value[11:8]);
+            press_digit(value[7:4]);
+            press_digit(value[3:0]);
+        end
+    endtask
+\end{Verbatim}
+
+\verb|check_output| 在每组输入结束后检查 \verb|Unlock| 和 \verb|Err| 是否与期望一致. 若输出错误, 仿真打印失败时间和实际输出并终止.
+
+\begin{Verbatim}[xleftmargin=1em]
+    task check_output(input expected_unlock, input expected_err);
+        begin
+            #1;
+            if (Unlock !== expected_unlock || Err !== expected_err) begin
+                $display("FAIL at %0t: Unlock=%b Err=%b, expected %b %b",
+                         $time, Unlock, Err, expected_unlock, expected_err);
+                $finish;
+            end
+        end
+    endtask
+\end{Verbatim}
+
+主测试流程依次覆盖以下情况: 使用默认密码 \verb|1234| 开锁成功; 在设置模式下输入 \verb|5678| 并更新用户密码; 使用新密码 \verb|5678| 开锁成功; 连续三次输入错误密码 \verb|0000| 触发报警锁死; 锁死后即使输入正确用户密码也不能开锁; 最后输入管理员密码 \verb|ABCD| 解锁并清除报警.
+
+\begin{Verbatim}[xleftmargin=1em]
+    initial begin
+        Code = 4'h0;
+        Mode = 1'b1;
+        CLK = 1'b0;
+        RST = 1'b0;
+
+        reset_session();
+        enter_code(16'h1234);
+        check_output(1'b1, 1'b0);
+
+        reset_session();
+        Mode = 1'b0;
+        enter_code(16'h5678);
+        check_output(1'b0, 1'b0);
+
+        reset_session();
+        Mode = 1'b1;
+        enter_code(16'h5678);
+        check_output(1'b1, 1'b0);
+
+        reset_session();
+        Mode = 1'b1;
+        enter_code(16'h0000);
+        check_output(1'b0, 1'b1);
+
+        repeat (2) begin
+            reset_session();
+            Mode = 1'b1;
+            enter_code(16'h0000);
+            check_output(1'b0, 1'b1);
+        end
+
+        reset_session();
+        Mode = 1'b1;
+        enter_code(16'h5678);
+        check_output(1'b0, 1'b1);
+
+        reset_session();
+        Mode = 1'b1;
+        enter_code(16'hABCD);
+        check_output(1'b1, 1'b0);
+
+        $display("PASS");
+        $finish;
+    end
+endmodule
+\end{Verbatim}
+
+\subsection*{仿真结果}
+
+Vivado 行为仿真波形如图所示. 波形中 \verb|Code[3:0]| 按照测试平台依次输入 \verb|1234|、\verb|5678|、\verb|0000|、\verb|ABCD| 等测试密码; 每输入四位后观察 \verb|Unlock| 和 \verb|Err|. 可以看到默认密码和新密码验证时 \verb|Unlock| 拉高, 错误密码输入后 \verb|Err| 拉高, 连续错误导致报警保持, 最后管理员密码输入后 \verb|Unlock| 拉高且 \verb|Err| 清零. 这与测试平台中的预期结果一致.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{sim.png}
+  \caption{串行密码锁行为仿真波形}
+\end{figure}
+
+\section*{管脚约束}
+
+约束文件将 \verb|CLK|、\verb|RST|、\verb|Code[3:0]|、\verb|Mode|、\verb|Unlock| 和 \verb|Err| 连接到实验板对应管脚. 其中 \verb|Code[3:0]| 可由四个开关给出十六进制输入, \verb|Mode| 选择设置或开锁, 两个 LED 分别显示开锁成功和错误报警状态.
+
+\begin{Verbatim}[xleftmargin=1em]
+# CLK input
+set_property -dict {PACKAGE_PIN J19 IOSTANDARD LVCMOS33} [get_ports CLK]
+
+# RST input
+set_property -dict {PACKAGE_PIN K18 IOSTANDARD LVCMOS33} [get_ports RST]
+
+# Code input
+set_property -dict {PACKAGE_PIN M21 IOSTANDARD LVCMOS33} [get_ports {Code[3]}]
+set_property -dict {PACKAGE_PIN N20 IOSTANDARD LVCMOS33} [get_ports {Code[2]}]
+set_property -dict {PACKAGE_PIN N22 IOSTANDARD LVCMOS33} [get_ports {Code[1]}]
+set_property -dict {PACKAGE_PIN P21 IOSTANDARD LVCMOS33} [get_ports {Code[0]}]
+
+# Mode input
+set_property -dict {PACKAGE_PIN P22 IOSTANDARD LVCMOS33} [get_ports Mode]
+
+# LED output
+set_property -dict {PACKAGE_PIN T21 IOSTANDARD LVCMOS33} [get_ports Unlock]
+set_property -dict {PACKAGE_PIN U21 IOSTANDARD LVCMOS33} [get_ports Err]
+
+# Required if touch button is used as manual clock source.
+set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets CLK_IBUF]
+
+set_property CFGBVS VCCO [current_design]
+set_property CONFIG_VOLTAGE 3.3 [current_design]
+\end{Verbatim}
+
+由于本实验可以使用按键或触摸输入作为手动时钟, 约束文件中加入
+\[
+  \verb|set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets CLK_IBUF]|
+\]
+关闭专用时钟路由检查. 这样可以避免普通 I/O 管脚作为手动时钟输入时产生布线限制错误.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|}
+    \hline
+    信号 & 管脚 & 说明 \\
+    \hline
+    \verb|CLK| & J19 & 串行输入采样时钟 \\
+    \verb|RST| & K18 & 输入流程复位 \\
+    \verb|Code[3:0]| & M21,N20,N22,P21 & 四位十六进制输入 \\
+    \verb|Mode| & P22 & 设置/开锁模式选择 \\
+    \verb|Unlock| & T21 & 开锁成功 LED \\
+    \verb|Err| & U21 & 错误或报警 LED \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section*{实验总结}
+
+本实验完成了一个四位十六进制串行密码锁的 SystemVerilog 设计、仿真验证和管脚约束配置. 设计中使用 \verb|S0| 至 \verb|S4| 五个状态描述四位密码的串行输入过程, 通过 \verb|token| 保存已输入数字, 并在第四位输入时组合形成完整密码进行判定. 同时, 系统保存用户密码、失败次数和报警锁死标志, 实现了设置新密码、正确开锁、三次错误锁死以及管理员密码解除锁死等功能.
+
+通过仿真可以看到, 默认密码 \verb|1234| 和设置后的新密码 \verb|5678| 均能正确开锁; 错误输入会产生 \verb|Err|; 连续三次错误后系统保持报警, 普通用户密码不能开锁; 输入管理员密码 \verb|ABCD| 后可以解除报警并恢复正常状态. 本次实验加深了我对有限状态机、串行数据采集、跨流程状态保存和时序逻辑仿真方法的理解, 也进一步熟悉了 Vivado 中数字系统从代码编写到波形验证再到管脚约束的完整流程.
+
+\end{document}
