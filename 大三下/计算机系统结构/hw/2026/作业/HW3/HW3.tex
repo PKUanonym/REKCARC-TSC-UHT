@@ -1,0 +1,34 @@
+\documentclass[UTF8,zihao=-4,fontset=none]{ctexart}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage[
+  pipeTables,
+  tableCaptions,
+  hybrid,
+  fencedCode
+]{markdown}
+\setCJKmainfont{Hiragino Sans GB}
+\setCJKsansfont{Hiragino Sans GB}
+\setCJKmonofont{Hiragino Sans GB}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+
+\let\HWThreeOriginalTabular\tabular
+\let\endHWThreeOriginalTabular\endtabular
+\renewenvironment{tabular}[1]{%
+  \begin{center}%
+  \HWThreeOriginalTabular{#1}%
+}{%
+  \endHWThreeOriginalTabular
+  \end{center}%
+}
+
+\begin{document}
+\markdownInput{HW3.md}
+\end{document}

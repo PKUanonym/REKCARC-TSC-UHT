@@ -1,0 +1,18 @@
+test,lines_or_ratio,span_bytes,ns_per_access
+replacement-conflict,6,393216,0.870
+replacement-conflict,7,458752,0.869
+replacement-conflict,8,524288,0.870
+replacement-conflict,9,589824,2.742
+replacement-conflict,10,655360,2.614
+replacement-conflict,11,720896,2.663
+replacement-conflict,12,786432,2.828
+lru_fifo_probe,target0_after_refresh,589824,38.040
+lru_fifo_probe,target1_after_refresh,589824,38.916
+# sequence: A0,A1,...,A{ways-1},A0,A{ways},target
+# LRU expects target0 hit and target1 miss; FIFO expects target0 miss and target1 hit.
+# line_size_hint,128,ways_hint,8
+write-read,1,32768,0.445
+write-only,1,32768,0.463
+write-read-modify,1,32768,0.672
+write-hit-barrier,1,32768,4.344
+write-miss-like-barrier,1,16777216,5.503
