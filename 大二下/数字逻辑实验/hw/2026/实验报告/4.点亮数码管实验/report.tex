@@ -1,0 +1,72 @@
+\documentclass[12pt, a4paper, oneside]{article}
+\usepackage{amsmath, amsthm, amssymb, bm, color, framed, graphicx, hyperref, mathrsfs, enumitem, geometry, float, fancyvrb}
+\usepackage{ctex}
+
+\title{\textbf{点亮数码管实验}}
+\author{}
+\date{\today}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\linespread{1.5}
+\definecolor{shadecolor}{RGB}{241, 241, 255}
+\graphicspath{{./assets/}}
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+
+\section*{实验目的}
+
+\begin{enumerate}[itemindent=1em]
+  \item 通过数码管点亮程序, 熟悉可编程器件的实验环境以及实验流程, 掌握 EDA 软件(vivado)的使用方法和工作流程.
+  \item 初步了解 SystemVerilog 语言的一些基本框架, 了解掌握硬件程序的编写规范.
+  \item 进一步理解可编程芯片的工作原理.
+\end{enumerate}
+
+\section*{实验内容}
+
+根据数码管的译码要求, 用硬件描述语言设计数码管输出显示电路, 输入端为四位开关表示的 8421BCD 码:
+\begin{enumerate}[itemindent=1em]
+  \item 点亮一个带译码的数码管, 数码管根据输入显示从 0 到 9;
+  \item 点亮一个不带译码的数码管数码管，根据输入显示从 0 到 f.
+\end{enumerate}
+
+\section*{实验代码及原理分析}
+
+使用 Vivado 进行 SystemVerilog 代码的编写, 电路设计部分如下:
+\begin{Verbatim}[xleftmargin=1em]
+  `timescale 1ns / 1ps
+  module decoder (
+    input wire [3:0] sw,    // 拨动开关输入
+    output reg [6:0] seg    // 七段数码管输出
+    );
+    always_comb begin
+      case (sw)
+        4'h0: seg = 7'b1111110;
+        4'h1: seg = 7'b0110000;
+        4'h2: seg = 7'b1101101;
+        4'h3: seg = 7'b1111001;
+        4'h4: seg = 7'b0110011;
+        4'h5: seg = 7'b1011011;
+        4'h6: seg = 7'b1011111;
+        4'h7: seg = 7'b1110000;
+        4'h8: seg = 7'b1111111;
+        4'h9: seg = 7'b1110011;
+        4'hA: seg = 7'b1110111;
+        4'hB: seg = 7'b0011111;
+        4'hC: seg = 7'b1001110;
+        4'hD: seg = 7'b0111101;
+        4'hE: seg = 7'b1001111;
+        4'hF: seg = 7'b1000111;
+        default: seg = 7'b0;
+      endcase
+    end
+  endmodule
+\end{Verbatim}
+
+七段数码管由七个横条发光二极管和一个圆点发光二极管构成, 每一个发光二极管由一位输入控制, 共有 8 个信号控制(含小数点).
+当输入为高电平时, 相应位置的发光二极管数码管点亮.
+
+在本次实验中, 我们通过点亮不同的发光二极管以组成不同的图形(0 到 f). 通过对真值表进行枚举, 我们令译码器将 4 位的 8421BCD 码开关输入信号转换为对应的七段数码管的 7 个发光二极管的控制信号, 使得这个 7 个发光二极管组成不同的数字.
+
+\end{document}

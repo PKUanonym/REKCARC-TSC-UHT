@@ -1,0 +1,185 @@
+\documentclass[12pt, a4paper, oneside]{article}
+\usepackage{amsmath, amsthm, amssymb, bm, color, framed, graphicx, hyperref, mathrsfs, enumitem, geometry, float, fancyvrb}
+\usepackage{ctex}
+
+\title{\textbf{与非门电路的测试}}
+\author{}
+\date{\today}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\linespread{1.5}
+\definecolor{shadecolor}{RGB}{241, 241, 255}
+\graphicspath{{./assets/}}
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+
+\section*{实验目的}
+
+\begin{enumerate}[itemindent=1em]
+  \item 加深对 CMOS 与非门基本特性和主要参数的理解, 掌握主要参数的测试方法;
+  \item 熟悉 TTL 与非门的基本特性和主要参数, 以及主要参数的测试方法.
+\end{enumerate}
+
+\section*{实验内容}
+
+\begin{enumerate}[itemindent=1em]
+  \item 测量 CMOS 与非门 CD4011 的平均延迟时间;
+  \item 测量 CMOS 与非门 CD4011 的电压传输特性曲线;
+  \item 测量 TTL 与非门 74LS00 的电压传输特性曲线;
+  \item 测量 TTL 与非门 74LS00 的平均延迟时间.
+\end{enumerate}
+
+\section*{实验原理及步骤}
+
+CD4011 芯片器件引脚图如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{CD4011.png}
+  \caption{CD4011 引脚图}
+\end{figure}
+
+74LS00 芯片器件引脚图如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{74LS00.png}
+  \caption{74LS00 引脚图}
+\end{figure}
+
+\subsection*{测量 CD4011 平均延迟时间}
+
+平均延迟时间是指与非门输出波形相对于输入波形的延迟, 是描述与非门电路工作速度的参数.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{CD4011_delay.png}
+  \caption{与非门输入输出波形}
+\end{figure}
+
+其中, 输入信号 $v_\text{I}$ 是由信号源输出的方波脉冲, 接至与非门的两个输入上; 输出信号 $v_\text{O}$ 是与非门的输出波形, 与 $v_\text{I}$ 反相. 电路接线示意如下:
+
+\begin{Verbatim}[xleftmargin=1em]
+  1: CD4011
+  1-14 -> VCC,
+  Wave Gen -> CH1 -> 1-1 -> 1-2,
+  1-3 -> CH2,
+  CH1 & CH2 & 1-7 -> GND.
+\end{Verbatim}
+
+平均延迟时间 $t_{\text{pd}}$ 的计算如下:
+\[
+  t_{\text{pd}} = \frac{t_{\text{pHL}} + t_{\text{pLH}}}{2}.
+\]
+
+具体实验步骤如下:
+\begin{enumerate}[itemindent=1em]
+  \item 探头用 ``$\times 10$''档, 同时在示波器上设置探头衰减常数为 $10:1$, 然后使用示波器内置信号发生器产生 $1$ MHz TTL 方波;
+  \item 连接电路, 将方波作为与非门的输入, 用示波器的 CH1 和 CH2 探头分别接入输入和输出, 示波器和被测电路共地;
+  \item 接通电路电源模块开关, 按下 Auto Scale 键显示波形, 通道 2 的波形会出现反相的通道 1 波形;
+  \item 按测量 Meas 按键, 在``测量菜单''里，在``类型''软键中选择``延迟时间'', 然后按``设置''软键; 在``测量设置菜单''里, 源 1 选 1, 选上升沿, 源 2 选 2, 选下降沿; 使用 Back 按钮返回上一级``测量菜单'', 按``添加测量''软键，即可把通道 1 波形上升沿到通道波形下降沿的延时 $t_\text{pHL}$ 添加至屏幕右侧的测量栏中; 使用同样方式测量通道 1 波形下降沿到通道波形上升沿的延时 $t_\text{pLH}$.
+\end{enumerate}
+
+\subsection*{测量 74LS00 平均延迟时间}
+
+由于 74LS00 的延时时间太短, 示波器测量精度不足, 需要将其内部的四个与非门进行串联:
+
+\begin{Verbatim}[xleftmargin=1em]
+  2: 74LS00
+  2-14 -> VCC,
+  Wave Gen -> CH1 -> 2-1 -> 2-2,
+  2-3 -> 2-4 -> 2-5,
+  2-6 -> 2-9 -> 2-10,
+  2-8 -> 2-12 -> 2-13,
+  2-11 -> CH2,
+  CH1 & CH2 & 2-7 -> GND.
+\end{Verbatim}
+
+因此通道 2 的输出波形与通道1的输入波形同相(与上图 3 情况相反), 平均延迟时间 $t_{\text{pd}}$ 的计算如下:
+\[
+  t_{\text{pd}} = \frac{1}{4}\cdot \frac{t_{\text{pHL}} + t_{\text{pLH}}}{2}.
+\]
+
+具体实验步骤如下:
+\begin{enumerate}[itemindent=1em]
+  \item 探头用 ``$\times 10$''档, 使用信号发生器产生 $2$ MHz TTL 方波;
+  \item 正确连接电路, 然后重复 CD4011 的测量步骤.
+\end{enumerate}
+
+\section*{测量 CD4011 及 74LS00 的电压传输特性}
+
+电压传输特性是指输出电压 $v_\text{O}$ 关于自变量输入电压 $v_\text{I}$ 的函数关系.
+
+测量电路的接线如下所示:
+
+\begin{Verbatim}[xleftmargin=1em]
+  1: CD4011, 2: 74LS00, 3: 时钟模块
+  1/2-14 -> VCC,
+  Wave Gen -> CH1 -> 1/2-1 -> 1/2-2,
+  1/2-3 -> 3-R,
+  1/2-3 -> CH2,
+  CH1 & CH2 & 1-7 -> GND.
+\end{Verbatim}
+
+其中, 输入电压 $v_\text{I}$ 是低电平为 $0$ V, 高电平为 $5$ V 的三角波. 将输入的三角波电压 $v_\text{I}$ 送至示波器的 CH1 作为 X 输入端, 输出电压 $v_\text{O}$ 送至 CH2 作为 Y 输入端, 然后将示波器的时基模式调至 XY, 即可显示出电压传输特性曲线.
+
+具体实验步骤如下:
+\begin{enumerate}[itemindent=1em]
+  \item 将探头调至 ``$\times 1$'' 档, 使用示波器内置信号发生器产生 $100$ Hz $0$\textasciitilde$5$ V 三角波;
+  \item 正确连接电路, 注意使用时钟模块上的 $10$ k$\Omega$ 电阻, 只需连接 $10$ k$\Omega$ 电阻上方的插线孔即可, 模块电阻的另一端已经接地;
+  \item 接通电路开关, 按下 Auto Scale 键显示波形; 然后按示波器上的 Horiz 按钮, 在屏幕下方会出现``水平设置菜单'', 在其中选择``时基模式''为 XY, 波形就会显示成电压传输特性的曲线.
+\end{enumerate}
+
+\section*{实验结果}
+
+\subsection*{CD4011 平均延迟时间}
+
+CD4011 的平均延迟时间测量结果如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics*[width=0.8\textwidth]{scope_0.png}
+  \caption {CD4011 平均延迟时间测量波形图}
+\end{figure}
+
+代入公式计算得到平均延迟时间 $t_{\text{pd}} = 25$ ns.
+
+\subsection*{CD4011 电压传输特性}
+
+CD4011 的电压传输特性测量结果如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics*[width=0.8\textwidth]{scope_2.png}
+  \caption {CD4011 电压传输特性曲线}
+\end{figure}
+
+\subsection*{74LS00 平均延迟时间}
+
+74LS00 的平均延迟时间测量结果如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics*[width=0.8\textwidth]{scope_1.png}
+  \caption {74LS00 平均延迟时间测量波形图}
+\end{figure}
+
+代入公式计算得到平均延迟时间 $t_{\text{pd}} = 7.125$ ns.
+
+\subsection*{74LS00 电压传输特性}
+
+74LS00 的电压传输特性测量结果如下:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics*[width=0.8\textwidth]{scope_3.png}
+  \caption {74LS00 电压传输特性曲线}
+\end{figure}
+
+\section*{实验总结}
+
+相比之下, TTL 与非门 74LS00 的电信号传输延迟更短, 并且电压传输特性曲线的上升沿和下降沿更为陡峭, 整体来看工作性能优于 CMOS 与非门 CD4011.
+
+\end{document}

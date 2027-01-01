@@ -1,0 +1,413 @@
+\documentclass[12pt, a4paper, oneside]{article}
+\usepackage{amsmath, amsthm, amssymb, bm, color, framed, graphicx, hyperref, mathrsfs, enumitem, geometry, float, fancyvrb}
+\usepackage[fontset=fandol]{ctex}
+
+\title{\textbf{四位全加器实验}}
+\author{}
+\date{\today}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\linespread{1.5}
+\definecolor{shadecolor}{RGB}{241, 241, 255}
+\graphicspath{{./assets/}}
+\allowdisplaybreaks
+
+\newcommand{\placeholder}[1]{
+  \begin{center}
+    \fbox{
+      \begin{minipage}[c][3.6cm][c]{0.82\textwidth}
+        \centering #1
+      \end{minipage}
+    }
+  \end{center}
+}
+
+\begin{document}
+
+\maketitle
+
+\section*{实验目的}
+
+\begin{enumerate}[itemindent=1em]
+  \item 掌握组合逻辑电路的基本分析和设计方法；
+  \item 理解半加器和全加器的工作原理并掌握利用全加器构成不同字长加法器的各种方法；
+  \item 学习元件例化的方式进行硬件电路设计；
+  \item 学会利用软件仿真实现对数字电路的逻辑功能进行验证和分析。
+\end{enumerate}
+
+\section*{实验内容}
+
+本实验设计一个四位全加器, 输入为两个四位二进制数 $A=A_3A_2A_1A_0$、$B=B_3B_2B_1B_0$ 和低位进位输入 $C_{in}$. 输出为四位和 $F=F_3F_2F_1F_0$ 以及最高位进位输出 $C_{out}$, 即
+\[
+  \{C_{out}, F\} = A + B + C_{in}.
+\]
+
+实验主要包括以下内容:
+\begin{enumerate}[itemindent=1em]
+  \item 编写一位全加器模块, 得到每一位的和位与进位输出.
+  \item 使用一位全加器级联实现四位串行进位全加器.
+  \item 使用产生信号 $G_i$ 和传递信号 $P_i$ 实现四位超前进位全加器.
+  \item 使用 SystemVerilog 自带加法运算实现行为级四位全加器, 对比不同实现方式.
+  \item 将 5 位运算结果转换为十进制十位和个位, 使用自带译码的七段数码管显示结果.
+  \item 编写仿真测试平台, 穷举 $A$、$B$、$C_{in}$ 的全部 $16\times16\times2=512$ 种输入组合.
+  \item 将设计下载到实验板, 使用开关输入 $A$、$B$、$C_{in}$, 使用 LED 或外接显示模块观察输出 $F$、$C_{out}$.
+\end{enumerate}
+
+\section*{实验代码及原理分析}
+
+\subsection*{一位全加器}
+
+一位全加器有三个输入: 当前位 $A_i$、$B_i$ 和来自低位的进位 $C_i$. 输出为当前位和 $F_i$ 与传向高位的进位 $C_{i+1}$.
+由真值表可得:
+\[
+  F_i=A_i\oplus B_i\oplus C_i,
+\]
+\[
+  C_{i+1}=A_iB_i+C_i(A_i\oplus B_i).
+\]
+其中, $A_iB_i$ 表示两个本位输入同时为 $1$ 时必然产生进位; $C_i(A_i\oplus B_i)$ 表示本位两个输入中恰有一个为 $1$ 时, 低位进位会继续向高位传递.
+
+\begin{Verbatim}[xleftmargin=1em]
+`timescale 1ns / 1ps
+
+// 一位全加器.
+// A、B 为本位两个加数输入, Cin 为低位进位输入.
+// F 为本位求和结果, Cout 为传向高位的进位输出.
+module full_adder(
+    input  wire A,
+    input  wire B,
+    input  wire Cin,
+    output wire F,
+    output wire Cout
+);
+    // 和位为三个输入的异或.
+    // 当 A、B、Cin 中有奇数个 1 时, F 输出 1.
+    assign F = A ^ B ^ Cin;
+
+    // 进位分为两种来源:
+    // 1. A 与 B 同时为 1, 本位直接产生进位;
+    // 2. A 与 B 中恰有一个为 1, 此时 Cin 会被传递到 Cout.
+    assign Cout = (A & B) | (Cin & (A ^ B));
+endmodule
+\end{Verbatim}
+
+\subsection*{四位串行进位全加器}
+
+最直接的四位实现方式是将四个一位全加器串联. 第 $0$ 位接收外部输入 $C_{in}$, 每一级的 $Cout$ 作为下一级的 $Cin$, 最后一级输出总进位 $C_{out}$. 这种结构清晰, 但高位必须等待低位进位逐级产生, 延迟随位数增加而增加.
+
+\begin{Verbatim}[xleftmargin=1em]
+// 四位串行进位全加器.
+// 优点是结构直观, 缺点是进位需要从低位逐级传播到高位.
+module FourBitAdder (
+    input  wire [3:0] A,
+    input  wire [3:0] B,
+    input  wire       Cin,
+    output wire [3:0] F,
+    output wire       Cout
+);
+    // C[0]、C[1]、C[2] 分别保存第 0、1、2 位产生的中间进位.
+    wire [2:0] C;
+
+    full_adder adder0 (
+        .A(A[0]),
+        .B(B[0]),
+        .Cin(Cin),
+        .F(F[0]),
+        .Cout(C[0])
+    );
+
+    full_adder adder1 (
+        .A(A[1]),
+        .B(B[1]),
+        .Cin(C[0]),
+        .F(F[1]),
+        .Cout(C[1])
+    );
+
+    full_adder adder2 (
+        .A(A[2]),
+        .B(B[2]),
+        .Cin(C[1]),
+        .F(F[2]),
+        .Cout(C[2])
+    );
+
+    full_adder adder3 (
+        .A(A[3]),
+        .B(B[3]),
+        .Cin(C[2]),
+        .F(F[3]),
+        .Cout(Cout)
+    );
+endmodule
+\end{Verbatim}
+
+\subsection*{四位超前进位全加器}
+
+为了减小串行进位等待时间, 本实验的仿真顶层采用四位超前进位加法器. 对每一位定义:
+\[
+  P_i=A_i\oplus B_i,\qquad G_i=A_iB_i.
+\]
+其中 $P_i$ 为进位传递信号, 表示该位会把低位进位继续传向高位; $G_i$ 为进位产生信号, 表示该位不依赖低位进位也会产生进位.
+
+各级进位可以直接由 $P_i$、$G_i$ 和 $C_0=C_{in}$ 展开:
+\[
+  C_1=G_0+P_0C_0,
+\]
+\[
+  C_2=G_1+P_1G_0+P_1P_0C_0,
+\]
+\[
+  C_3=G_2+P_2G_1+P_2P_1G_0+P_2P_1P_0C_0,
+\]
+\[
+  C_4=G_3+P_3G_2+P_3P_2G_1+P_3P_2P_1G_0+P_3P_2P_1P_0C_0.
+\]
+最终和位为
+\[
+  F_i=P_i\oplus C_i.
+\]
+
+\begin{Verbatim}[xleftmargin=1em]
+`timescale 1ns / 1ps
+
+// 四位超前进位全加器.
+// A、B 为两个 4 位加数, Cin 为最低位进位输入.
+// F 为低 4 位求和结果, Cout 为第 4 位进位输出.
+module FourBitLCA (
+    input  wire [3:0] A,
+    input  wire [3:0] B,
+    input  wire       Cin,
+    output wire [3:0] F,
+    output wire       Cout
+);
+    // P[i] 是第 i 位的进位传递信号.
+    // 当 P[i]=1 时, 若低位有进位输入, 该进位会继续传向高位.
+    logic [3:0] P;
+
+    // G[i] 是第 i 位的进位产生信号.
+    // 当 G[i]=1 时, 第 i 位自身就会产生高位进位.
+    logic [3:0] G;
+
+    // C[0] 为外部 Cin, C[1] 至 C[4] 为各级展开后的进位.
+    logic [4:0] C;
+
+    // 按位产生 P 与 G.
+    assign P = A ^ B;
+    assign G = A & B;
+
+    // 最低位进位输入.
+    assign C[0] = Cin;
+
+    // 直接展开所有进位表达式, 避免串行等待.
+    assign C[1] = G[0] | (P[0] & C[0]);
+
+    assign C[2] = G[1]
+                | (P[1] & G[0])
+                | (P[1] & P[0] & C[0]);
+
+    assign C[3] = G[2]
+                | (P[2] & G[1])
+                | (P[2] & P[1] & G[0])
+                | (P[2] & P[1] & P[0] & C[0]);
+
+    assign C[4] = G[3]
+                | (P[3] & G[2])
+                | (P[3] & P[2] & G[1])
+                | (P[3] & P[2] & P[1] & G[0])
+                | (P[3] & P[2] & P[1] & P[0] & C[0]);
+
+    // 每一位的和等于传递信号与本位进位输入异或.
+    assign F    = P ^ C[3:0];
+    assign Cout = C[4];
+endmodule
+\end{Verbatim}
+
+\subsection*{利用 Vivado 自带加法实现的四位全加器}
+
+除元件例化和超前进位展开外, SystemVerilog 也可以直接使用加法运算符描述四位全加器的组合逻辑. 这种写法从功能角度表达最简洁, 由综合器根据目标器件自动映射为对应的加法组合逻辑.
+
+由于 $A$ 和 $B$ 都是 4 位信号, 若直接将结果赋给 4 位输出, 最高位进位会被截断. 因此代码中先用 \verb|{1'b0, A}| 和 \verb|{1'b0, B}| 将两个加数扩展为 5 位, 再与 \verb|Cin| 相加, 最后把 5 位结果整体赋给 \verb|{Cout, F}|. 这样低四位进入 $F$, 第 4 位作为 $C_{out}$ 输出.
+
+\begin{Verbatim}[xleftmargin=1em]
+`timescale 1ns / 1ps
+
+module SimpleFourBitAdder (
+    input wire[3:0] A,
+    input wire[3:0] B,
+    input wire Cin,
+    output wire[3:0] F,
+    output wire Cout
+);
+
+    assign {Cout, F} = {1'b0, A} + {1'b0, B} + Cin;
+
+endmodule
+\end{Verbatim}
+
+与串行进位加法器相比, 这种实现不需要显式写出每一级全加器和中间进位; 与超前进位加法器相比, 也不需要手动展开 $P_i$、$G_i$ 和各级进位公式. 它更适合快速描述功能并交给 Vivado 综合, 但从电路结构分析角度看, 元件例化和超前进位写法更能体现加法器内部的进位传播关系.
+
+\subsection*{带译码 LED 显示的运算结果}
+
+为了让实验板上的显示结果更直观, 还可以将四位全加器的 5 位输出 $\{C_{out},F\}$ 转换为十进制显示. 该版本仍然使用四个一位全加器级联得到低四位和 $F$ 与最高进位 $C_{out}$, 再用 \verb|code = {Cout, F}| 表示完整运算结果. 由于两个 4 位数和一个进位输入相加的最大值为 $15+15+1=31$, 因而 \verb|code| 的取值范围为 $0$ 到 $31$.
+
+显示部分先计算
+\[
+  tens=\left\lfloor\frac{code}{10}\right\rfloor,\qquad units=code\bmod 10,
+\]
+分别得到十进制十位和个位. 输出端 \verb|seg_tens| 与 \verb|seg_ones| 给出自带译码七段数码管需要的 4 位 BCD 码, 而不是直接输出七段管的段选信号. 十位只可能为 $0$、$1$、$2$、$3$, 个位只可能为 $0$ 到 $9$, 因此两个 \verb|case| 语句分别覆盖这些合法数字; \verb|default = 4'b1111| 用作异常值保护.
+
+\begin{Verbatim}[xleftmargin=1em]
+module FourBitAdder (
+    input wire[3:0] A,
+    input wire[3:0] B,
+    input wire Cin,
+    output reg[3:0] seg_tens,
+    output reg[3:0] seg_ones
+);
+
+    reg[3:0] F;
+    reg[2:0] C;
+    reg Cout;
+    reg[4:0] code = {Cout, F};
+    reg[3:0] tens;
+    reg[3:0] units;
+
+    full_adder adder0 (
+        .A(A[0]),
+        .B(B[0]),
+        .Cin(Cin),
+        .F(F[0]),
+        .Cout(C[0])
+    );
+
+    full_adder adder1 (
+        .A(A[1]),
+        .B(B[1]),
+        .Cin(C[0]),
+        .F(F[1]),
+        .Cout(C[1])
+    );
+
+    full_adder adder2 (
+        .A(A[2]),
+        .B(B[2]),
+        .Cin(C[1]),
+        .F(F[2]),
+        .Cout(C[2])
+    );
+
+    full_adder adder3 (
+        .A(A[3]),
+        .B(B[3]),
+        .Cin(C[2]),
+        .F(F[3]),
+        .Cout(Cout)
+    );
+
+    always_comb begin
+        tens  = code / 10;
+        units = code % 10;
+    end
+
+    always_comb begin
+        case (tens)
+            4'd0: seg_tens = 4'b0000;
+            4'd1: seg_tens = 4'b0001;
+            4'd2: seg_tens = 4'b0010;
+            4'd3: seg_tens = 4'b0011;
+            default: seg_tens = 4'b1111;
+        endcase
+    end
+
+    always_comb begin
+        case (units)
+            4'd0: seg_ones = 4'b0000;
+            4'd1: seg_ones = 4'b0001;
+            4'd2: seg_ones = 4'b0010;
+            4'd3: seg_ones = 4'b0011;
+            4'd4: seg_ones = 4'b0100;
+            4'd5: seg_ones = 4'b0101;
+            4'd6: seg_ones = 4'b0110;
+            4'd7: seg_ones = 4'b0111;
+            4'd8: seg_ones = 4'b1000;
+            4'd9: seg_ones = 4'b1001;
+            default: seg_ones = 4'b1111;
+        endcase
+    end
+
+endmodule
+\end{Verbatim}
+
+\subsection*{仿真测试平台}
+
+仿真文件通过三重循环穷举全部输入组合. 每组输入等待 $10\mathrm{ns}$ 后, 用 SystemVerilog 自带的整数加法计算期望值, 再与待测电路的 $\{C_{out},F\}$ 比较. 若所有组合均一致, 输出通过信息; 若存在不一致, 输出错误输入组合并终止仿真.
+
+\begin{Verbatim}[xleftmargin=1em]
+`timescale 1ns / 1ps
+
+module tb_adder;
+    reg  [3:0] A;
+    reg  [3:0] B;
+    reg        Cin;
+    wire [3:0] F;
+    wire       Cout;
+
+    integer errors;
+    reg [4:0] expected;
+
+    // 本实验软件仿真使用超前进位加法器作为待测模块.
+    FourBitLCA dut (
+        .A(A),
+        .B(B),
+        .Cin(Cin),
+        .F(F),
+        .Cout(Cout)
+    );
+
+    initial begin
+        errors = 0;
+
+        // 穷举 A、B、Cin 的全部输入组合.
+        for (int unsigned a_i = 0; a_i < 16; a_i++) begin
+            for (int unsigned b_i = 0; b_i < 16; b_i++) begin
+                for (int unsigned cin_i = 0; cin_i < 2; cin_i++) begin
+                    A   = a_i[3:0];
+                    B   = b_i[3:0];
+                    Cin = cin_i[0];
+
+                    // 等待组合逻辑稳定.
+                    #10;
+
+                    // 用行为级加法得到 5 位期望结果.
+                    expected = a_i + b_i + cin_i;
+
+                    // 比较最高进位和低四位和.
+                    if ({Cout, F} !== expected) begin
+                        errors++;
+                        $error(
+                            "A=%0d B=%0d Cin=%0d: got Cout=%0b F=%0h, expected Cout=%0b F=%0h",
+                            A, B, Cin, Cout, F, expected[4], expected[3:0]
+                        );
+                    end
+                end
+            end
+        end
+
+        if (errors == 0) begin
+            $display("PASS: all 512 input combinations passed.");
+        end else begin
+            $fatal(1, "FAIL: %0d mismatches found.", errors);
+        end
+
+        $finish;
+    end
+endmodule
+\end{Verbatim}
+
+\section*{实验总结}
+
+本实验完成了四位全加器的 SystemVerilog 设计、软件仿真和板级功能测试. 一位全加器的核心逻辑是异或求和与组合进位; 四位串行进位全加器通过级联一位全加器实现, 结构简单但进位延迟逐级累积; 四位超前进位全加器通过 $P_i$、$G_i$ 直接展开各级进位, 能够更快得到高位进位. 同时, 行为级加法实现展示了 SystemVerilog 自带运算符在组合逻辑描述中的简洁性, 带译码显示的版本则将二进制结果转换为十进制 BCD 输出, 便于在自带译码七段数码管上观察运算结果.
+
+仿真测试平台穷举了全部 $512$ 种输入组合并全部通过, 说明逻辑设计正确. 板级功能测试中, 多组代表性输入的输出结果与仿真一致, 验证了综合下载后的实际电路功能. 通过本次实验, 我进一步熟悉了组合逻辑模块化设计、Vivado 仿真验证和 FPGA 管脚约束调试流程.
+
+\end{document}

@@ -1,0 +1,242 @@
+\documentclass[12pt, a4paper, oneside]{article}
+\usepackage{amsmath, amsthm, amssymb, bm, color, framed, graphicx, hyperref, mathrsfs, enumitem, geometry, float, fancyvrb}
+\usepackage[fontset=fandol]{ctex}
+
+\title{\textbf{计数器实验}}
+\author{}
+\date{\today}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\linespread{1.5}
+\definecolor{shadecolor}{RGB}{241, 241, 255}
+\graphicspath{{./assets/}}
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+
+\section*{实验目的}
+
+\begin{enumerate}[itemindent=1em]
+  \item 掌握时序逻辑电路的基本分析和设计方法；
+  \item 掌握计数器电路设计原理，用硬件描述语言实现指定功能的计数器设计。
+\end{enumerate}
+
+\section*{实验内容}
+
+本实验实现一个两位十进制计数器. 基本要求为: 计数范围从 $00$ 到 $59$, 每接收到一次有效时钟触发计数值加 $1$, 当计数到 $59$ 后再次触发应回到 $00$; 同时提供低有效复位输入 \verb|RST|, 当 \verb|RST| 为低电平时异步清零.
+
+在本次代码实现中, 进一步完成了秒表形式的提高要求: 使用 \verb|CLK| 作为 $1\mathrm{MHz}$ 时钟输入, 通过内部 $20$ 位计数器分频得到 $1\mathrm{s}$ 计数节拍; 拨动开关 \verb|sw| 作为运行使能信号, \verb|sw=1| 时秒表运行, \verb|sw=0| 时保持当前计数值不变. 输出端 \verb|High| 和 \verb|Low| 分别连接十位和个位七段数码管段选信号.
+
+\section*{实验代码及原理分析}
+
+\subsection*{七段数码管译码器}
+
+实验板使用七段数码管显示当前计数值. 代码中先编写一个组合逻辑译码模块 \verb|Decoder|, 输入为 $4$ 位数字 \verb|d|, 输出为 $7$ 位段选信号 \verb|seg|. 其中每一种输入数字对应一个固定的七段管点亮模式.
+
+\begin{Verbatim}[xleftmargin=1em]
+`timescale 1ns / 1ps
+
+module Decoder(
+    input wire [3:0] d,
+    output reg [6:0] seg
+    );
+
+    always_comb begin
+        case (d)
+            4'h0: seg = 7'b1111110;
+            4'h1: seg = 7'b0110000;
+            4'h2: seg = 7'b1101101;
+            4'h3: seg = 7'b1111001;
+            4'h4: seg = 7'b0110011;
+            4'h5: seg = 7'b1011011;
+            4'h6: seg = 7'b1011111;
+            4'h7: seg = 7'b1110000;
+            4'h8: seg = 7'b1111111;
+            4'h9: seg = 7'b1110011;
+            4'hA: seg = 7'b1110111;
+            4'hB: seg = 7'b0011111;
+            4'hC: seg = 7'b1001110;
+            4'hD: seg = 7'b0111101;
+            4'hE: seg = 7'b1001111;
+            4'hF: seg = 7'b1000111;
+            default: seg = 7'b0;
+        endcase
+    end
+endmodule
+\end{Verbatim}
+
+本实验计数器只会产生 $0$ 到 $9$ 的十进制数字, 因而真正用到的是 \verb|4'h0| 到 \verb|4'h9| 这十种译码结果. 保留 \verb|4'hA| 到 \verb|4'hF| 的译码项可以复用实验 4 的十六进制数码管显示模块, 也便于调试时观察异常状态.
+
+\subsection*{计数器顶层模块}
+
+顶层模块 \verb|Counter| 的输入包括时钟 \verb|CLK|、低有效复位 \verb|RST| 和运行使能 \verb|sw|. 内部寄存器 \verb|cnt_H|、\verb|cnt_L| 分别保存十位和个位, \verb|clk_cnt| 用于对 $1\mathrm{MHz}$ 输入时钟进行计数. 由于 $1\mathrm{MHz}$ 时钟每秒有 $1,000,000$ 个周期, 因此令 \verb|ONE_SECOND = 999_999|, 当 \verb|clk_cnt| 从 $0$ 计到 \verb|999_999| 时恰好经过 $1\mathrm{s}$, 随后清零并产生一次秒计数.
+
+\begin{Verbatim}[xleftmargin=1em]
+module Counter (
+    input wire CLK,
+    input wire RST,
+    input wire sw,
+    output reg [6:0] High,
+    output reg [6:0] Low
+    );
+
+    localparam [19:0] ONE_SECOND = 20'd999_999;
+
+    reg [19:0] clk_cnt;
+    reg [3:0] cnt_H;
+    reg [3:0] cnt_L;
+
+    always_ff @(posedge CLK or negedge RST) begin
+        if(!RST) begin
+            clk_cnt <= 0;
+            cnt_H <= 0;
+            cnt_L <= 0;
+        end else if (sw) begin
+            if (clk_cnt == ONE_SECOND) begin
+                clk_cnt <= 0;
+
+                if (cnt_L == 9) begin
+                    if(cnt_H == 5) begin
+                        cnt_H <= 0;
+                        cnt_L <= 0;
+                    end else begin
+                        cnt_H <= cnt_H + 1;
+                        cnt_L <= 0;
+                    end
+                end else begin
+                    cnt_L <= cnt_L + 1;
+                end
+            end else begin
+                clk_cnt <= clk_cnt + 1;
+            end
+        end
+    end
+\end{Verbatim}
+
+时序逻辑采用
+\[
+  \verb|always_ff @(posedge CLK or negedge RST)|
+\]
+描述, 因而计数寄存器在 \verb|CLK| 上升沿更新, 在 \verb|RST| 下降沿立即清零. 复位分支中同时清零分频计数器和两位十进制计数器, 保证复位后显示为 $00$.
+
+当 \verb|RST=1| 且 \verb|sw=1| 时, 秒表进入运行状态. 若尚未到达一秒, 只更新 \verb|clk_cnt|; 若到达一秒, 则先将 \verb|clk_cnt| 清零, 再更新十进制计数值. 个位未到 $9$ 时直接加一; 个位为 $9$ 时需要向十位进位并将个位清零; 若此时十位已经为 $5$, 说明当前状态为 $59$, 下一秒应整体回到 $00$. 这一逻辑可以概括为:
+\[
+  (cnt\_H,cnt\_L)=
+  \begin{cases}
+    (0,0), & (cnt\_H,cnt\_L)=(5,9),\\
+    (cnt\_H+1,0), & cnt\_L=9\ \text{且}\ cnt\_H<5,\\
+    (cnt\_H,cnt\_L+1), & cnt\_L<9.
+  \end{cases}
+\]
+
+若 \verb|sw=0|, 代码没有进入任何赋值分支, 所有寄存器保持原值, 从而实现秒表暂停功能.
+
+\begin{Verbatim}[xleftmargin=1em]
+    Decoder u1 (
+        .d (cnt_H),
+        .seg (High)
+    );
+
+    Decoder u2 (
+        .d (cnt_L),
+        .seg (Low)
+    );
+endmodule
+\end{Verbatim}
+
+最后使用两个 \verb|Decoder| 实例分别对 \verb|cnt_H| 和 \verb|cnt_L| 进行译码, 将内部 BCD 计数值转换为两组七段管段选信号. 这样内部逻辑以十进制位为单位计数, 输出端则直接适配实验板显示.
+
+\subsection*{软件仿真测试平台}
+
+仿真文件 \verb|Counter_tb.sv| 构造了周期为 $1000\mathrm{ns}$ 的时钟信号, 即 $1\mathrm{MHz}$ 时钟. 测试平台先拉低 \verb|RST| 检查异步复位, 再在 \verb|sw=0| 时运行若干时钟周期检查暂停保持功能, 随后令 \verb|sw=1| 连续运行 $1,000,000$ 个时钟周期, 检查计数器是否从 $00$ 变为 $01$.
+
+\begin{Verbatim}[xleftmargin=1em]
+module Counter_tb;
+    localparam int CLK_PERIOD_NS = 1000;
+    localparam int ONE_SECOND_CYCLES = 1_000_000;
+
+    logic CLK;
+    logic RST;
+    logic sw;
+    wire [6:0] High;
+    wire [6:0] Low;
+
+    Counter dut (
+        .CLK(CLK),
+        .RST(RST),
+        .sw(sw),
+        .High(High),
+        .Low(Low)
+    );
+
+    initial CLK = 1'b0;
+    always #(CLK_PERIOD_NS / 2) CLK = ~CLK;
+\end{Verbatim}
+
+仿真中通过层次化引用 \verb|dut.cnt_H|、\verb|dut.cnt_L| 和 \verb|dut.clk_cnt| 直接检查内部寄存器状态. 这样不仅可以验证最终七段管输出, 也可以判断复位、暂停和分频计数是否在正确时刻发生.
+
+\begin{Verbatim}[xleftmargin=1em]
+    initial begin
+        sw = 1'b0;
+        RST = 1'b0;
+        @(negedge CLK);
+
+        if (dut.cnt_H !== 4'd0 || dut.cnt_L !== 4'd0 ||
+            dut.clk_cnt !== 20'd0) begin
+            $error("Reset failed");
+        end
+
+        RST = 1'b1;
+        repeat (10) @(posedge CLK);
+        #1;
+
+        if (dut.cnt_H !== 4'd0 || dut.cnt_L !== 4'd0) begin
+            $error("Stopwatch changed while paused");
+        end
+
+        sw = 1'b1;
+        repeat (ONE_SECOND_CYCLES) @(posedge CLK);
+        #1;
+
+        if (dut.cnt_H !== 4'd0 || dut.cnt_L !== 4'd1) begin
+            $error("Stopwatch did not count 1 second");
+        end
+\end{Verbatim}
+
+随后测试平台再次拉低 \verb|sw|, 确认秒表在 $01$ 处保持; 再恢复 \verb|sw=1| 并等待一秒, 确认计数值变为 $02$. 因此该仿真覆盖了复位、暂停、启动和恢复运行四个关键行为.
+
+\subsection*{管脚约束}
+
+约束文件将 \verb|CLK|、\verb|RST|、\verb|High| 和 \verb|Low| 连接到实验板对应管脚. 由于实验中可能使用触摸按键作为时钟输入, 还需要关闭专用时钟路由检查:
+
+\begin{Verbatim}[xleftmargin=1em]
+set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets CLK_IBUF]
+\end{Verbatim}
+
+主要管脚约束如下:
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|c|c|}
+    \hline
+    信号 & 管脚 & 说明 \\
+    \hline
+    \verb|CLK| & J19 & 时钟输入 \\
+    \verb|RST| & K18 & 低有效复位输入 \\
+    \verb|sw| & AA21 & 秒表运行使能输入 \\
+    \verb|High[6:0]| & M21,N20,N22,P21,P22,T21,U21 & 十位七段管输出 \\
+    \verb|Low[6:0]| & W21,W22,Y22,Y21,AB22,AA18,AB18 & 个位七段管输出 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+调试时需要注意, 约束文件中 \verb|sw| 的绑定端口必须写为 \verb|[get_ports sw]|. 若误写成 \verb|[get_ports Low[0]]|, 会造成 \verb|sw| 未绑定且 \verb|Low[0]| 重复绑定, 综合或实现阶段会产生端口约束错误, 下载后也无法通过开关控制秒表启停.
+
+\section*{实验总结}
+
+本实验完成了一个从 $00$ 到 $59$ 循环计数的两位十进制计数器, 并在此基础上实现了 $1\mathrm{MHz}$ 时钟分频、运行暂停控制和低有效异步复位. 设计中将功能拆分为七段数码管译码器和计数器顶层模块, 既复用了组合逻辑译码模块, 也使时序计数逻辑更加清晰.
+
+通过仿真和板级测试可以看到, 计数器在复位、暂停、继续运行以及 $59$ 回绕到 $00$ 等关键状态下均能正确工作. 本次实验加深了我对时钟触发、异步复位、非阻塞赋值和模计数器设计方法的理解, 也进一步熟悉了 Vivado 中时序逻辑仿真和管脚约束调试的流程.
+
+\end{document}

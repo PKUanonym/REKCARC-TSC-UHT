@@ -1,0 +1,143 @@
+\documentclass[12pt, a4paper, oneside, UTF8]{ctexart}
+\usepackage{amsmath, amsthm, amssymb, bm, color, framed, graphicx, hyperref, mathrsfs, enumitem, geometry, float}
+
+\title{\textbf{示波器实验}}
+\author{}
+\date{\today}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\linespread{1.5}
+\definecolor{shadecolor}{RGB}{241, 241, 255}
+\graphicspath{{./assets/}}
+\allowdisplaybreaks
+
+\begin{document}
+
+\maketitle
+
+\section*{实验目的}
+
+\begin{enumerate}[itemindent=1em]
+  \item 学习并熟悉示波器的使用方法;
+  \item 学习如何使用内置信号发生器生成特定频率、特定种类的波形;
+  \item 学习如何使用示波器光标进行信号参数的测量.
+\end{enumerate}
+
+\section*{实验内容}
+
+使用示波器的内置信号发生器, 或者分发的时钟模块, 生成如下波形:
+\begin{enumerate}[itemindent=1em]
+  \item (内置信号发生器) $100$ kHz 正弦波, 占空比为 $50\%$, 直流电平为零, 峰峰值 $4$ V;
+  \item (内置信号发生器) $1$ MHz TTL 方波, 占空比为 $50\%$;
+  \item (内置信号发生器) $100$ Hz, $0$\textasciitilde$5$ V 三角波, 占空比为 $50\%$;
+  \item (时钟模块) $1$ MHz 时钟信号.
+\end{enumerate}
+
+对于每一种波形, 使用示波器光标测量高低电平的电压以及频率, 并将波形导出保存到 U 盘中(或拍照).
+
+注: 频率, 低电平, 高电平分别对应示波器测量数据中的``频率'', ``低值'', ``高值''.
+
+\section*{实验步骤}
+
+\subsection*{探头校准}
+
+\begin{enumerate}[itemindent=1em]
+  \item 打开示波器电源, 将探头连接到 Demo 2 端子上, 并将探头的黑色夹子与示波器中间的接地端子连接, 完成校准电路的搭建;
+  \item 按下 Auto Scale 键查看产生的波形, 按下探头所连接的通道键 1 和 2, 然后按下屏幕下方探头下方的软键, 查看屏幕下方探头处标识的衰减倍率是否与实际探头的衰减倍率一致; 或者按下 Auto Scale 后直接查看屏幕右侧的通道栏中的两个通道的倍率是否与实际探头的衰减倍率一致;
+  \item 在通道探头菜单中, 按下``无源探头检查''下方的软键后选择 OK 进行检查; 若为欠补偿\slash 过补偿, 首先检查倍率是否匹配以及电路连接是否稳定, 并重新进行探头检查; 若仍无法通过测试, 向助教或老师反馈情况, 并使用专用工具调整探头上的微调电容进行探头校准.
+\end{enumerate}
+
+\subsection*{生成波形}
+
+\begin{enumerate}[itemindent=1em]
+  \item 使用探头 1 或 2 连接输出;
+  \item 使用示波器内置信号发生器时, 按下示波器的 Wave Gen 按键, 根据屏幕下方的波形发生器菜单进行设置生成需要的波形;
+  \item 使用时钟模块时, 用连接线接入模块上端的时钟信号部分以输出特定频率的信号; 时钟信号部分有 $5$ 个插线孔, 分别输出 $1$ M, $2$ M, $4$ M, $8$ M, $16$ M Hz 的时钟信号, 幅度均为 $+5$ V;
+  \item 按下示波器的 Auto Scale 按键自动调整显示, 就可以看到稳定的输出信号波形.
+\end{enumerate}
+
+\subsection*{调整探头}
+
+\begin{enumerate}[itemindent=1em]
+  \item 调整探头的衰减设置, 信号超过 $40$ V 或频率超过 $500$ kHz 时应将探头上的衰减设置开关调节至 ``$\times 10$'' 挡位;
+  \item 在示波器的探头参数设置中调整到相同的衰减比率, 按下探头相关的通道键 1 或 2, 在 ``通道菜单'' 中按下 ``探头'' 软键以显示 ``通道探头菜单'', 并选择``探头''软键来设置衰减常数; 选择指定衰减常数的方式, 即选择``比例'', 然后通过旋转 Entry 旋钮以调整至相应的衰减常数.
+\end{enumerate}
+
+本实验中, 波形 1 和 3 应使用 ``$\times 1$'' 探头, 波形 2 和 4 应使用 ``$\times 10$'' 探头.
+
+\subsection*{测量波形}
+
+\begin{enumerate}[itemindent=1em]
+  \item 使用示波器的光标测量功能, 按下示波器上的 Cursors 按钮, 调节 X1, X2, Y1, Y2 四条光标进行测量, 在屏幕右侧的``光标''栏中就可以看到测量结果;
+  \item 调整 Cursors 旋钮可以快速切换光标.
+\end{enumerate}
+
+\subsection*{保存波形}
+
+\begin{enumerate}[itemindent=1em]
+  \item 将 U 盘插入示波器;
+  \item 按下 Save\slash Recall 按钮, 通过屏幕下方``保存菜单''栏的软键设置文件的保存格式和路径等, 然后使用``按下保存''下方的软键将波形文件保存至 U 盘中.
+\end{enumerate}
+
+\section*{实验结果}
+
+\subsection*{波形 1}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{scope_0.jpg}
+  \caption{$100$ kHz 正弦波}
+\end{figure}
+
+测量数据如下:
+\begin{itemize}[itemindent=1em]
+  \item 频率: $99.965$ kHz;
+  \item 低值: $-2.08750$ V;
+  \item 高值: $2.00000$ V.
+\end{itemize}
+
+\subsection*{波形 2}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{scope_1.jpg}
+  \caption{$1$ MHz TTL 方波}
+\end{figure}
+
+测量数据如下:
+\begin{itemize}[itemindent=1em]
+  \item 频率: $999.50$ kHz;
+  \item 低值: $-62.50$ mV;
+  \item 高值: $4.98750$ V.
+\end{itemize}
+
+\subsection*{波形 3}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{scope_2.jpg}
+  \caption{$100$ Hz $0$\textasciitilde$5$ V 三角波}
+\end{figure}
+
+测量数据如下:
+\begin{itemize}[itemindent=1em]
+  \item 频率: $99.002$ Hz;
+  \item 低值: $-87.50$ mV;
+  \item 高值: $4.98750$ V.
+\end{itemize}
+
+\subsection*{波形 4}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{scope_3.jpg}
+  \caption{$1$ MHz 时钟信号}
+\end{figure}
+
+测量数据如下:
+\begin{itemize}[itemindent=1em]
+  \item 频率: $999.50$ kHz;
+  \item 低值: $-200.00$ mV;
+  \item 高值: $4.90000$ V.
+\end{itemize}
+
+\end{document}
